@@ -218,6 +218,35 @@ final class ModelsTests: XCTestCase {
         )
     }
 
+    func testLanguageWithSlashInNameUsesEscapedURLAndSafeSlug() {
+        let link = LanguageTrendingLink(displayName: "PL/I", href: "/trending/pl%2Fi?since=daily")
+
+        XCTAssertEqual(link.name, "pl-i")
+
+        XCTAssertEqual(
+            link.url(ofPeriod: .daily).absoluteString,
+            "https://github.com/trending/pl%2Fi?since=daily"
+        )
+        XCTAssertEqual(
+            link.url(ofPeriod: .weekly, spokenLanguage: .en).absoluteString,
+            "https://github.com/trending/pl%2Fi?since=weekly&spoken_language_code=en"
+        )
+        XCTAssertEqual(
+            link.developerURL(ofPeriod: .monthly).absoluteString,
+            "https://github.com/trending/developers/pl%2Fi?since=monthly"
+        )
+    }
+
+    func testSimpleLanguageDeveloperURL() {
+        let link = LanguageTrendingLink(displayName: "Swift", href: "/trending/swift")
+
+        XCTAssertEqual(link.name, "swift")
+        XCTAssertEqual(
+            link.developerURL(ofPeriod: .daily).absoluteString,
+            "https://github.com/trending/developers/swift?since=daily"
+        )
+    }
+
     func testSpokenLanguageOutputDirectory() {
         let baseURL = URL(fileURLWithPath: "/tmp/output")
 

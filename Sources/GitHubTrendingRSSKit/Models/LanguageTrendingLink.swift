@@ -10,7 +10,7 @@ public struct LanguageTrendingLink: PageLinkable, Sendable {
         guard href != Const.gitHubTopTrendingURL.path else {
             return "all"
         }
-        return URL(string: href)!.lastPathComponent
+        return URL(string: href)!.lastPathComponent.replacingOccurrences(of: "/", with: "-")
     }
 
     public init(displayName: String, href: String) {
@@ -18,13 +18,19 @@ public struct LanguageTrendingLink: PageLinkable, Sendable {
         self.href = href
     }
 
+    private var encodedLastPathComponent: String {
+        URL(string: href)!.path(percentEncoded: true)
+            .split(separator: "/", omittingEmptySubsequences: true)
+            .last
+            .map(String.init) ?? ""
+    }
+
     public func developerURL(ofPeriod period: Period) -> URL {
         let path: String
         if href == Const.gitHubTopTrendingURL.path {
             path = "/trending/developers"
         } else {
-            let language = URL(string: href)!.lastPathComponent
-            path = "/trending/developers/\(language)"
+            path = "/trending/developers/\(encodedLastPathComponent)"
         }
 
         var components = URLComponents(
@@ -32,7 +38,7 @@ public struct LanguageTrendingLink: PageLinkable, Sendable {
             resolvingAgainstBaseURL: false
         )!
 
-        components.path = path
+        components.percentEncodedPath = path
         components.queryItems = [
             URLQueryItem(name: "since", value: period.rawValue),
         ]

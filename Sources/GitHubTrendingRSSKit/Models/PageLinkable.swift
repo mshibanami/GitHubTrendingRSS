@@ -8,14 +8,16 @@ public protocol PageLinkable: Hashable {
 
 public extension PageLinkable {
     func url(ofPeriod period: Period, spokenLanguage: SpokenLanguage = .unspecified) -> URL {
-        let path = URL(string: href)!.path
+        // `href` is already an escaped path. Keep the escapes (e.g. "%2F") so the request
+        // targets the same URL GitHub uses, instead of decoding them into "/".
+        let path = URL(string: href)!.path(percentEncoded: true)
 
         var components = URLComponents(
             url: Const.gitHubBaseURL,
             resolvingAgainstBaseURL: false
         )!
 
-        components.path = path
+        components.percentEncodedPath = path
         var queryItems = [
             URLQueryItem(name: "since", value: period.rawValue),
         ]
