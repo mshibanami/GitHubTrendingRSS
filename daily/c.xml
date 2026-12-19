@@ -1,0 +1,1559 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    
+    <title>GitHub C Daily Trending Repositories</title>
+    <description>Daily Trending Repositories of C on GitHub</description>
+    
+    <pubDate>Sat, 19 Dec 2026 05:54:54 GMT</pubDate>
+    <link>https://mshibanami.github.io/GitHubTrendingRSS</link>
+    
+    <item>
+      <title>php/php-src</title>
+      <link>https://github.com/php/php-src</link>
+      <description>&lt;p&gt;The PHP Interpreter&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://www.php.net&quot;&gt;https://www.php.net&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;div align=&quot;center&quot;&gt; 
+ &lt;a href=&quot;https://www.php.net&quot;&gt; &lt;img alt=&quot;PHP&quot; src=&quot;https://www.php.net/images/logos/new-php-logo.svg?sanitize=true&quot; width=&quot;150&quot; /&gt; &lt;/a&gt; 
+&lt;/div&gt; 
+&lt;h1&gt;The PHP Interpreter&lt;/h1&gt; 
+&lt;p&gt;PHP is a popular general-purpose scripting language that is especially suited to web development. Fast, flexible and pragmatic, PHP powers everything from your blog to the most popular websites in the world.&lt;/p&gt; 
+&lt;p&gt;PHP is distributed under the &lt;a href=&quot;https://raw.githubusercontent.com/php/php-src/master/LICENSE&quot;&gt;Modified BSD License&lt;/a&gt; (SPDX-License-Identifier: &lt;code&gt;BSD-3-Clause&lt;/code&gt;).&lt;/p&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/php/php-src/actions/workflows/test.yml&quot;&gt;&lt;img src=&quot;https://github.com/php/php-src/actions/workflows/test.yml/badge.svg?sanitize=true&quot; alt=&quot;Test&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://issues.oss-fuzz.com/issues?q=project:php&quot;&gt;&lt;img src=&quot;https://oss-fuzz-build-logs.storage.googleapis.com/badges/php.svg?sanitize=true&quot; alt=&quot;Fuzzing Status&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;h2&gt;Documentation&lt;/h2&gt; 
+&lt;p&gt;The PHP manual is available at &lt;a href=&quot;https://www.php.net/docs&quot;&gt;php.net/docs&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Installation&lt;/h2&gt; 
+&lt;h3&gt;Prebuilt packages and binaries&lt;/h3&gt; 
+&lt;p&gt;Prebuilt packages and binaries can be used to get up and running fast with PHP.&lt;/p&gt; 
+&lt;p&gt;For Windows, the PHP binaries can be obtained from &lt;a href=&quot;https://windows.php.net&quot;&gt;windows.php.net&lt;/a&gt;. After extracting the archive the &lt;code&gt;*.exe&lt;/code&gt; files are ready to use.&lt;/p&gt; 
+&lt;p&gt;For other systems, see the &lt;a href=&quot;https://www.php.net/install&quot;&gt;installation chapter&lt;/a&gt;.&lt;/p&gt; 
+&lt;h3&gt;Building PHP source code&lt;/h3&gt; 
+&lt;p&gt;&lt;em&gt;For Windows, see &lt;a href=&quot;https://wiki.php.net/internals/windows/stepbystepbuild_sdk_2&quot;&gt;Build your own PHP on Windows&lt;/a&gt;.&lt;/em&gt;&lt;/p&gt; 
+&lt;p&gt;For a minimal PHP build from Git, you will need autoconf, bison, and re2c. For a default build, you will additionally need libxml2 and libsqlite3.&lt;/p&gt; 
+&lt;p&gt;On Ubuntu, you can install these using:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-shell&quot;&gt;sudo apt install -y pkg-config build-essential autoconf bison re2c libxml2-dev libsqlite3-dev
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;On Fedora, you can install these using:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-shell&quot;&gt;sudo dnf install re2c bison autoconf make ccache libxml2-devel sqlite-devel
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;On MacOS, you can install these using &lt;code&gt;brew&lt;/code&gt;:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-shell&quot;&gt;brew install autoconf bison re2c libiconv libxml2 sqlite
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;or with &lt;code&gt;MacPorts&lt;/code&gt;:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-shell&quot;&gt;sudo port install autoconf bison re2c libiconv libxml2 sqlite3
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Generate configure:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-shell&quot;&gt;./buildconf
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Configure your build. &lt;code&gt;--enable-debug&lt;/code&gt; is recommended for development, see &lt;code&gt;./configure --help&lt;/code&gt; for a full list of options.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-shell&quot;&gt;# For development
+./configure --enable-debug
+# For production
+./configure
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Build PHP. To speed up the build, specify the maximum number of jobs using the &lt;code&gt;-j&lt;/code&gt; argument:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-shell&quot;&gt;make -j4
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;The number of jobs should usually match the number of available cores, which can be determined using &lt;code&gt;nproc&lt;/code&gt;.&lt;/p&gt; 
+&lt;h2&gt;Testing PHP source code&lt;/h2&gt; 
+&lt;p&gt;PHP ships with an extensive test suite, the command &lt;code&gt;make test&lt;/code&gt; is used after successful compilation of the sources to run this test suite.&lt;/p&gt; 
+&lt;p&gt;Tests run in parallel by default, using up to 10 detected logical processors. Set &lt;code&gt;-jN&lt;/code&gt; in &lt;code&gt;TEST_PHP_ARGS&lt;/code&gt; or &lt;code&gt;TESTS&lt;/code&gt; to override the worker count:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-shell&quot;&gt;make TEST_PHP_ARGS=-j4 test
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;This runs &lt;code&gt;make test&lt;/code&gt; with a maximum of 4 concurrent jobs. Alternatively, use &lt;code&gt;-j1&lt;/code&gt; to run tests sequentially.&lt;/p&gt; 
+&lt;p&gt;Use the &lt;code&gt;TEST_PHP_ARGS&lt;/code&gt; or &lt;code&gt;TESTS&lt;/code&gt; variable to test only specific directories:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-shell&quot;&gt;make TESTS=tests/lang/ test
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;The &lt;a href=&quot;https://qa.php.net&quot;&gt;qa.php.net&lt;/a&gt; site provides more detailed info about testing and quality assurance.&lt;/p&gt; 
+&lt;h2&gt;Installing PHP built from source&lt;/h2&gt; 
+&lt;p&gt;After a successful build (and test), PHP may be installed with:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-shell&quot;&gt;make install
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Depending on your permissions and prefix, &lt;code&gt;make install&lt;/code&gt; may need superuser permissions.&lt;/p&gt; 
+&lt;h2&gt;PHP extensions&lt;/h2&gt; 
+&lt;p&gt;Extensions provide additional functionality on top of PHP. PHP consists of many essential bundled extensions. Additional extensions can be found on the &lt;a href=&quot;https://packagist.org/extensions&quot;&gt;PIE Extensions&lt;/a&gt; list, and installed with &lt;a href=&quot;https://github.com/php/pie&quot;&gt;🥧 PIE, the PHP Installer for Extensions&lt;/a&gt; or the deprecated PHP Extension Community Library - &lt;a href=&quot;https://pecl.php.net&quot;&gt;PECL&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Contributing&lt;/h2&gt; 
+&lt;p&gt;The PHP source code is located in the Git repository at &lt;a href=&quot;https://github.com/php/php-src&quot;&gt;github.com/php/php-src&lt;/a&gt;. Contributions are most welcome by forking the repository and sending a pull request.&lt;/p&gt; 
+&lt;p&gt;Discussions are done on GitHub, but depending on the topic can also be relayed to the official PHP developer mailing list &lt;a href=&quot;mailto:internals@lists.php.net&quot;&gt;internals@lists.php.net&lt;/a&gt;.&lt;/p&gt; 
+&lt;p&gt;New features require an RFC and must be accepted by the developers. See &lt;a href=&quot;https://wiki.php.net/rfc&quot;&gt;Request for comments - RFC&lt;/a&gt; and &lt;a href=&quot;https://wiki.php.net/rfc/voting&quot;&gt;Voting on PHP features&lt;/a&gt; for more information on the process.&lt;/p&gt; 
+&lt;p&gt;Bug fixes don&#39;t require an RFC. If the bug has a GitHub issue, reference it in the commit message using &lt;code&gt;GH-NNNNNN&lt;/code&gt;. Use &lt;code&gt;#NNNNNN&lt;/code&gt; for tickets in the old &lt;a href=&quot;https://bugs.php.net&quot;&gt;bugs.php.net&lt;/a&gt; bug tracker.&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;Fix GH-7815: php_uname doesn&#39;t recognise latest Windows versions
+Fix #55371: get_magic_quotes_gpc() throws deprecation warning
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;See &lt;a href=&quot;https://wiki.php.net/vcs/gitworkflow&quot;&gt;Git workflow&lt;/a&gt; for details on how pull requests are merged.&lt;/p&gt; 
+&lt;h3&gt;Guidelines for contributors&lt;/h3&gt; 
+&lt;p&gt;See further documents in the repository for more information on how to contribute:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/php/php-src/master/CONTRIBUTING.md&quot;&gt;Contributing to PHP&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/php/php-src/master/CODING_STANDARDS.md&quot;&gt;PHP coding standards&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://php.github.io/php-src/&quot;&gt;Internal documentation&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/php/php-src/master/docs/mailinglist-rules.md&quot;&gt;Mailing list rules&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/php/php-src/master/docs/release-process.md&quot;&gt;PHP release process&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Credits&lt;/h2&gt; 
+&lt;p&gt;For the list of people who&#39;ve put work into PHP, please see the &lt;a href=&quot;https://www.php.net/credits.php&quot;&gt;PHP credits page&lt;/a&gt;.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/e4b89b9fdeb46b74e525eec06d48469381a2e6dae384f1794bed1c56a7221937/php/php-src" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>VirtualBox/virtualbox</title>
+      <link>https://github.com/VirtualBox/virtualbox</link>
+      <description>&lt;p&gt;Source code for Oracle VirtualBox&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://www.virtualbox.org/&quot;&gt;https://www.virtualbox.org/&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;Oracle VirtualBox&lt;/h1&gt; 
+&lt;p&gt;VirtualBox is a general-purpose full virtualization software for x86_64 hardware (with version 7.1 additionally for macOS/Arm), targeted at laptop, desktop, server and embedded use.&lt;/p&gt; 
+&lt;p&gt;It features a very user friendly graphical user interface and is available for many popular operating systems (Linux, Windows, macOS and Solaris). Flexible networking setup and interactive performance are the strong points.&lt;/p&gt; 
+&lt;p&gt;Anyone with the need to run multiple operating systems simultaneously with some basic knowledge about PCs and operating system installation can use it to reduce effort with a large number of tasks including software testing.&lt;/p&gt; 
+&lt;h2&gt;Getting started&lt;/h2&gt; 
+&lt;p&gt;VirtualBox is a complex product with multiple dependencies, some of them specific to the operating system on which you want to run it.&lt;/p&gt; 
+&lt;p&gt;The basics for building VirtualBox are described on the &lt;a href=&quot;https://www.virtualbox.org/wiki/Build_instructions&quot;&gt;build instructions&lt;/a&gt; page.&lt;/p&gt; 
+&lt;h2&gt;Documentation&lt;/h2&gt; 
+&lt;p&gt;The &lt;a href=&quot;https://docs.oracle.com/en/virtualization/virtualbox/index.html&quot;&gt;VirtualBox User Guide&lt;/a&gt; contains all information relevant for users, including the product features and their configuration.&lt;/p&gt; 
+&lt;p&gt;For developers it is recommended to start with the &lt;a href=&quot;https://www.virtualbox.org/wiki/Technical_documentation&quot;&gt;technical documentation&lt;/a&gt; which contains links to a broad collection of pages related to development, covering many aspects of the project and its features.&lt;/p&gt; 
+&lt;h2&gt;Examples&lt;/h2&gt; 
+&lt;p&gt;Tutorials on how to install and use Oracle VirtualBox are available at &lt;a href=&quot;https://blogs.oracle.com/linux/post/learn-to-install-oracle-virtualbox-and-run-virtual-machines&quot;&gt;Learn to Install Oracle VirtualBox and Run Virtual Machines&lt;/a&gt; and &lt;a href=&quot;https://docs.oracle.com/en/learn/ol-vbox/index.html&quot;&gt;Use Oracle VirtualBox on Oracle Linux&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Help&lt;/h2&gt; 
+&lt;p&gt;Oracle customers with a support contract covering Oracle VirtualBox should reach out to &lt;a href=&quot;https://www.oracle.com/support/&quot;&gt;Oracle Support&lt;/a&gt;.&lt;/p&gt; 
+&lt;p&gt;Everyone can use the &lt;a href=&quot;https://forums.virtualbox.org/&quot;&gt;VirtualBox Forums&lt;/a&gt; for questions about the product or discussing its functionality. Open an &lt;a href=&quot;https://github.com/VirtualBox/virtualbox/issues&quot;&gt;issue&lt;/a&gt; for bug reports or request for enhancements. Report a security vulnerability according to the &lt;a href=&quot;https://www.oracle.com/corporate/security-practices/assurance/vulnerability/reporting.html&quot;&gt;Reporting Vulnerabilities Guide&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Contributing&lt;/h2&gt; 
+&lt;p&gt;This project welcomes contributions from the community. Before submitting a pull request, please &lt;a href=&quot;https://raw.githubusercontent.com/VirtualBox/virtualbox/main/CONTRIBUTING.md&quot;&gt;review our contribution guide&lt;/a&gt;&lt;/p&gt; 
+&lt;h2&gt;Security&lt;/h2&gt; 
+&lt;p&gt;Please consult the &lt;a href=&quot;https://raw.githubusercontent.com/VirtualBox/virtualbox/main/SECURITY.md&quot;&gt;security guide&lt;/a&gt; for our responsible security vulnerability disclosure process.&lt;/p&gt; 
+&lt;h2&gt;License&lt;/h2&gt; 
+&lt;p&gt;The correct copyright notice format for both documentation and software is&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;Copyright (C) [year-]year Oracle and/or its affiliates.
+
+This file is part of VirtualBox base platform packages, as
+available from https://www.virtualbox.org.
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation, in version 3 of the
+License.
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, see &amp;lt;https://www.gnu.org/licenses&amp;gt;.
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;You must include the year the content was first released (on any platform) and the most recent year in which it was revised:&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;Copyright (C) 2025 Oracle and/or its affiliates.
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Released under the GNU General Public License v3.0 as shown at &lt;a href=&quot;https://raw.githubusercontent.com/VirtualBox/virtualbox/main/COPYING&quot;&gt;COPYING&lt;/a&gt; which contains clarifications regarding allowed licenses for other code using parts of the project which are covered by multiple licenses.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/062ba30a2fcc96456b1e40a335b96dc52815c9c4e218baa35e8f21c9f2311b78/VirtualBox/virtualbox" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>madler/zlib</title>
+      <link>https://github.com/madler/zlib</link>
+      <description>&lt;p&gt;A massively spiffy yet delicately unobtrusive compression library.&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;http://zlib.net/&quot;&gt;http://zlib.net/&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;p&gt;ZLIB DATA COMPRESSION LIBRARY&lt;/p&gt; 
+&lt;p&gt;zlib 1.4.0.1 is a general purpose data compression library. All the code is thread safe (though see the FAQ for caveats). The data format used by the zlib library is described by RFCs (Request for Comments) 1950 to 1952 at &lt;a href=&quot;https://datatracker.ietf.org/doc/html/rfc1950&quot;&gt;https://datatracker.ietf.org/doc/html/rfc1950&lt;/a&gt; (zlib format), rfc1951 (deflate format) and rfc1952 (gzip format).&lt;/p&gt; 
+&lt;p&gt;All functions of the compression library are documented in the file zlib.h (volunteer to write man pages welcome, contact &lt;a href=&quot;mailto:zlib@gzip.org&quot;&gt;zlib@gzip.org&lt;/a&gt;). A usage example of the library is given in the file test/example.c which also tests that the library is working correctly. Another example is given in the file test/minigzip.c. The compression library itself is composed of all source files in the root directory.&lt;/p&gt; 
+&lt;p&gt;To compile all files and run the test program, follow the instructions given at the top of &lt;a href=&quot;http://Makefile.in&quot;&gt;Makefile.in&lt;/a&gt;. In short &quot;./configure; make test&quot;, and if that goes well, &quot;make install&quot; should work for most flavors of Unix. For Windows, use one of the special makefiles in win32/ or contrib/vstudio/ . For VMS, use make_vms.com.&lt;/p&gt; 
+&lt;p&gt;Questions about zlib should be sent to &lt;a href=&quot;mailto:zlib@gzip.org&quot;&gt;zlib@gzip.org&lt;/a&gt;, or to Gilles Vollant &lt;a href=&quot;mailto:info@winimage.com&quot;&gt;info@winimage.com&lt;/a&gt; for the Windows DLL version. The zlib home page is &lt;a href=&quot;https://zlib.net/&quot;&gt;https://zlib.net/&lt;/a&gt; . Before reporting a problem, please check this site to verify that you have the latest version of zlib; otherwise get the latest version and check whether the problem still exists or not.&lt;/p&gt; 
+&lt;p&gt;PLEASE read the zlib FAQ &lt;a href=&quot;https://zlib.net/zlib_faq.html&quot;&gt;https://zlib.net/zlib_faq.html&lt;/a&gt; before asking for help.&lt;/p&gt; 
+&lt;p&gt;Mark Nelson &lt;a href=&quot;mailto:markn@ieee.org&quot;&gt;markn@ieee.org&lt;/a&gt; wrote an article about zlib for the Jan. 1997 issue of Dr. Dobb&#39;s Journal; a copy of the article is available at &lt;a href=&quot;https://zlib.net/nelson/&quot;&gt;https://zlib.net/nelson/&lt;/a&gt; .&lt;/p&gt; 
+&lt;p&gt;The changes made in version 1.4.0.1 are documented in the file ChangeLog.&lt;/p&gt; 
+&lt;p&gt;Unsupported third party contributions are provided in directory contrib/ .&lt;/p&gt; 
+&lt;p&gt;zlib is available in Java using the java.util.zip package. Follow the API Documentation link at: &lt;a href=&quot;https://docs.oracle.com/search/?q=java.util.zip&quot;&gt;https://docs.oracle.com/search/?q=java.util.zip&lt;/a&gt; .&lt;/p&gt; 
+&lt;p&gt;A Perl interface to zlib and bzip2 written by Paul Marquess &lt;a href=&quot;mailto:pmqs@cpan.org&quot;&gt;pmqs@cpan.org&lt;/a&gt; can be found at &lt;a href=&quot;https://github.com/pmqs/IO-Compress&quot;&gt;https://github.com/pmqs/IO-Compress&lt;/a&gt; .&lt;/p&gt; 
+&lt;p&gt;A Python interface to zlib written by A.M. Kuchling &lt;a href=&quot;mailto:amk@amk.ca&quot;&gt;amk@amk.ca&lt;/a&gt; is available in Python 1.5 and later versions, see &lt;a href=&quot;https://docs.python.org/3/library/zlib.html&quot;&gt;https://docs.python.org/3/library/zlib.html&lt;/a&gt; .&lt;/p&gt; 
+&lt;p&gt;zlib is built into tcl: &lt;a href=&quot;https://wiki.tcl-lang.org/page/zlib&quot;&gt;https://wiki.tcl-lang.org/page/zlib&lt;/a&gt; .&lt;/p&gt; 
+&lt;p&gt;An experimental package to read and write files in .zip format, written on top of zlib by Gilles Vollant &lt;a href=&quot;mailto:info@winimage.com&quot;&gt;info@winimage.com&lt;/a&gt;, is available in the contrib/minizip directory of zlib.&lt;/p&gt; 
+&lt;p&gt;Notes for some targets:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt; &lt;p&gt;For Windows DLL versions, please see win32/DLL_FAQ.txt&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;For 64-bit Irix, deflate.c must be compiled without any optimization. With -O, one libpng test fails. The test works in 32 bit mode (with the -n32 compiler flag). The compiler bug has been reported to SGI.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;zlib doesn&#39;t work with gcc 2.6.3 on a DEC 3000/300LX under OSF/1 2.1 it works when compiled with cc.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;On Digital Unix 4.0D (formerly OSF/1) on AlphaServer, the cc option -std1 is necessary to get gzprintf working correctly. This is done by configure.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;zlib doesn&#39;t work on HP-UX 9.05 with some versions of /bin/cc. It works with other compilers. Use &quot;make test&quot; to check your compiler.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;For PalmOs, see &lt;a href=&quot;https://palmzlib.sourceforge.net/&quot;&gt;https://palmzlib.sourceforge.net/&lt;/a&gt;&lt;/p&gt; &lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;Acknowledgments:&lt;/p&gt; 
+&lt;p&gt;The deflate format used by zlib was defined by Phil Katz. The deflate and zlib specifications were written by L. Peter Deutsch. Thanks to all the people who reported problems and suggested various improvements in zlib; they are too numerous to cite here.&lt;/p&gt; 
+&lt;p&gt;Copyright notice:&lt;/p&gt; 
+&lt;p&gt;(C) 1995-2026 Jean-loup Gailly and Mark Adler&lt;/p&gt; 
+&lt;p&gt;This software is provided &#39;as-is&#39;, without any express or implied warranty. In no event will the authors be held liable for any damages arising from the use of this software.&lt;/p&gt; 
+&lt;p&gt;Permission is granted to anyone to use this software for any purpose, including commercial applications, and to alter it and redistribute it freely, subject to the following restrictions:&lt;/p&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;The origin of this software must not be misrepresented; you must not claim that you wrote the original software. If you use this software in a product, an acknowledgment in the product documentation would be appreciated but is not required.&lt;/li&gt; 
+ &lt;li&gt;Altered source versions must be plainly marked as such, and must not be misrepresented as being the original software.&lt;/li&gt; 
+ &lt;li&gt;This notice may not be removed or altered from any source distribution.&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;p&gt;Jean-loup Gailly Mark Adler &lt;a href=&quot;mailto:jloup@gzip.org&quot;&gt;jloup@gzip.org&lt;/a&gt; &lt;a href=&quot;mailto:madler@alumni.caltech.edu&quot;&gt;madler@alumni.caltech.edu&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;If you use the zlib library in a product, we would appreciate &lt;em&gt;not&lt;/em&gt; receiving lengthy legal documents to sign. The sources are provided for free but without warranty of any kind. The library has been entirely written by Jean-loup Gailly and Mark Adler; it does not include third-party code. We make all contributions to and distributions of this project solely in our personal capacity, and are not conveying any rights to any intellectual property of any third parties.&lt;/p&gt; 
+&lt;p&gt;If you redistribute modified sources, we would appreciate that you include in the file ChangeLog history information documenting your changes. Please read the FAQ for more information on the distribution of modified source versions.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/6ab9aa1ea8712025a99fe3c638d87c446bdc910f29ef98da064169156cc4e9ac/madler/zlib" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>henrypp/memreduct</title>
+      <link>https://github.com/henrypp/memreduct</link>
+      <description>&lt;p&gt;Lightweight real-time memory management application to monitor and clean system memory on your computer.&lt;/p&gt;&lt;hr&gt;&lt;h1 align=&quot;center&quot;&gt;Mem Reduct&lt;/h1&gt; 
+&lt;p align=&quot;center&quot;&gt; &lt;a href=&quot;https://github.com/henrypp/memreduct/releases&quot;&gt;&lt;img src=&quot;https://img.shields.io/github/v/release/henrypp/memreduct?style=flat-square&amp;amp;include_prereleases&amp;amp;label=version&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/henrypp/memreduct/releases&quot;&gt;&lt;img src=&quot;https://img.shields.io/github/downloads/henrypp/memreduct/total.svg?style=flat-square&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/henrypp/memreduct/issues&quot;&gt;&lt;img src=&quot;https://img.shields.io/github/issues-raw/henrypp/memreduct.svg?style=flat-square&amp;amp;label=issues&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/henrypp/memreduct/graphs/contributors&quot;&gt;&lt;img src=&quot;https://img.shields.io/github/contributors/henrypp/memreduct?style=flat-square&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/henrypp/memreduct/raw/master/LICENSE&quot;&gt;&lt;img src=&quot;https://img.shields.io/github/license/henrypp/memreduct?style=flat-square&quot; /&gt;&lt;/a&gt; &lt;/p&gt; 
+&lt;hr /&gt; 
+&lt;p align=&quot;center&quot;&gt; &lt;img src=&quot;https://raw.githubusercontent.com/henrypp/memreduct/master/images/memreduct.png?cachefix&quot; /&gt; &lt;/p&gt; 
+&lt;h3&gt;Description:&lt;/h3&gt; 
+&lt;p&gt;Lightweight real-time memory management application to monitor and clean system memory on your computer.&lt;/p&gt; 
+&lt;p&gt;The program used undocumented internal system features (Native API) to clear system cache (system working set, working set, standby page lists, modified page lists) with variable result ~10-50%. Application it is compatible with &lt;s&gt;Windows XP SP3&lt;/s&gt; Windows 7 SP1 and higher operating systems.&lt;/p&gt; 
+&lt;p&gt;You can download either the installer or portable version. For correct working you are require administrator rights.&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;To activate portable mode, create &quot;memreduct.ini&quot; in application folder, or move it from &quot;%APPDATA%\Henry++\Mem Reduct&quot;.
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;System requirements:&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Windows 7, 8, 8.1, 10, 11 (64-bit/ARM64)&lt;/li&gt; 
+ &lt;li&gt;An SSE2-capable CPU&lt;/li&gt; 
+ &lt;li&gt;&lt;s&gt;KB2533623&lt;/s&gt; &lt;a href=&quot;https://www.microsoft.com/en-us/download/details.aspx?id=47442&quot;&gt;KB3063858&lt;/a&gt; update for Windows 7 was required&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h3&gt;Donate:&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://www.blockchain.com/btc/address/1LrRTXPsvHcQWCNZotA9RcwjsGcRghG96c&quot;&gt;Bitcoin&lt;/a&gt; (BTC)&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://www.blockchain.com/explorer/addresses/eth/0xe2C84A62eb2a4EF154b19bec0c1c106734B95960&quot;&gt;Ethereum&lt;/a&gt; (ETH)&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://yoomoney.ru/to/4100115776040583&quot;&gt;Yandex Money&lt;/a&gt; (RUB)&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://paypal.me/henrypp&quot;&gt;Paypal&lt;/a&gt; (USD)&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h3&gt;GPG Signature:&lt;/h3&gt; 
+&lt;p&gt;Binaries have GPG signature &lt;code&gt;memreduct.exe.sig&lt;/code&gt; in application folder.&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Public key: &lt;a href=&quot;https://raw.githubusercontent.com/henrypp/builder/master/pubkey.asc&quot;&gt;pubkey.asc&lt;/a&gt; (&lt;a href=&quot;https://pgpkeys.eu/pks/lookup?op=index&amp;amp;fingerprint=on&amp;amp;search=0x5635B5FD&quot;&gt;pgpkeys.eu&lt;/a&gt;)&lt;/li&gt; 
+ &lt;li&gt;Key ID: 0x5635B5FD&lt;/li&gt; 
+ &lt;li&gt;Fingerprint: D985 2361 1524 AB29 BE73 30AC 2881 20A7 5635 B5FD&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;hr /&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Website: &lt;a href=&quot;https://github.com/henrypp&quot;&gt;github.com/henrypp&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;Support: &lt;a href=&quot;mailto:sforce5@mail.ru&quot;&gt;sforce5@mail.ru&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;hr /&gt; 
+&lt;p&gt;(c) 2011-2026 Henry++&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/1adc38d2517ded3d757baac4be99e7fde6e9057c3d13eee5a2e285df590e7565/henrypp/memreduct" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>antirez/ds4</title>
+      <link>https://github.com/antirez/ds4</link>
+      <description>&lt;p&gt;DeepSeek 4 Flash and PRO local inference engine for Metal, CUDA and ROCm&lt;/p&gt;&lt;hr&gt;&lt;p align=&quot;center&quot;&gt; &lt;img src=&quot;https://raw.githubusercontent.com/antirez/ds4/main/logo.svg?sanitize=true&quot; alt=&quot;DwarfStar logo&quot; width=&quot;220&quot; /&gt; &lt;/p&gt; 
+&lt;p&gt;&lt;strong&gt;DwarfStar&lt;/strong&gt; aims to be the best way to run a few excellent large language models on consumer hardware (that is, hardware that people can actually own). To reach this goal, we are building a small native inference engine optimized first for &lt;strong&gt;DeepSeek V4 Flash&lt;/strong&gt; (including the experimental vision model), &lt;strong&gt;DeepSeek V4.1 Flash&lt;/strong&gt; (Metal, and text inference on CUDA), &lt;strong&gt;&lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/MODELS.md#mistral-5&quot;&gt;Mistral 5 Nano and Flash&lt;/a&gt;&lt;/strong&gt; (text and vision on Metal, CUDA and ROCm), and additionally &lt;strong&gt;GLM 5.2 and 5.3&lt;/strong&gt;, &lt;strong&gt;GLM 5.3 Flash&lt;/strong&gt; and &lt;strong&gt;DeepSeek V4 PRO&lt;/strong&gt;, and &lt;strong&gt;Qwen3.8 Flash Next&lt;/strong&gt; (Metal, CUDA and ROCm on Strix Halo). If you want a smaller model that answers quickly, we also support &lt;strong&gt;Qwen4-35B-A3B&lt;/strong&gt; for text and images on Metal, CUDA and ROCm. The code is self-contained and deliberately narrow, not a general GGUF runner: you need to use the GGUF files the project produces, that are part of the project itself.&lt;/p&gt; 
+&lt;p&gt;We test things in integration: model loading, prompt rendering, tool calls, KV state, the HTTP server, and the coding agent are built and tested together. The repository also includes tools and data for GGUF, imatrix, quality, and speed.&lt;/p&gt; 
+&lt;h2&gt;Supported hardware&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;strong&gt;Metal&lt;/strong&gt;, the primary target, on Macs with 64 GB (for Qwen Flash next) and 96 GB or more (for DeepSeek and GLM). Smaller machines can use SSD streaming. SSD streaming is also needed in order to run very large models such as full GLM 5.x (not Flash) on 128GB systems.&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;NVIDIA CUDA&lt;/strong&gt;, the DGX Spark is our main gaol. DwarfStar also supports multi-GPU systems that are not supported by other backends, for instance it can run DeepSeek v4 Flash on Ada Lovelace cards.&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;ROCm&lt;/strong&gt; on Strix Halo systems such as the Framework Desktop.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;This project would not exist without &lt;strong&gt;llama.cpp and GGML&lt;/strong&gt;, make sure to read the acknowledgements section, a big thank you to Georgi Gerganov and all the other contributors.&lt;/p&gt; 
+&lt;p&gt;&lt;strong&gt;Model support is intentionally opportunistic&lt;/strong&gt;. The project follows the best open weights for useful local machine sizes, especially 128 GB laptops and 256/512 GB workstations. A model may be removed when a better replacement arrives.&lt;/p&gt; 
+&lt;h1&gt;So, what can I do with this software?&lt;/h1&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;You can run a very capable models in your consumer hardware, a MacBook, a DGX Spark, or a Strix Halo for example. Even if you have not enough RAM, with SSD streaming, you can run it at a decent speed.&lt;/li&gt; 
+ &lt;li&gt;You can use multiple CUDA cards as a multi-user LLM server. Ada Lovelace, including L40S, is supported: newer models can run here even when their other inference implementations require newer GPUs. Our eight-L40S Flash setup has reached about 126 t/s aggregate generation with 16 sessions.&lt;/li&gt; 
+ &lt;li&gt;Using two 128 GB Macs connected with RDMA, you can run 4-bit DeepSeek Flash or GLM 5.3 Flash with tensor parallelism. Larger GLM 5.2 quants need larger machines, such as Mac Studios.&lt;/li&gt; 
+ &lt;li&gt;You can also use pipeline paralellism to glue together multiple systems to sum their RAM and run larger models.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Motivations&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Capable open-weight models now fit on high-end personal machines.&lt;/li&gt; 
+ &lt;li&gt;DeepSeek V4 Flash and PRO, GLM 5.2, tolerate aggressive routed-expert quantization.&lt;/li&gt; 
+ &lt;li&gt;Compressed KV caches and fast local SSDs make long contexts practical.&lt;/li&gt; 
+ &lt;li&gt;The idea of an inference system specialized for a few models.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h1&gt;AI full disclosure&lt;/h1&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;This software is developed with &lt;strong&gt;strong assistance from AI coding agents&lt;/strong&gt; and with humans leading the ideas, testing, and debugging. We say this openly because it shaped how the project was built. If you are not happy with AI-developed code, this software is not for you. The acknowledgement below is equally important: this would not exist without &lt;code&gt;llama.cpp&lt;/code&gt; and GGML, largely written by hand.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Acknowledgements to llama.cpp and GGML&lt;/h2&gt; 
+&lt;p&gt;&lt;code&gt;ds4.c&lt;/code&gt; does not link against GGML, but it &lt;strong&gt;exists thanks to the path opened by the llama.cpp project and the kernels, quantization formats, GGUF ecosystem, and hard-won engineering knowledge developed there&lt;/strong&gt;. We are thankful and indebted to &lt;a href=&quot;https://github.com/ggml-org/llama.cpp&quot;&gt;&lt;code&gt;llama.cpp&lt;/code&gt;&lt;/a&gt; and its contributors. Their implementation, kernels, tests, and design choices were an essential reference while building this DeepSeek V4 specific inference path. Some source-level pieces are retained or adapted here under the MIT license: GGUF quant layouts and tables, CPU quant/dot logic, and certain kernels. For this reason, and because we are genuinely grateful, we keep the GGML authors copyright notice in our &lt;code&gt;LICENSE&lt;/code&gt; file.&lt;/p&gt; 
+&lt;h2&gt;Status&lt;/h2&gt; 
+&lt;p&gt;The software is currently very fast changing. Consider it beta quality. Before each release, a big QA run is executed, however instabilities and regressions are definitely possible.&lt;/p&gt; 
+&lt;h1&gt;How to use this project?&lt;/h1&gt; 
+&lt;p&gt;I (Salvatore) believe that the way projects should be shipped and used changed because of AI. The main differences today are:&lt;/p&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;With AI, users can modify the software in significant ways with low efforts, costs, and even lacking deep domain knowledge about the task they want to accomplish. For instance, a DwarfStar user with a specific hardware setup can ask a coding agent to improve the inference speed of this software for the specific hardware setup, asking the model to reach the maximum prefill and generation speed without impacting correctness, and also asking to do a deep QA pass.&lt;/li&gt; 
+ &lt;li&gt;Similiarly, because of &quot;1&quot;, software may be shipped in a different way than before. It must be more a working template for the biggest use cases, without trying to cover every possible setup. If DwarfStar showcases a few good implementations of tensor parallel execution, the code will work as a rail for implementing the same feature in specific conditions, for a new model, and so forth.&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;p&gt;So, while this project attempts to be usable for the featured models and the most common hardware setups, I ask you, if you have access to coding agents, to consider using coding agents as an interface to discover the project, make modifications, create personalized setups. This way you can likely do more than what we ship, and certain things that are not documented or implemented, and that you require, are potentially very easy to achieve.&lt;/p&gt; 
+&lt;h2&gt;Start Here&lt;/h2&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;git clone https://github.com/antirez/ds4.git
+cd ds4
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Choose your build. The platform guides cover prerequisites, memory sizing, and hardware-specific setups:&lt;/p&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Platform guide&lt;/th&gt; 
+   &lt;th&gt;Build&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/METAL.md&quot;&gt;Metal on Apple Silicon&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;make&lt;/code&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/DGX_SPARK.md&quot;&gt;DGX Spark&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;make cuda-spark&lt;/code&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/STRIX_HALO.md&quot;&gt;Strix Halo / Framework Desktop&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;make strix-halo&lt;/code&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/CUDA_MULTI_GPU.md&quot;&gt;One or more CUDA cards, including Ada/L40S&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;make cuda-generic&lt;/code&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;p&gt;For a first run on a 96 or 128 GB machine, download DeepSeek V4 Flash Q2:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;./download_model.sh ds4f-q2
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Downloads go in &lt;code&gt;gguf/&lt;/code&gt;. Repeat the command to resume an interrupted download. Leave memory for the context and runtime buffers as well as the model. See &lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/MODELS.md&quot;&gt;other models&lt;/a&gt; or use &lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/SSD_STREAMING.md&quot;&gt;SSD streaming&lt;/a&gt; on a smaller Mac.&lt;/p&gt; 
+&lt;h2&gt;Everyday Use&lt;/h2&gt; 
+&lt;p&gt;Once built and with a model downloaded:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;./ds4
+./ds4 -p &quot;Explain Redis streams in one paragraph.&quot;
+./ds4-agent
+./ds4-server --ctx 32768
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;The default model is &lt;code&gt;ds4flash.gguf&lt;/code&gt;, a link updated by main-model downloads. Pass &lt;code&gt;-m FILE&lt;/code&gt; to choose explicitly. Commands normally run from the repository root; use &lt;code&gt;--chdir /path/to/ds4&lt;/code&gt; when launching elsewhere.&lt;/p&gt; 
+&lt;p&gt;The server listens at &lt;code&gt;http://127.0.0.1:8000&lt;/code&gt; by default; see &lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/SERVER.md&quot;&gt;serving&lt;/a&gt; for API access and multiple sessions.&lt;/p&gt; 
+&lt;p&gt;The interactive CLI keeps a multi-turn conversation. Use &lt;code&gt;/help&lt;/code&gt;, &lt;code&gt;/read FILE&lt;/code&gt;, &lt;code&gt;/ctx N&lt;/code&gt;, and &lt;code&gt;/quit&lt;/code&gt;. Ctrl+C interrupts generation and returns to the prompt. Run each binary with &lt;code&gt;--help&lt;/code&gt; for its full options.&lt;/p&gt; 
+&lt;h3&gt;Native coding agent&lt;/h3&gt; 
+&lt;p&gt;&lt;code&gt;ds4-agent&lt;/code&gt; runs inference directly, without a separate HTTP server. It keeps the token history and live model state together, shows prefill progress, and uses the model&#39;s native tool format. DeepSeek and GLM have their own templates.&lt;/p&gt; 
+&lt;p&gt;Use &lt;code&gt;/hints on&lt;/code&gt; for occasional, brief explanations of the programming choices behind the work, and &lt;code&gt;/hints off&lt;/code&gt; to stop them. Changes take effect at the next conversation boundary without rebuilding the cached context. New and resumed sessions start with hints off.&lt;/p&gt; 
+&lt;p&gt;The agent can look up an earlier exchange with ordinary shell commands. For example, &lt;code&gt;grep -nF &#39;build failed&#39; &quot;$DS4_CHAT_LOG&quot;&lt;/code&gt; finds the original lines even after context compaction. The file lives under &lt;code&gt;~/.ds4/chatlogs/&lt;/code&gt; and records each line of your messages and the agent&#39;s replies with a turn number and a speaker. Tool entries give the name, path when available, and outcome. Private reasoning and tool output are omitted.&lt;/p&gt; 
+&lt;p&gt;Each new chat gets its own file. When you resume a saved session, the new log starts with the history up to that save. For sessions saved by older versions, the agent can recover only the messages still in the saved context. The logs stay on disk after exit and are readable only by your user by default.&lt;/p&gt; 
+&lt;p&gt;Sessions are stored in &lt;code&gt;~/.ds4/kvcache&lt;/code&gt;:&lt;/p&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Command&lt;/th&gt; 
+   &lt;th&gt;Action&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;code&gt;/save&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;Save the current session&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;code&gt;/list&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;List saved sessions&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;code&gt;/switch &amp;lt;sha&amp;gt;&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;Resume a session&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;code&gt;/del &amp;lt;sha&amp;gt;&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;Delete a saved session&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;code&gt;/strip &amp;lt;sha&amp;gt;&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;Keep text and title, removing the large KV payload&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;p&gt;Compatible local KV snapshots avoid rebuilding the prompt. Stripped sessions and network TP restores require prefill. Sessions containing images cannot yet be saved. Saved conversations and traces may contain private information.&lt;/p&gt; 
+&lt;p&gt;For Pi, OpenCode, Codex CLI, or Claude Code, use &lt;code&gt;ds4-server&lt;/code&gt; instead and follow the &lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/CLIENTS.md&quot;&gt;client setup guide&lt;/a&gt;.&lt;/p&gt; 
+&lt;h3&gt;Models, images, and speculation&lt;/h3&gt; 
+&lt;p&gt;&lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/MODELS.md&quot;&gt;Models and vision&lt;/a&gt; lists the supported downloads and memory requirements. DeepSeek Vision Experimental uses a different checkpoint from Flash 0731; GLM 5.3 Flash and Qwen3.8 Flash Next add vision to the same text model through a separate encoder.&lt;/p&gt; 
+&lt;p&gt;DeepSeek V4.1 Flash text and vision run on Metal; text also runs on a DGX Spark. Q2 runs with SSD streaming on one 128 GB Mac or Spark, or resident across two Macs or two Sparks using RDMA. Q4 needs SSD streaming or a 512 GB Mac. Engram tables remain on disk in every mode, so use a fast local SSD. See the &lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/MODELS.md#deepseek-v41-flash&quot;&gt;model guide&lt;/a&gt; for downloads and setup.&lt;/p&gt; 
+&lt;p&gt;With the matching encoder passed as &lt;code&gt;--vision FILE&lt;/code&gt;, use &lt;code&gt;/read image.png&lt;/code&gt; in the CLI or &lt;code&gt;view_image&lt;/code&gt; in the native agent.&lt;/p&gt; 
+&lt;p&gt;For &lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/MODELS.md#mistral-5&quot;&gt;Mistral 5&lt;/a&gt;, run &lt;code&gt;./download_model.sh mistral5&lt;/code&gt; to compare the files before downloading anything. On a 128 GB machine I&#39;d start with &lt;code&gt;./download_model.sh mistral5-nano-best&lt;/code&gt;. On a 64 GB Mac I&#39;d use &lt;code&gt;mistral5-nano-balanced&lt;/code&gt;. Both have the image encoder built in.&lt;/p&gt; 
+&lt;p&gt;Qwen3.8&#39;s smaller Q2 release has &lt;strong&gt;41.73 GiB&lt;/strong&gt; of main/MTP weights, with imatrix IQ2_XXS gate/up experts and padded Q2_K down projections. It is the starting option for 64 GB Macs. The GGUF also contains 95.37 GiB of original BF16 n-grams, read directly from disk rather than loaded into RAM. Keep it on a fast SSD. Start with 8K context:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;./download_model.sh qwen38-q2
+./ds4 --ctx 8192 --prefill-chunk 1024
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;The download fetches one 137.10 GiB file and updates &lt;code&gt;ds4flash.gguf&lt;/code&gt;. Add &lt;code&gt;--mtp&lt;/code&gt; for speculative decoding. The larger &lt;code&gt;qwen38-q4k&lt;/code&gt; target is also available. Download the optional vision encoder with &lt;code&gt;./download_model.sh qwen38-vision&lt;/code&gt; and pass it with &lt;code&gt;--vision&lt;/code&gt;. See &lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/QWEN38_FLASH_NEXT.md&quot;&gt;Qwen setup&lt;/a&gt; for details.&lt;/p&gt; 
+&lt;p&gt;In the Q4 version of &lt;strong&gt;Qwen4-35B-A3B&lt;/strong&gt; only the routed experts are quantized. The n-gram table takes up 38 GiB of the 62 GiB GGUF, but you can leave it on the SSD. That&#39;s how we ran Q4 on the three machines we used for development. We fed it the first 8,192 tokens of &lt;em&gt;I promessi sposi&lt;/em&gt; and let it write another 96. We used greedy decoding and a warm disk cache. Speeds are in tokens/s.&lt;/p&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Machine&lt;/th&gt; 
+   &lt;th style=&quot;text-align:right&quot;&gt;Read the prompt&lt;/th&gt; 
+   &lt;th style=&quot;text-align:right&quot;&gt;Generate&lt;/th&gt; 
+   &lt;th style=&quot;text-align:right&quot;&gt;Generate with &lt;code&gt;--mtp&lt;/code&gt;&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;M5 Max (40 GPU cores, Metal)&lt;/td&gt; 
+   &lt;td style=&quot;text-align:right&quot;&gt;1,832&lt;/td&gt; 
+   &lt;td style=&quot;text-align:right&quot;&gt;69.2&lt;/td&gt; 
+   &lt;td style=&quot;text-align:right&quot;&gt;79.3&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;DGX Spark (CUDA)&lt;/td&gt; 
+   &lt;td style=&quot;text-align:right&quot;&gt;2,300&lt;/td&gt; 
+   &lt;td style=&quot;text-align:right&quot;&gt;35.7&lt;/td&gt; 
+   &lt;td style=&quot;text-align:right&quot;&gt;40.5&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Gorgon Halo (Radeon 8065S, ROCm)&lt;/td&gt; 
+   &lt;td style=&quot;text-align:right&quot;&gt;1,445&lt;/td&gt; 
+   &lt;td style=&quot;text-align:right&quot;&gt;25.5&lt;/td&gt; 
+   &lt;td style=&quot;text-align:right&quot;&gt;30.1&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;./download_model.sh qwen4-35b-q4k
+./ds4 -m gguf/Qwen4-35B-A3B-Q4_K-Routed-BF16.gguf
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;How much &lt;code&gt;--mtp&lt;/code&gt; helps depends on the text. When we tried 1,024 tokens of C from Redis, the Mac went from 71 to 105 tokens/s, the Spark from 36 to 50 and Gorgon from 26 to 38.&lt;/p&gt; 
+&lt;p&gt;If you want to keep the routed experts in BF16 too, download the unquantized model (105.91 GiB). You can still leave the n-grams on the SSD.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;./download_model.sh qwen4-35b-bf16
+./ds4 -m gguf/Qwen4-35B-A3B-BF16.gguf
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Both files include Qwen&#39;s BF16 vision encoder. Once you get the prompt, try &lt;code&gt;/read image.png&lt;/code&gt;. If you already downloaded the text-only version, run the same download command again. It checks the file and downloads just the extra 861 MiB.&lt;/p&gt; 
+&lt;p&gt;See the &lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/QWEN4_35B.md&quot;&gt;Qwen4 guide&lt;/a&gt; for memory requirements, more benchmarks and a comparison of the two models.&lt;/p&gt; 
+&lt;p&gt;Speculative decoding is opt-in. GLM and Qwen use &lt;code&gt;--mtp&lt;/code&gt;. V4 Flash DSpark needs a matching support GGUF. Qwen4-35B uses exact sampling automatically. See &lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/SPECULATIVE_DECODING.md&quot;&gt;speculative decoding&lt;/a&gt; for setup and when to use &lt;code&gt;--mtp-exact-sampling&lt;/code&gt; with the other models.&lt;/p&gt; 
+&lt;h3&gt;Output and power&lt;/h3&gt; 
+&lt;p&gt;Thinking is enabled by default. Use &lt;code&gt;--nothink&lt;/code&gt; or &lt;code&gt;/nothink&lt;/code&gt; for direct answers, and &lt;code&gt;--think&lt;/code&gt; or &lt;code&gt;/think&lt;/code&gt; to enable it again. For V4.1, &lt;code&gt;ds4&lt;/code&gt; and &lt;code&gt;ds4-agent&lt;/code&gt; also accept &lt;code&gt;--think-level 25&lt;/code&gt; or &lt;code&gt;/think 25&lt;/code&gt;: 1 to 100 sets the reasoning effort, and 0 disables thinking. &lt;code&gt;--think&lt;/code&gt; selects 75, &lt;code&gt;--think-max&lt;/code&gt; selects 100. Changing the level in a conversation rebuilds its cached prefix. The normal sampling defaults are temperature 1, top-p 1, and min-p 0.05; &lt;code&gt;--temp 0&lt;/code&gt; selects greedy output.&lt;/p&gt; 
+&lt;p&gt;For DeepSeek V4, &lt;code&gt;--power N&lt;/code&gt; trades throughput for lower sustained GPU load. The default is 100. V4.1 and GLM currently require &lt;code&gt;--power 100&lt;/code&gt;.&lt;/p&gt; 
+&lt;p&gt;You can steer DeepSeek V4 Flash, V4.1 Flash, GLM 5.3 Flash and Qwen3.8 Flash Next with &lt;code&gt;--dir-steering-file FILE&lt;/code&gt;. In the CLI and the local agent, &lt;code&gt;/steer F&lt;/code&gt; changes the strength for subsequent tokens without rebuilding the KV cache. The CLI can also ease off automatically. For instance, &lt;code&gt;--dir-steering-fade 32&lt;/code&gt; brings FFN steering down to zero over the first 32 tokens of each reply. The &lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/dir-steering/README.md&quot;&gt;steering guide&lt;/a&gt; includes a &lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/dir-steering/README.md#deepseek-v41-flash&quot;&gt;V4.1 Flash 1214 vector and examples&lt;/a&gt; for direct replies and thinking mode.&lt;/p&gt; 
+&lt;p&gt;&lt;code&gt;--prefix-file FILE&lt;/code&gt; preloads complete &lt;code&gt;USER:&lt;/code&gt; / &lt;code&gt;ASSISTANT:&lt;/code&gt; pairs before the live conversation. A turn marker must start a line, roles must alternate, and the last turn must be &lt;code&gt;ASSISTANT:&lt;/code&gt;. To supply just the first few words of each reply, try &lt;code&gt;./ds4 --nothink --inject &quot;Once upon a time&quot; -p &quot;Tell me a story.&quot;&lt;/code&gt; With thinking enabled, &lt;code&gt;--inject&lt;/code&gt; starts the reasoning.&lt;/p&gt; 
+&lt;h3&gt;Perplexity&lt;/h3&gt; 
+&lt;p&gt;How surprising is a piece of code to the model? You can try it on DwarfStar itself and compare two quantizations of the same model.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;./ds4 -m gguf/Qwen4-35B-A3B-Q4_K-Routed-BF16.gguf --perplexity-file ds4.c -n 1000
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;DwarfStar reads the first 32 tokens as context. Then, for each of the next 1,000 tokens, it measures the probability the model gave the token that actually comes next in the file. The text is used as is, without any chat formatting. &lt;code&gt;avg_nll&lt;/code&gt; is log perplexity in nats per token and &lt;code&gt;ppl&lt;/code&gt; is its exponential. Lower means the model found the text more predictable. Use the same file, tokenizer and number of scored tokens for both runs. The prefix and the tokens you score must fit in &lt;code&gt;--ctx&lt;/code&gt;.&lt;/p&gt; 
+&lt;h2&gt;Capability Evaluation&lt;/h2&gt; 
+&lt;p&gt;&lt;code&gt;ds4-eval&lt;/code&gt; runs embedded capability regression tests against a real GGUF. These are DwarfStar integration checks, not official leaderboard scores.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;./ds4-eval -m ds4flash.gguf --trace /tmp/ds4-eval.txt
+./ds4-eval -m ds4flash.gguf --suite hard-smoke
+./ds4-eval -m ds4flash.gguf --suite hard --retry-incomplete
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;The default suite is &lt;code&gt;core&lt;/code&gt;; &lt;code&gt;--suite all&lt;/code&gt; runs core and hard cases. &lt;code&gt;--list-cases&lt;/code&gt; lists tests without loading a model. &lt;code&gt;--plain&lt;/code&gt; selects non-interactive output, and &lt;code&gt;--regrade-trace FILE&lt;/code&gt; scores an existing trace without generating again. Sources and licenses are in &lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/EVAL_DATA.md&quot;&gt;EVAL_DATA.md&lt;/a&gt;. For inference correctness and release checks, read &lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/TESTING.md&quot;&gt;testing&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Speed&lt;/h2&gt; 
+&lt;p&gt;This recorded DeepSeek V4 Flash Q2 sweep uses an M5 Max with 128 GB RAM, 2048-token continued-prefill intervals, and 128 greedy generation tokens per frontier. It is a baseline, not a fresh benchmark of every commit.&lt;/p&gt; 
+&lt;p&gt;&lt;img src=&quot;https://raw.githubusercontent.com/antirez/ds4/main/speed-bench/m5_max_ts.svg?sanitize=true&quot; alt=&quot;M5 Max Flash Q2 throughput&quot; /&gt;&lt;/p&gt; 
+&lt;p&gt;See &lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/PERFORMANCE.md&quot;&gt;performance and benchmarking&lt;/a&gt; for the full numbers, DGX Spark results, comparison conditions, and benchmark commands.&lt;/p&gt; 
+&lt;h2&gt;Detailed Guides&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/MODELS.md&quot;&gt;Models and vision&lt;/a&gt;: Flash, PRO, GLM, Qwen, and matching encoders.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/QWEN38_FLASH_NEXT.md&quot;&gt;Qwen3.8 Flash Next&lt;/a&gt;: model setup, MTP, vision, and validation.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/QWEN4_35B.md&quot;&gt;Qwen4-35B-A3B&lt;/a&gt; covers the original BF16 model, calibrated Q4 expert weights and n-gram memory options.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/SSD_STREAMING.md&quot;&gt;SSD streaming&lt;/a&gt;: run larger than RAM and size the cache.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/DISTRIBUTED.md&quot;&gt;Inference across machines&lt;/a&gt;: two-Mac TP/RDMA and layer pipelines.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/SPECULATIVE_DECODING.md&quot;&gt;Speculative decoding&lt;/a&gt;: DSpark, GLM and Qwen MTP, and sampling.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/SERVER.md&quot;&gt;Serving&lt;/a&gt;: APIs, images, batching, and disk KV caches.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/CLIENTS.md&quot;&gt;Coding agent clients&lt;/a&gt;: Pi, OpenCode, Codex CLI, and Claude Code.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/PERFORMANCE.md&quot;&gt;Performance&lt;/a&gt;: reproducible measurements and recorded baselines.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/docs/TESTING.md&quot;&gt;Testing and development&lt;/a&gt;: regression tests, debugging, and model-building tools.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;Read &lt;a href=&quot;https://raw.githubusercontent.com/antirez/ds4/main/CONTRIBUTING.md&quot;&gt;CONTRIBUTING.md&lt;/a&gt; before sending a pull request.&lt;/p&gt; 
+&lt;h2&gt;Logo&lt;/h2&gt; 
+&lt;p&gt;The DwarfStar logo was designed by hand by Salvatore Sanfilippo, made more graphical with AI, and manually reworked by Ben Gnomino, whose human touch made it rock.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/947e72ab5f760ca01e19a7d59c8198cba7ffb014012b7f17e223548b9fed9d38/antirez/ds4" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>MacsInSpace/mib-cluster-map</title>
+      <link>https://github.com/MacsInSpace/mib-cluster-map</link>
+      <description>&lt;p&gt;Your phone&#39;s map on the digital cluster of VW-group cars with a Harman MIB2/MIB2.5: FREE! Android Auto and Car Play (testing) maps, or turn-arrow, SD-card installer. Pulling as many other projects fixes and ideas as we can find to build support for the widest supporting range of cars. Credits below.&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;MIB Cluster Map&lt;/h1&gt; 
+&lt;p&gt;&lt;a href=&quot;https://buymeacoffee.com/macsinspace&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&amp;amp;logoColor=black&quot; alt=&quot;Buy me a coffee&quot; /&gt;&lt;/a&gt; If this saves you a dealer visit, a &lt;a href=&quot;https://buymeacoffee.com/macsinspace&quot;&gt;coffee&lt;/a&gt; helps pay for the AI tokens that build it.&lt;/p&gt; 
+&lt;p&gt;Puts your phone&#39;s map on the digital cluster of Volkswagen-group cars with a Harman MIB2 / MIB2.5 High head unit (&quot;Discover Pro&quot;).&lt;/p&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Phone&lt;/th&gt; 
+   &lt;th&gt;On the cluster&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Android Auto&lt;/td&gt; 
+   &lt;td&gt;The Google Maps or Waze map, live. Working on many VW, SEAT, Skoda and Audi units&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Android Auto, on firmware without a map profile&lt;/td&gt; 
+   &lt;td&gt;Turn-by-turn arrows, distance and track (&lt;a href=&quot;https://github.com/adi961/mib2-android-auto-vc&quot;&gt;adi961&#39;s jar&lt;/a&gt;, &lt;a href=&quot;https://github.com/MacsInSpace/mib2-android-auto-vc&quot;&gt;our fork&lt;/a&gt;), on SEAT &lt;code&gt;P4708&lt;/code&gt;/&lt;code&gt;P4709&lt;/code&gt; and others&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Apple CarPlay&lt;/td&gt; 
+   &lt;td&gt;The Apple Maps, Google Maps or Waze map, live. Working on VW, SEAT, Skoda and Audi units, best with the iPhone on a cable (&lt;a href=&quot;https://raw.githubusercontent.com/MacsInSpace/mib-cluster-map/main/docs/CarPlay.md&quot;&gt;CarPlay&lt;/a&gt;)&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;p&gt;&lt;strong&gt;Will it work on my car?&lt;/strong&gt; You need a Harman MIB2/MIB2.5 High unit and a digital cluster; the list of firmware that works is in the FAQ: &lt;a href=&quot;https://raw.githubusercontent.com/MacsInSpace/mib-cluster-map/main/docs/FAQ.md#your-car&quot;&gt;Is my car supported?&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;Cars owners have run it on so far (the firmware train decides, not the model; the full list with trains is in the FAQ):&lt;/p&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Make&lt;/th&gt; 
+   &lt;th&gt;Models&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;VW&lt;/td&gt; 
+   &lt;td&gt;Golf 7 / 7.5 (incl. GTE, R, Alltrack), Passat B8 (incl. GTE, Alltrack, R wagon), Tiguan, Arteon&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;SEAT&lt;/td&gt; 
+   &lt;td&gt;Leon / Cupra (&lt;code&gt;P4708&lt;/code&gt;, &lt;code&gt;P4709&lt;/code&gt;), Tarraco&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Skoda&lt;/td&gt; 
+   &lt;td&gt;Superb 3, Kodiaq (&lt;code&gt;P4526&lt;/code&gt;, &lt;code&gt;P4523&lt;/code&gt;)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Audi&lt;/td&gt; 
+   &lt;td&gt;A4 B9 (EU, US, Japan; also with the colour DIS), Q5 FY, A3/S3/RS3 8V, A6/A7/RS7 C7.5 (EU, US, China, Korea, Taiwan), TT 8S, Q2, Q7 4M (China)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Porsche&lt;/td&gt; 
+   &lt;td&gt;Panamera 971 (first car, its own settings: see the FAQ)&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;p&gt;It installs from an SD card as a software update. No toolbox, laptop or command line is needed. The installer checks the unit and installs what fits it: the map, the arrows, or nothing. If nothing fits, it collects the files needed to add your unit and installs nothing.&lt;/p&gt; 
+&lt;p&gt;No VNC and no app on the phone. The phone sends its own cluster video stream, and the head unit passes it to the cluster the same way it sends the built-in VW map.&lt;/p&gt; 
+&lt;p&gt;&lt;img src=&quot;https://raw.githubusercontent.com/MacsInSpace/mib-cluster-map/main/thirdparty/after.jpg&quot; alt=&quot;The phone&#39;s map on a Golf 7.5 cluster&quot; /&gt;&lt;/p&gt; 
+&lt;div class=&quot;markdown-alert markdown-alert-caution&quot;&gt;
+ &lt;p class=&quot;markdown-alert-title&quot;&gt;
+  &lt;svg class=&quot;octicon octicon-stop mr-2&quot; viewbox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;
+   &lt;path d=&quot;M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z&quot;&gt;&lt;/path&gt;
+  &lt;/svg&gt;Caution&lt;/p&gt;
+ &lt;p&gt;This modifies system files on the head unit. A mistake can leave the phone connection, or the whole centre screen, not starting. Use it only on a car you own, keep the SD card, keep the battery charged, and never install or test while driving. No warranty of any kind. Read &lt;a href=&quot;https://raw.githubusercontent.com/MacsInSpace/mib-cluster-map/main/docs/Install.md#safety-and-recovery&quot;&gt;Safety and recovery&lt;/a&gt; first.&lt;/p&gt; 
+&lt;/div&gt; 
+&lt;h2&gt;Install&lt;/h2&gt; 
+&lt;ol&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;strong&gt;Make the SD card.&lt;/strong&gt; Format a 2 to 32 GB card as FAT32. Download the zip from &lt;a href=&quot;https://raw.githubusercontent.com/MacsInSpace/releases&quot;&gt;Releases&lt;/a&gt; and copy everything inside it to the card:&lt;/p&gt; &lt;pre&gt;&lt;code class=&quot;language-text&quot;&gt;(SD card)
+├── ClusterMap/
+├── Custom/
+├── metainfo2.txt
+└── Swdlautorun.txt
+&lt;/code&gt;&lt;/pre&gt; &lt;p&gt;Put it in &lt;strong&gt;SD slot 1&lt;/strong&gt;, with the other slot empty.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;strong&gt;Run the update.&lt;/strong&gt; Engine running or a charger connected. On most units the card starts the update by itself within a couple of minutes (&lt;code&gt;Swdlautorun.txt&lt;/code&gt;; the installer switches it off again when it finishes). If it does not, hold &lt;strong&gt;MENU&lt;/strong&gt; until the service screen appears, then &lt;code&gt;Software updates/versions&lt;/code&gt; &amp;gt; &lt;code&gt;Update&lt;/code&gt; &amp;gt; the SD card &amp;gt; &lt;strong&gt;&lt;code&gt;MIB Cluster Map&lt;/code&gt;&lt;/strong&gt;. Let it finish (a &quot;Version back documentation&quot; screen at the end is normal: press &lt;code&gt;Cancel&lt;/code&gt;), then hold the power button for ten seconds to reboot. Audi: the update menu is &lt;strong&gt;BACK + upper-left&lt;/strong&gt; button and needs developer mode switched on in the head unit (5F). To stop the card starting on its own, rename &lt;code&gt;Swdlautorun.txt&lt;/code&gt; to &lt;code&gt;_Swdlautorun.txt&lt;/code&gt; (see the &lt;a href=&quot;https://raw.githubusercontent.com/MacsInSpace/mib-cluster-map/main/docs/Install.md#route-1-software-update&quot;&gt;Install guide&lt;/a&gt;).&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;strong&gt;Use it.&lt;/strong&gt; Plug in the phone, start a map, and switch the cluster to its map view with the steering wheel buttons. iPhone: once after installing, &lt;strong&gt;Forget This Car&lt;/strong&gt; in its CarPlay settings and plug it in again.&lt;/p&gt; &lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;h3&gt;Settings&lt;/h3&gt; 
+&lt;p&gt;You do not need to edit anything: the map&#39;s size and the area kept clear of the dials ship as &lt;code&gt;auto&lt;/code&gt;, and the installer uses the values owners have tested on your car. What it did is in &lt;code&gt;ClusterMap/update_result.txt&lt;/code&gt; on the card.&lt;/p&gt; 
+&lt;p&gt;The update also adds a &lt;strong&gt;ClusterMap&lt;/strong&gt; screen to the green engineering menu (hold MENU &amp;gt; &lt;code&gt;Testmode&lt;/code&gt; &amp;gt; &lt;code&gt;Green Developer Menu&lt;/code&gt;): status, install, logs and uninstall on the first screen, and three screens under it:&lt;/p&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Screen&lt;/th&gt; 
+   &lt;th&gt;What is there&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;code&gt;ClusterMapPicture&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;Sharper map on/off, map always light / always dark / following the headlights (reboot after)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;code&gt;ClusterMapOptions&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;Hardware decoder on/off, keep the phone&#39;s map on/off (reconnect the phone), cluster map off/on (reboot after)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;code&gt;ClusterMapSupport&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;Files for porting, the turn-arrows switch, the hardware decoder check, performance figures in the log&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;p&gt;Anything else is a line in &lt;code&gt;ClusterMap/gal_dualscreen.conf&lt;/code&gt;: change it, then install again. &lt;strong&gt;Why there are settings:&lt;/strong&gt; the cockpits differ (800×480 on most VWs, 1010×376 on SEAT and Skoda, 1440×455 on many Audis, 800×298 on the A6/A7, each with different dials), the phones size their maps from numbers the car gives them, and some fixes suit only some cars. So everything ships as &lt;code&gt;auto&lt;/code&gt; (the values owners of your car have tested) or switched off. The &lt;a href=&quot;https://raw.githubusercontent.com/MacsInSpace/mib-cluster-map/main/docs/Settings.md&quot;&gt;Settings&lt;/a&gt; page explains each one, grouped by what it fixes; the file on the card uses the same sections. The values owners settled on, and the green menu and SSH routes, are in the &lt;a href=&quot;https://raw.githubusercontent.com/MacsInSpace/mib-cluster-map/main/docs/Install.md&quot;&gt;Install guide&lt;/a&gt;.&lt;/p&gt; 
+&lt;p&gt;&lt;strong&gt;Updating:&lt;/strong&gt; install the new release over the old one; your settings are kept. &lt;strong&gt;Uninstall:&lt;/strong&gt; green menu &amp;gt; &lt;code&gt;ClusterMap&lt;/code&gt; &amp;gt; &lt;strong&gt;Uninstall and restore original state&lt;/strong&gt;, then reboot (or see the &lt;a href=&quot;https://raw.githubusercontent.com/MacsInSpace/mib-cluster-map/main/docs/FAQ.md#installing-and-updating&quot;&gt;FAQ&lt;/a&gt;).&lt;/p&gt; 
+&lt;h2&gt;Questions&lt;/h2&gt; 
+&lt;p&gt;The &lt;a href=&quot;https://raw.githubusercontent.com/MacsInSpace/mib-cluster-map/main/docs/FAQ.md&quot;&gt;FAQ&lt;/a&gt; answers the ones that come up most: which cars work, updating, where settings are, the map going when a route starts, sending logs, what the cockpit can and cannot show, CarPlay sizes. Write in any language. Other questions: open an &lt;a href=&quot;https://github.com/MacsInSpace/mib-cluster-map/issues&quot;&gt;issue&lt;/a&gt; with your car, firmware train and &lt;code&gt;update_result.txt&lt;/code&gt;.&lt;/p&gt; 
+&lt;h2&gt;Where the project stands&lt;/h2&gt; 
+&lt;p&gt;The project began with one Golf, and that car has worked for a while. It now reaches VW, SEAT, Skoda and Audi units thanks to owners who sent logs and photos from their own cars. It is still maintained, but by one person with a day job, so replies come a few times a week rather than daily, and releases come when something is confirmed on a car.&lt;/p&gt; 
+&lt;p&gt;What would help most now is people who work on the code directly: port your own firmware in a fork (an AI assistant makes this far more approachable than it sounds), fix what you find, and send a pull request. The &lt;a href=&quot;https://raw.githubusercontent.com/MacsInSpace/mib-cluster-map/main/CONTRIBUTING.md&quot;&gt;Contributing guide&lt;/a&gt; explains how, including a step-by-step for porting your own car.&lt;/p&gt; 
+&lt;h2&gt;Documentation&lt;/h2&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Page&lt;/th&gt; 
+   &lt;th&gt;For&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://raw.githubusercontent.com/MacsInSpace/mib-cluster-map/main/docs/FAQ.md&quot;&gt;FAQ&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Supported cars, updating, common problems, what it can and cannot do&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://raw.githubusercontent.com/MacsInSpace/mib-cluster-map/main/docs/Features.md&quot;&gt;Features&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Every feature asked for: available, on the to-do list, not possible, not planned&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://raw.githubusercontent.com/MacsInSpace/mib-cluster-map/main/docs/Install.md&quot;&gt;Install guide&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Install routes, the menu, settings, logs, safety and recovery, getting your unit added&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://raw.githubusercontent.com/MacsInSpace/mib-cluster-map/main/docs/Settings.md&quot;&gt;Settings&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Every setting, why it exists, and when to change it&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://raw.githubusercontent.com/MacsInSpace/mib-cluster-map/main/docs/CarPlay.md&quot;&gt;CarPlay&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;The CarPlay map: design, status, testing&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://raw.githubusercontent.com/MacsInSpace/mib-cluster-map/main/docs/Development.md&quot;&gt;Development&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;How it works, what was learned, adding a firmware, building&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://raw.githubusercontent.com/MacsInSpace/mib-cluster-map/main/docs/research/wireless.md&quot;&gt;Native wireless&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Why the unit itself won&#39;t do wireless Android Auto or CarPlay (2.4 GHz only), and the tests&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://raw.githubusercontent.com/MacsInSpace/mib-cluster-map/main/CONTRIBUTING.md&quot;&gt;Contributing&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Forks, pull requests, using an AI assistant, and porting your own car&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;h2&gt;Reporting a problem&lt;/h2&gt; 
+&lt;p&gt;Open an issue with your car, firmware train, what you did and what you saw. Attach &lt;code&gt;update_result.txt&lt;/code&gt; and the logs from green menu &lt;strong&gt;Save logs to SD&lt;/strong&gt;, saved before rebooting: without them most reports can&#39;t be looked into. Attach them on the website: replies to GitHub emails lose attachments. A fix of your own is even better, as a pull request. Read them first: the system log can contain phone names and Bluetooth addresses.&lt;/p&gt; 
+&lt;h2&gt;Credits&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;strong&gt;chopinwong01&lt;/strong&gt;: &lt;a href=&quot;https://github.com/chopinwong01/mhi2-android-auto-video-vc&quot;&gt;mhi2-android-auto-video-vc&lt;/a&gt;, the hook and player this project is forked from. Its design notes and development story stay there.&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;andrewleech&lt;/strong&gt; and &lt;strong&gt;OneB1t&lt;/strong&gt;: VcMOSTRenderMqb, the cluster rendering path the player derives from.&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;jilleb&lt;/strong&gt;, &lt;strong&gt;olli991&lt;/strong&gt; and contributors: the MQB Coding MIB2 Toolbox. Its &lt;code&gt;NavActiveIgnore.jar&lt;/code&gt; (contributed by andrewleech) and the signed header of its update metadata are bundled unmodified under &lt;code&gt;thirdparty/&lt;/code&gt; (MIT).&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;adi961&lt;/strong&gt;: mib2-android-auto-vc, the turn-arrows jar. Bundled under &lt;code&gt;thirdparty/&lt;/code&gt; (MIT) as the arrows mode, built from &lt;a href=&quot;https://github.com/MacsInSpace/mib2-android-auto-vc&quot;&gt;our maintained fork&lt;/a&gt;.&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;harman-f&lt;/strong&gt; (&lt;a href=&quot;https://github.com/harman-f/mhi2_altscreen_carplay&quot;&gt;mhi2_altscreen_carplay&lt;/a&gt;) and &lt;strong&gt;aberbic&lt;/strong&gt; (&lt;a href=&quot;https://github.com/aberbic/Audi-MHI2-Virtual-Cockpit-Altscreen-CarPlay-AndroidAuto&quot;&gt;Audi MHI2 AltScreen&lt;/a&gt;): the open CarPlay cluster work the CarPlay map builds on. harman-f&#39;s hook is included from source under GPL-3.0; the A7&#39;s steering-wheel zoom follows aberbic&#39;s (&lt;code&gt;changeMapZoomLevel&lt;/code&gt; over loopback UDP).&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;Mr-MIBonk&lt;/strong&gt; (&lt;a href=&quot;https://github.com/Mr-MIBonk/M.I.B._More-Incredible-Bash&quot;&gt;M.I.B.&lt;/a&gt;): the &lt;code&gt;Swdlautorun.txt&lt;/code&gt; trigger for installing without the service menu, and harman-f&#39;s Audi build of &lt;code&gt;NavActiveIgnore.jar&lt;/code&gt; from it, bundled unmodified under &lt;code&gt;thirdparty/navactiveignore-audi/&lt;/code&gt; (GPL-2.0) for the A6/A7 C7.5.&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;AMDFX60&lt;/strong&gt; (&lt;a href=&quot;https://github.com/AMDFX60/mib-cluster-map&quot;&gt;Skoda fork&lt;/a&gt;): the sharper-map full-frame mode, the fix for insets above 127 and the player priority setting, car-tested on his Superb and merged back here.&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;kashavsehra&lt;/strong&gt; (Kash): the Audi A3/S3 8V from first request to one of the best-running cars (#51): its profile, the manual crop (#85) and the 720p/1080p modes with the hardware display path (#125), Android Auto cover art and playback time on the A3 cockpit (#195), plus research and help for other owners across dozens of threads.&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;uvera&lt;/strong&gt;: the Audi A6/A7 C7.5 install fix, the CarPlay steering-wheel zoom and the Audi NavActiveIgnore (#91), and the Chinese &lt;code&gt;K1006_2&lt;/code&gt; (#93).&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;pepsonEL&lt;/strong&gt;: the Skoda &lt;code&gt;P4526&lt;/code&gt; (#15), its music info (#69) and logs and photos from every release since.&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;totocastellano-cmd&lt;/strong&gt;: the VW &lt;code&gt;K4525&lt;/code&gt; Tiguan road tests and settings (#27, #20) and the wireless adapter findings (#12).&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;bravo2409&lt;/strong&gt; and &lt;strong&gt;tuttiefruttie&lt;/strong&gt;: the long CarPlay test runs on the cockpit (#19) that shaped its layout, insets and track info.&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;kkrvch&lt;/strong&gt; (&lt;a href=&quot;https://github.com/kkrvch/mib-std2-kombibridge&quot;&gt;mib-std2-kombibridge&lt;/a&gt;): the Android Auto 1.7 navigation decoder for MIB2 Standard. Its message layout and manoeuvre table are ported into &lt;code&gt;src/nav_translate.c&lt;/code&gt;, with the author&#39;s kind permission, so the turn arrows can survive newer Android Auto versions. Thank you!&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;lito69&lt;/strong&gt;, &lt;strong&gt;tulio150&lt;/strong&gt; and &lt;strong&gt;DaniFR3&lt;/strong&gt;: car tests and porting files for the SEAT and the settings. Thanks also to lito69 for finding kombibridge and pointing us to it.&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;kamgurgul&lt;/strong&gt;, &lt;strong&gt;wasimlhr&lt;/strong&gt; and &lt;strong&gt;luka-dev&lt;/strong&gt;: the MHI2Q projects whose notes led to the connection-loop fix, and the open QNX toolchain.&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;FFmpeg&lt;/strong&gt;: H.264 decoding, statically linked, LGPL v2.1 or later.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;License&lt;/h2&gt; 
+&lt;p&gt;GPL-3.0, the same as upstream. See &lt;a href=&quot;https://raw.githubusercontent.com/MacsInSpace/mib-cluster-map/main/LICENSE&quot;&gt;LICENSE&lt;/a&gt;. Release packages contain files built from this source plus the MIT-licensed items above. They contain no Volkswagen, Harman or Apple program files.&lt;/p&gt; 
+&lt;p&gt;Not affiliated with or endorsed by Volkswagen AG, Harman, Google or Apple. Android Auto and Google Maps are trademarks of Google LLC; CarPlay and Apple Maps are trademarks of Apple Inc.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/873ed31de8dfd4c596bbb5b67d178fd043ff0ed7c6c5896377eb9986663729c3/MacsInSpace/mib-cluster-map" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>tr4m0ryp/tr4mpass</title>
+      <link>https://github.com/tr4m0ryp/tr4mpass</link>
+      <description>&lt;p&gt;Free, open-source iCloud activation lock bypass tool. Remove iCloud lock from iPhone 5s through iPhone 15 Pro (iOS 12-26.1). Fully offline -- no servers, no payments. Supports checkm8 (A5-A11) and session activation (A12+).&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;tr4mpass: iCloud Activation Lock Bypass&lt;/h1&gt; 
+&lt;p align=&quot;center&quot;&gt; &lt;a href=&quot;https://x.com/tr4m0ryp&quot;&gt;&lt;img alt=&quot;Follow on X&quot; src=&quot;https://img.shields.io/badge/X-@tr4m0ryp-000000?logo=x&amp;amp;logoColor=white&quot; /&gt;&lt;/a&gt; &lt;/p&gt; 
+&lt;h1&gt;New improved version will be released soon&lt;/h1&gt; 
+&lt;p&gt;Free, open-source tool that removes iCloud activation lock from iPhones and iPads. Runs locally on your computer -- no servers, no payments, no accounts needed. Just plug in your device and run.&lt;/p&gt; 
+&lt;p&gt;&lt;strong&gt;Supports iOS 12 through 26.1 | iPhone 5s through iPhone 15 Pro&lt;/strong&gt;&lt;/p&gt; 
+&lt;p&gt;&lt;em&gt;&lt;strong&gt;For developers and security researchers: read &lt;a href=&quot;https://raw.githubusercontent.com/tr4m0ryp/tr4mpass/main/26.3-vulnerability.md&quot;&gt;&lt;code&gt;26.3-vulnerability.md&lt;/code&gt;&lt;/a&gt; for potential vulnerabilities that could enable bypass on iOS 26.3 and later.&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;How to Use&lt;/h2&gt; 
+&lt;h3&gt;1. Download&lt;/h3&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;git clone https://github.com/tr4m0ryp/tr4mpass.git
+cd tr4mpass
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;2. Run&lt;/h3&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;./start.sh
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;That&#39;s it. The script will:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Install everything needed (works on macOS, Linux, and Windows via WSL)&lt;/li&gt; 
+ &lt;li&gt;Build the tool automatically&lt;/li&gt; 
+ &lt;li&gt;Detect your device when you plug it in&lt;/li&gt; 
+ &lt;li&gt;Guide you into DFU mode step by step&lt;/li&gt; 
+ &lt;li&gt;Run the bypass&lt;/li&gt; 
+ &lt;li&gt;Tell you when it&#39;s done&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;blockquote&gt; 
+ &lt;p&gt;&lt;strong&gt;Best results for A5-A11/checkm8:&lt;/strong&gt; use native Linux (including Kali) or macOS with direct USB access. WSL + usbipd can miss checkm8 timing windows.&lt;/p&gt; 
+&lt;/blockquote&gt; 
+&lt;h3&gt;3. Put Your Device in DFU Mode&lt;/h3&gt; 
+&lt;p&gt;The script will walk you through this, but here&#39;s the short version:&lt;/p&gt; 
+&lt;p&gt;&lt;strong&gt;iPhone 7 and older (Home button):&lt;/strong&gt;&lt;/p&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;Connect to your computer via USB&lt;/li&gt; 
+ &lt;li&gt;Hold Power + Home for 10 seconds&lt;/li&gt; 
+ &lt;li&gt;Release Power, keep holding Home for 5 more seconds&lt;/li&gt; 
+ &lt;li&gt;Screen should be completely black (no Apple logo)&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;p&gt;&lt;strong&gt;iPhone 8, X, and newer (Face ID / no Home button):&lt;/strong&gt;&lt;/p&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;Connect to your computer via USB&lt;/li&gt; 
+ &lt;li&gt;Quick-press Volume Up, quick-press Volume Down&lt;/li&gt; 
+ &lt;li&gt;Hold Side button until screen goes black&lt;/li&gt; 
+ &lt;li&gt;Hold Side + Volume Down for 5 seconds&lt;/li&gt; 
+ &lt;li&gt;Release Side, keep holding Volume Down for 10 seconds&lt;/li&gt; 
+ &lt;li&gt;Screen should be completely black&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;Supported Devices&lt;/h2&gt; 
+&lt;h3&gt;iPhone&lt;/h3&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Device&lt;/th&gt; 
+   &lt;th&gt;Chip&lt;/th&gt; 
+   &lt;th&gt;Bypass Method&lt;/th&gt; 
+   &lt;th&gt;Signal Preserved&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPhone 5s&lt;/td&gt; 
+   &lt;td&gt;A7&lt;/td&gt; 
+   &lt;td&gt;Path A (checkm8)&lt;/td&gt; 
+   &lt;td&gt;No (WiFi only)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPhone 6 / 6 Plus&lt;/td&gt; 
+   &lt;td&gt;A8&lt;/td&gt; 
+   &lt;td&gt;Path A (checkm8)&lt;/td&gt; 
+   &lt;td&gt;No (WiFi only)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPhone 6s / 6s Plus&lt;/td&gt; 
+   &lt;td&gt;A9&lt;/td&gt; 
+   &lt;td&gt;Path A (checkm8)&lt;/td&gt; 
+   &lt;td&gt;Yes&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPhone SE (1st gen)&lt;/td&gt; 
+   &lt;td&gt;A9&lt;/td&gt; 
+   &lt;td&gt;Path A (checkm8)&lt;/td&gt; 
+   &lt;td&gt;Yes&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPhone 7 / 7 Plus&lt;/td&gt; 
+   &lt;td&gt;A10&lt;/td&gt; 
+   &lt;td&gt;Path A (checkm8)&lt;/td&gt; 
+   &lt;td&gt;Yes&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPhone 8 / 8 Plus&lt;/td&gt; 
+   &lt;td&gt;A11&lt;/td&gt; 
+   &lt;td&gt;Path A (checkm8)&lt;/td&gt; 
+   &lt;td&gt;Yes&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPhone X&lt;/td&gt; 
+   &lt;td&gt;A11&lt;/td&gt; 
+   &lt;td&gt;Path A (checkm8)&lt;/td&gt; 
+   &lt;td&gt;Yes&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPhone XR&lt;/td&gt; 
+   &lt;td&gt;A12&lt;/td&gt; 
+   &lt;td&gt;Path B (session)&lt;/td&gt; 
+   &lt;td&gt;Yes&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPhone XS / XS Max&lt;/td&gt; 
+   &lt;td&gt;A12&lt;/td&gt; 
+   &lt;td&gt;Path B (session)&lt;/td&gt; 
+   &lt;td&gt;Yes&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPhone 11 / Pro / Pro Max&lt;/td&gt; 
+   &lt;td&gt;A13&lt;/td&gt; 
+   &lt;td&gt;Path B (session)&lt;/td&gt; 
+   &lt;td&gt;Yes&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPhone SE (2nd gen)&lt;/td&gt; 
+   &lt;td&gt;A13&lt;/td&gt; 
+   &lt;td&gt;Path B (session)&lt;/td&gt; 
+   &lt;td&gt;Yes&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPhone 12 / Mini / Pro / Pro Max&lt;/td&gt; 
+   &lt;td&gt;A14&lt;/td&gt; 
+   &lt;td&gt;Path B (session)&lt;/td&gt; 
+   &lt;td&gt;Yes&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPhone 13 / Mini / Pro / Pro Max&lt;/td&gt; 
+   &lt;td&gt;A15&lt;/td&gt; 
+   &lt;td&gt;Path B (session)&lt;/td&gt; 
+   &lt;td&gt;Yes&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPhone SE (3rd gen)&lt;/td&gt; 
+   &lt;td&gt;A15&lt;/td&gt; 
+   &lt;td&gt;Path B (session)&lt;/td&gt; 
+   &lt;td&gt;Yes&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPhone 14 / Plus&lt;/td&gt; 
+   &lt;td&gt;A15&lt;/td&gt; 
+   &lt;td&gt;Path B (session)&lt;/td&gt; 
+   &lt;td&gt;Yes&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPhone 14 Pro / Pro Max&lt;/td&gt; 
+   &lt;td&gt;A16&lt;/td&gt; 
+   &lt;td&gt;Path B (session)&lt;/td&gt; 
+   &lt;td&gt;Yes&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPhone 15 / Plus&lt;/td&gt; 
+   &lt;td&gt;A16&lt;/td&gt; 
+   &lt;td&gt;Path B (session)&lt;/td&gt; 
+   &lt;td&gt;Yes&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPhone 15 Pro / Pro Max&lt;/td&gt; 
+   &lt;td&gt;A17&lt;/td&gt; 
+   &lt;td&gt;Path B (session)&lt;/td&gt; 
+   &lt;td&gt;Yes&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;h3&gt;iPad&lt;/h3&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Device&lt;/th&gt; 
+   &lt;th&gt;Chip&lt;/th&gt; 
+   &lt;th&gt;Bypass Method&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPad Air&lt;/td&gt; 
+   &lt;td&gt;A7&lt;/td&gt; 
+   &lt;td&gt;Path A (checkm8)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPad Air 2&lt;/td&gt; 
+   &lt;td&gt;A8X&lt;/td&gt; 
+   &lt;td&gt;Path A (checkm8)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPad mini 4&lt;/td&gt; 
+   &lt;td&gt;A8&lt;/td&gt; 
+   &lt;td&gt;Path A (checkm8)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPad Pro (1st gen)&lt;/td&gt; 
+   &lt;td&gt;A9X&lt;/td&gt; 
+   &lt;td&gt;Path A (checkm8)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPad (5th-7th gen)&lt;/td&gt; 
+   &lt;td&gt;A9-A10&lt;/td&gt; 
+   &lt;td&gt;Path A (checkm8)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPad Pro (2nd gen)&lt;/td&gt; 
+   &lt;td&gt;A10X&lt;/td&gt; 
+   &lt;td&gt;Path A (checkm8)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPad Pro (3rd/4th gen)&lt;/td&gt; 
+   &lt;td&gt;A12/A12Z&lt;/td&gt; 
+   &lt;td&gt;Path B (session)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPad Air (4th/5th gen)&lt;/td&gt; 
+   &lt;td&gt;A14/M1&lt;/td&gt; 
+   &lt;td&gt;Path B (session)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPad Pro (5th/6th gen)&lt;/td&gt; 
+   &lt;td&gt;M1/M2&lt;/td&gt; 
+   &lt;td&gt;Path B (session)&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;h3&gt;Other&lt;/h3&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Device&lt;/th&gt; 
+   &lt;th&gt;Chip&lt;/th&gt; 
+   &lt;th&gt;Bypass Method&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPod touch (6th gen)&lt;/td&gt; 
+   &lt;td&gt;A8&lt;/td&gt; 
+   &lt;td&gt;Path A (checkm8)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iPod touch (7th gen)&lt;/td&gt; 
+   &lt;td&gt;A10&lt;/td&gt; 
+   &lt;td&gt;Path A (checkm8)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Apple TV 4K (1st gen)&lt;/td&gt; 
+   &lt;td&gt;A10X&lt;/td&gt; 
+   &lt;td&gt;Path A (checkm8)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Apple Watch Series 1-3&lt;/td&gt; 
+   &lt;td&gt;S1P/S3&lt;/td&gt; 
+   &lt;td&gt;Path A (checkm8)&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;What Does &quot;Signal Preserved&quot; Mean?&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;strong&gt;Yes&lt;/strong&gt; -- After bypass, your iPhone keeps full cellular service (calls, texts, data). SIM card works normally.&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;No (WiFi only)&lt;/strong&gt; -- After bypass, the device works on WiFi but cellular service is disabled. This applies to older devices (A7/A8) and all WiFi-only iPads.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;Advanced Usage&lt;/h2&gt; 
+&lt;p&gt;If you prefer to run things manually instead of using &lt;code&gt;start.sh&lt;/code&gt;:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;# Build
+make
+
+# Just identify your device (no bypass)
+./tr4mpass --detect-only
+
+# Run with full debug output
+./tr4mpass --verbose
+
+# Force a specific bypass path
+./tr4mpass --force-path-a    # checkm8 (A5-A11 devices)
+./tr4mpass --force-path-b    # session activation (A12+ devices)
+
+# Preview what would happen without doing it
+./tr4mpass --dry-run
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;Manual dependency install -- macOS&lt;/summary&gt; 
+ &lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;brew install libimobiledevice libirecovery libusb libplist openssl pkg-config
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;/details&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;Manual dependency install -- Linux (Debian/Ubuntu)&lt;/summary&gt; 
+ &lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;sudo apt-get install -y \
+    libimobiledevice-dev libusb-1.0-0-dev libplist-dev \
+    libssl-dev libssh2-1-dev pkg-config build-essential usbutils usbmuxd
+
+# Debian/Kali package names vary by release for libirecovery and libcurl dev:
+sudo apt-get install -y libirecovery-1.0-dev || sudo apt-get install -y libirecovery-dev
+sudo apt-get install -y libcurl4-openssl-dev || sudo apt-get install -y libcurl4-gnutls-dev
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;/details&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;Manual dependency install -- Linux (Fedora)&lt;/summary&gt; 
+ &lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;sudo dnf install -y \
+    libimobiledevice-devel libirecovery-devel libusb1-devel \
+    libplist-devel openssl-devel pkg-config gcc make
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;/details&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;Windows&lt;/summary&gt; 
+ &lt;p&gt;Native Windows is not supported. Install WSL first:&lt;/p&gt; 
+ &lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;wsl --install
+&lt;/code&gt;&lt;/pre&gt; 
+ &lt;p&gt;Then open a WSL terminal and follow the Linux instructions.&lt;/p&gt; 
+&lt;/details&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;How It Works (Technical)&lt;/h2&gt; 
+&lt;p&gt;tr4mpass has two bypass paths, selected automatically based on your device&#39;s chip:&lt;/p&gt; 
+&lt;h3&gt;Path A -- checkm8 (A5 through A11)&lt;/h3&gt; 
+&lt;p&gt;Uses a permanent hardware vulnerability in the BootROM (the very first code that runs when the device powers on). This vulnerability cannot be patched by Apple because the BootROM is burned into silicon at the factory.&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;DFU Mode -&amp;gt; checkm8 exploit -&amp;gt; load ramdisk -&amp;gt; jailbreak kernel
+-&amp;gt; inject activation record -&amp;gt; cleanup Setup.app -&amp;gt; verify
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;Path B -- Session Activation (A12 and later)&lt;/h3&gt; 
+&lt;p&gt;Does not use a hardware exploit. Instead, it manipulates the device&#39;s identity in DFU mode, then uses Apple&#39;s own activation protocol (drmHandshake session mode) to change the lock state.&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;DFU Mode -&amp;gt; identity manipulation -&amp;gt; signal detection
+-&amp;gt; session handshake -&amp;gt; activation record -&amp;gt; cleanup -&amp;gt; verify
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;Architecture&lt;/h3&gt; 
+&lt;pre&gt;&lt;code&gt;+-------------------------+
+|        start.sh         |  Guided wrapper (OS detect, deps, DFU guide)
++-------------------------+
+|         main.c          |  CLI, device detection, path selection
++-------------------------+
+|  Path A    |   Path B   |  Bypass strategies
++------------+------------+
+| checkm8    | identity   |  Exploit / manipulation
+| jailbreak  | session    |  Activation protocol
++------------+------------+
+| DFU protocol | activation record | deletescript |
++--------------+-------------------+--------------+
+| libusb | libimobiledevice | libplist | OpenSSL  |
++--------+------------------+---------+----------+
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;Source Files&lt;/h3&gt; 
+&lt;p&gt;The codebase is written in C99 (21 source files, 20 headers). Every file is under 300 lines. The Makefile auto-discovers all sources -- no manual file lists.&lt;/p&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Module&lt;/th&gt; 
+   &lt;th&gt;What it does&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;code&gt;src/main.c&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;Entry point, CLI args, orchestration&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;code&gt;src/device/&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;Device detection (USB + libimobiledevice), chip database (A5-A17)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;code&gt;src/exploit/&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;checkm8 exploit stages, DFU protocol, payload assembly&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;code&gt;src/bypass/&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;Path A, Path B, signal detection, deletescript, AFC utils&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;code&gt;src/activation/&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;Activation client, session protocol, record builder&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;code&gt;src/util/&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;Logging, plist helpers, USB helpers&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;iOS 26.3+ (Research in Progress)&lt;/h2&gt; 
+&lt;p&gt;Current bypass methods work up to iOS 26.1. For iOS 26.2 and later, Apple hardened several security layers that break existing approaches.&lt;/p&gt; 
+&lt;p&gt;We have identified a potential bypass vector through &lt;strong&gt;VU#346053&lt;/strong&gt; -- an unpatched vulnerability in Apple&#39;s activation server that accepts unsigned XML payloads. This could enable bypass via a captive portal during device setup, without needing any exploit or jailbreak.&lt;/p&gt; 
+&lt;p&gt;&lt;strong&gt;This is not implemented yet.&lt;/strong&gt; See &lt;a href=&quot;https://raw.githubusercontent.com/tr4m0ryp/tr4mpass/main/26.3-vulnerability.md&quot;&gt;&lt;code&gt;26.3-vulnerability.md&lt;/code&gt;&lt;/a&gt; for the full technical analysis, proposed attack chain, and implementation roadmap.&lt;/p&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;Disclaimer&lt;/h2&gt; 
+&lt;p&gt;This tool is for &lt;strong&gt;authorized security research only&lt;/strong&gt; (Apple Security Bounty program).&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Only use on devices you own or have written authorization to test.&lt;/li&gt; 
+ &lt;li&gt;Bypassing activation lock on stolen devices is illegal.&lt;/li&gt; 
+ &lt;li&gt;No warranty. Use at your own risk.&lt;/li&gt; 
+ &lt;li&gt;Results are not guaranteed for every device or iOS version.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;References&lt;/h2&gt; 
+&lt;p&gt;This project was built on extensive research and analysis of open-source tools, security disclosures, Apple documentation, and community knowledge.&lt;/p&gt; 
+&lt;h3&gt;Open-Source Tools and Libraries&lt;/h3&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Project&lt;/th&gt; 
+   &lt;th&gt;What we used it for&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/0x7ff/gaster&quot;&gt;gaster&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;checkm8 exploit implementation in C -- chip offsets, ROP chains, exploit stages, shellcode structure&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/axi0mX/ipwndfu&quot;&gt;ipwndfu&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Original checkm8 exploit reference (Python) -- payload structure, heap spray parameters&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/libimobiledevice/libimobiledevice&quot;&gt;libimobiledevice&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Device communication, lockdownd, mobileactivation API&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/libimobiledevice/libideviceactivation&quot;&gt;libideviceactivation&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Activation record handling, drmHandshake protocol&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/danielpaulus/go-ios&quot;&gt;go-ios&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;mobileactivation module -- session protocol, handshake sequence, activation flow&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/doronz88/pymobiledevice3&quot;&gt;pymobiledevice3&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Python reference for activation protocol and mobile services&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/checkra1n/PongoOS&quot;&gt;checkra1n / PongoOS&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Pre-boot execution environment, jailbreak reference for A5-A11&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/palera1n/palera1n&quot;&gt;palera1n&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Modern checkm8-based jailbreak, ramdisk builder&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/tihmstar/jbinit&quot;&gt;jbinit&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;iOS booter ramdisk creator for checkm8 devices&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/alwaysappleftd/Lockra1n_v2.0&quot;&gt;Lockra1n&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Untethered iCloud bypass reference (iOS 15-16.7.8)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/i3T4AN/LIBRE-HACKTIVATOR_iOS_12-16&quot;&gt;LIBRE-HACKTIVATOR&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Deletescript reference -- per-iOS-version cleanup scripts&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/Hacktivation/iOS-Hacktivation-Toolkit&quot;&gt;iOS-Hacktivation-Toolkit&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Per-version mobileactivationd patching scripts&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/LinhOnii/Onii_Ramdisk&quot;&gt;Onii_Ramdisk&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Free iCloud bypass ramdisk tool&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/Tihmstar/img4tool&quot;&gt;img4tool&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;IMG4 firmware container extraction&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/Tihmstar/iBoot64Patcher&quot;&gt;iBoot64Patcher&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Bootloader patching for ramdisk loading&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/cfw-project/ramdiskutil&quot;&gt;ramdiskutil&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;iOS restore ramdisk customization&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/malus-security/iextractor&quot;&gt;iExtractor&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Automated IPSW firmware extraction&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;h3&gt;Security Research and Disclosures&lt;/h3&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Source&lt;/th&gt; 
+   &lt;th&gt;Relevance&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/JGoyd/iOS-Activation-Flaw&quot;&gt;VU#346053 -- iOS Activation Flaw&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Unpatched XML injection at &lt;a href=&quot;http://humb.apple.com/humbug/baa&quot;&gt;humb.apple.com/humbug/baa&lt;/a&gt; (iOS 26.3+ bypass vector)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://seclists.org/fulldisclosure/2025/Jun/27&quot;&gt;Full Disclosure: iOS Activation Flaw&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Original public disclosure of VU#346053 (June 2025)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://theapplewiki.com/wiki/Checkm8_Exploit&quot;&gt;CVE-2019-8900 -- checkm8&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;BootROM use-after-free vulnerability (A5-A11)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://theapplewiki.com/wiki/CoreTrust&quot;&gt;CVE-2023-41991 -- CoreTrust&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Code signing bypass (patched iOS 17.0.1), explains why persistent signing fails on iOS 18+&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://support.apple.com/en-us/100100&quot;&gt;CVE-2026-20687 -- Kernel UAF&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;IOCommandGate use-after-free via AppleKeyStore race condition (iOS 26.1-26.3)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://support.apple.com/en-us/100100&quot;&gt;CVE-2026-28859 -- WebKit Sandbox Escape&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Memory handling bug allowing process to escape sandbox (patched iOS 26.4)&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;h3&gt;Apple Documentation&lt;/h3&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Source&lt;/th&gt; 
+   &lt;th&gt;What it covers&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://support.apple.com/en-us/108794&quot;&gt;Apple Activation Lock&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Official activation lock documentation&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://security.apple.com/bounty/&quot;&gt;Apple Security Bounty&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Bug bounty program this research falls under&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://support.apple.com/guide/security/sec59b0b31ff&quot;&gt;Secure Enclave&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;SEP architecture and activation state storage&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://theapplewiki.com/wiki/Firmware_Keys&quot;&gt;The Apple Wiki -- Firmware Keys&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Decryption keys for IPSW ramdisk extraction&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://www.theiphonewiki.com/wiki/Activation_Token&quot;&gt;The iPhone Wiki -- Activation Token&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Activation record plist format and fields&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://www.theiphonewiki.com/wiki/WildcardTicket&quot;&gt;The iPhone Wiki -- WildcardTicket&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Activation ticket structure (TEA-CBC encryption)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://www.theiphonewiki.com/wiki//Applications/Setup.app&quot;&gt;The iPhone Wiki -- Setup.app&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Setup Assistant paths targeted by deletescript&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://theapplewiki.com/wiki/Albert&quot;&gt;Albert Server&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Apple&#39;s activation server endpoints&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;h3&gt;Analysis and Articles&lt;/h3&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Source&lt;/th&gt; 
+   &lt;th&gt;Topic&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://gbhackers.com/apple-ios-activation-flaw-enables-injection/&quot;&gt;GBHackers -- iOS Activation Flaw&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;VU#346053 technical analysis&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://cybersecuritynews.com/apples-ios-activation-vulnerability/&quot;&gt;CyberSecurity News -- Activation Vulnerability&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;VU#346053 impact analysis&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://medium.com/@saadanashraf86/the-unpatchable-flaw-a-deep-dive-into-apples-dfu-mode-and-the-checkm8-exploit-0d3dae2a2075&quot;&gt;checkm8 Deep Dive (Medium)&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;checkm8 exploit mechanics&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://zimperium.com/blog/zimperium-analysis-of-checkm8&quot;&gt;Zimperium -- checkm8 Analysis&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Security industry analysis of checkm8&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://habr.com/en/companies/dsec/articles/472762/&quot;&gt;Habr -- checkm8 Technical Analysis&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Detailed technical breakdown of the DFU UAF&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://blackhat.com/docs/us-16/materials/us-16-Mandt-Demystifying-The-Secure-Enclave-Processor.pdf&quot;&gt;Black Hat 2016 -- Demystifying the SEP&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;Secure Enclave architecture research&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://research.dynastic.co/2019/03/01/codesign-bypass&quot;&gt;Dynastic Research -- iOS Codesign Bypass&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;CoreTrust/AMFI bypass history&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;h3&gt;Commercial Tools Analyzed&lt;/h3&gt; 
+&lt;p&gt;During development, the following proprietary tools were analyzed to understand bypass flows and protocol implementations:&lt;/p&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Tool&lt;/th&gt; 
+   &lt;th&gt;Version&lt;/th&gt; 
+   &lt;th&gt;What we extracted&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;a href=&quot;http://Checkm8.info&quot;&gt;Checkm8.info&lt;/a&gt; Software&lt;/td&gt; 
+   &lt;td&gt;9.5&lt;/td&gt; 
+   &lt;td&gt;Two-section architecture (A5-A11 vs A12+), DFU exploit flow, FActivation protocol, offline bypass method, bundled go-ios binary, ipwndfu payloads&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;iRemoveTools&lt;/td&gt; 
+   &lt;td&gt;9.5&lt;/td&gt; 
+   &lt;td&gt;A12+ activation APIs, signal vs no-signal handling, MobileDeviceFramework usage, mobileactivationd interaction&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/c36956dbeecb2a82eb70b95e15db69199135d3bb6d437b402151d5c869ec4754/tr4m0ryp/tr4mpass" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>coolsnowwolf/lede</title>
+      <link>https://github.com/coolsnowwolf/lede</link>
+      <description>&lt;p&gt;Lean&#39;s LEDE source&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;欢迎来到 Lean 的 LEDE 源码仓库&lt;/h1&gt; 
+&lt;p&gt;为国产龙芯 LOONGSON SoC loongarch64 / 飞腾 Phytium 腾锐 D2000 系列架构添加支持&lt;/p&gt; 
+&lt;p&gt;I18N: &lt;a href=&quot;https://raw.githubusercontent.com/coolsnowwolf/lede/master/README_EN.md&quot;&gt;English&lt;/a&gt; | &lt;a href=&quot;https://raw.githubusercontent.com/coolsnowwolf/lede/master/README.md&quot;&gt;简体中文&lt;/a&gt; | &lt;a href=&quot;https://raw.githubusercontent.com/coolsnowwolf/lede/master/README_JA.md&quot;&gt;日本語&lt;/a&gt;&lt;/p&gt; 
+&lt;h2&gt;官方讨论群&lt;/h2&gt; 
+&lt;p&gt;如有技术问题需要讨论或者交流，欢迎加入以下群：&lt;/p&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;QQ 讨论群：Op 固件技术研究群，号码 891659613，加群链接：&lt;a href=&quot;https://qm.qq.com/q/IMa6Yf2SgC&quot; title=&quot;Op固件技术研究群&quot;&gt;点击加入&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;TG 讨论群：OP 编译官方大群，加群链接：&lt;a href=&quot;https://t.me/JhKgAA6Hx1&quot; title=&quot;OP 编译官方大群&quot;&gt;点击加入&lt;/a&gt;&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;h2&gt;瑞莎网络计算 - 轻松打造你的网络边缘计算系统&lt;/h2&gt; 
+&lt;p&gt;&lt;img src=&quot;https://raw.githubusercontent.com/coolsnowwolf/lede/master/doc/radxa.png&quot; alt=&quot;radxa-netcompute-features&quot; /&gt;&lt;/p&gt; 
+&lt;p&gt;瑞莎网络计算系列覆盖从入门到高性能的边缘网关场景，从千兆到 2.5G，从四核到六核，全系列基于瑞芯微高可靠处理器，低功耗、稳定运行，适合 7×24 小时网络服务。&lt;/p&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;产品型号&lt;/th&gt; 
+   &lt;th&gt;E20C&lt;/th&gt; 
+   &lt;th&gt;E24C&lt;/th&gt; 
+   &lt;th&gt;E25&lt;/th&gt; 
+   &lt;th&gt;E52C&lt;/th&gt; 
+   &lt;th&gt;E54C&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;处理器&lt;/td&gt; 
+   &lt;td&gt;瑞芯微RK3528A（四核）&lt;/td&gt; 
+   &lt;td&gt;瑞芯微 RK3528A（四核）&lt;/td&gt; 
+   &lt;td&gt;瑞芯微 RK3568（四核）&lt;/td&gt; 
+   &lt;td&gt;瑞芯微 RK3582（六核）&lt;/td&gt; 
+   &lt;td&gt;瑞芯微 RK3582（六核）&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;以太网&lt;/td&gt; 
+   &lt;td&gt;2x 千兆以太网&lt;/td&gt; 
+   &lt;td&gt;4x 千兆以太网&lt;/td&gt; 
+   &lt;td&gt;2x 2.5G 以太网&lt;/td&gt; 
+   &lt;td&gt;2x 2.5G 以太网&lt;/td&gt; 
+   &lt;td&gt;4x 千兆以太网&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;适用场景&lt;/td&gt; 
+   &lt;td&gt;入门级软路由 / 家用网关&lt;/td&gt; 
+   &lt;td&gt;多口家庭路由 / IoT 网关&lt;/td&gt; 
+   &lt;td&gt;高速 2.5G 家庭 / 小型企业软路由&lt;/td&gt; 
+   &lt;td&gt;高性能 2.5G 路由 / 边缘计算 / VPN&lt;/td&gt; 
+   &lt;td&gt;多口网络控制器 / 企业网关&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;多网口设计，为网络计算而生 
+  &lt;ul&gt; 
+   &lt;li&gt;提供 2 / 4 网口、千兆 / 2.5G 多种组合，灵活适配家用、宿舍、小型企业与 IoT 网络。&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt;一板多用，系统自由切换 
+  &lt;ul&gt; 
+   &lt;li&gt;支持 OpenWrt、Debian、Armbian 等多种系统，可应用于网关、轻量服务器或开发板等领域。&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt;稳定可靠，适合全天候运行 
+  &lt;ul&gt; 
+   &lt;li&gt;优秀的金属外壳散热设计 + 瑞芯微平台的低功耗特性，确保长时间满载仍能保持稳定。&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt;开发生态完善，轻松扩展功能 
+  &lt;ul&gt; 
+   &lt;li&gt;提供配套文档、源码与社区支持，方便开发者进行二次开发、插件扩展与自定义功能。&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;了解更多&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;a href=&quot;https://docs.radxa.com/e/e20c&quot;&gt;官方文档&lt;/a&gt;&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;a href=&quot;https://radxa.com/products#NetworkComputer&quot;&gt;官网介绍&lt;/a&gt;&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;a href=&quot;https://mall.jd.com/view_search-3967032-31323445-99-1-20-1.html&quot;&gt;瑞莎京东店铺&lt;/a&gt;&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;a href=&quot;https://radxa.taobao.com/category-1797203497.htm?spm=a1z10.1-c-s.0.0.eaee3a483AhQEE&quot;&gt;瑞莎淘宝店铺&lt;/a&gt;&lt;/p&gt; &lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;注意&lt;/h2&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;&lt;strong&gt;不要用 root 用户进行编译&lt;/strong&gt;&lt;/li&gt; 
+ &lt;li&gt;国内用户编译前最好准备好梯子&lt;/li&gt; 
+ &lt;li&gt;默认登陆IP 192.168.1.1 密码 password&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;h2&gt;编译命令&lt;/h2&gt; 
+&lt;ol&gt; 
+ &lt;li&gt; &lt;p&gt;首先装好 Linux 系统，推荐 Debian 或 Ubuntu LTS 22/24&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;安装编译依赖&lt;/p&gt; &lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;sudo apt update -y
+sudo apt full-upgrade -y
+sudo apt install -y ack antlr3 asciidoc autoconf automake autopoint binutils bison build-essential \
+bzip2 ccache clang cmake cpio curl device-tree-compiler flex gawk gcc-multilib g++-multilib gettext \
+genisoimage git gperf haveged help2man intltool libc6-dev-i386 libelf-dev libfuse-dev libglib2.0-dev \
+libgmp3-dev libltdl-dev libmpc-dev libmpfr-dev libncurses5-dev libncursesw5-dev libpython3-dev \
+libreadline-dev libssl-dev libtool llvm lrzsz libnsl-dev ninja-build p7zip p7zip-full patch pkgconf \
+python3 python3-pyelftools python3-setuptools qemu-utils rsync scons squashfs-tools subversion \
+swig texinfo uglifyjs upx-ucl unzip vim wget xmlto xxd xz-utils zlib1g-dev
+&lt;/code&gt;&lt;/pre&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;下载源代码，更新 feeds 并选择配置&lt;/p&gt; &lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;git clone https://github.com/coolsnowwolf/lede
+cd lede
+./scripts/feeds update -a
+./scripts/feeds install -a
+make menuconfig
+&lt;/code&gt;&lt;/pre&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;下载 dl 库，编译固件 （-j 后面是线程数，第一次编译推荐用单线程）&lt;/p&gt; &lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;make download -j8
+make V=s -j1
+&lt;/code&gt;&lt;/pre&gt; &lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;p&gt;本套代码保证肯定可以编译成功。里面包括了 R24 所有源代码，包括 IPK 的。&lt;/p&gt; 
+&lt;p&gt;你可以自由使用，但源码编译二次发布请注明我的 GitHub 仓库链接。谢谢合作！&lt;/p&gt; 
+&lt;p&gt;二次编译：&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;cd lede
+git pull
+./scripts/feeds update -a
+./scripts/feeds install -a
+make defconfig
+make download -j8
+make V=s -j$(nproc)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;如果需要重新配置：&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;rm -rf .config
+make menuconfig
+make V=s -j$(nproc)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;编译完成后输出路径：bin/targets&lt;/p&gt; 
+&lt;h3&gt;使用 WSL/WSL2 进行编译&lt;/h3&gt; 
+&lt;p&gt;由于 WSL 的 PATH 中包含带有空格的 Windows 路径，有可能会导致编译失败，请在 &lt;code&gt;make&lt;/code&gt; 前面加上：&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;由于默认情况下，装载到 WSL 发行版的 NTFS 格式的驱动器将不区分大小写，因此大概率在 WSL/WSL2 的编译检查中会返回以下错误：&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-txt&quot;&gt;Build dependency: OpenWrt can only be built on a case-sensitive filesystem
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;一个比较简洁的解决方法是，在 &lt;code&gt;git clone&lt;/code&gt; 前先创建 Repository 目录，并为其启用大小写敏感：&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;# 以管理员身份打开终端
+PS &amp;gt; fsutil.exe file setCaseSensitiveInfo &amp;lt;your_local_lede_path&amp;gt; enable
+# 将本项目 git clone 到开启了大小写敏感的目录 &amp;lt;your_local_lede_path&amp;gt; 中
+PS &amp;gt; git clone https://github.com/coolsnowwolf/lede &amp;lt;your_local_lede_path&amp;gt;
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;blockquote&gt; 
+ &lt;p&gt;对已经 &lt;code&gt;git clone&lt;/code&gt; 完成的项目目录执行 &lt;code&gt;fsutil.exe&lt;/code&gt; 命令无法生效，大小写敏感只对新增的文件变更有效。&lt;/p&gt; 
+&lt;/blockquote&gt; 
+&lt;h3&gt;macOS 原生系统进行编译&lt;/h3&gt; 
+&lt;ol&gt; 
+ &lt;li&gt; &lt;p&gt;安装 macOS Command Line Tools（无需安装完整 Xcode）：&lt;/p&gt; &lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;xcode-select --install
+&lt;/code&gt;&lt;/pre&gt; &lt;p&gt;如果系统已安装 Xcode，可跳过此步骤。&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;安装 Homebrew：&lt;/p&gt; &lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;/bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;
+&lt;/code&gt;&lt;/pre&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;使用 Homebrew 安装工具链、依赖与基础软件包：&lt;/p&gt; &lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;brew install coreutils diffutils findutils gawk gnu-getopt gnu-tar gnu-sed grep make \
+  ncurses pkgconf wget quilt xz bash git rsync gpatch python3 python-setuptools go swig
+&lt;/code&gt;&lt;/pre&gt; &lt;p&gt;宿主编译器使用 Command Line Tools 提供的 Clang，目标工具链由构建系统生成。 Apple Silicon 上编译 Go 软件包时需要已安装的 Go 进行自举，构建系统会自动从 &lt;code&gt;PATH&lt;/code&gt; 中查找。 &lt;code&gt;python-setuptools&lt;/code&gt; 为仍使用 &lt;code&gt;distutils&lt;/code&gt; 的软件包构建脚本提供兼容模块。 &lt;code&gt;swig&lt;/code&gt; 用于 U-Boot 等组件的 Python FDT 绑定生成。 为 U-Boot 的 binman 镜像打包工具和 STM32 的 OP-TEE 构建准备 Python 依赖：&lt;/p&gt; &lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;python3 -m venv --system-site-packages ~/.venvs/lede-build
+source ~/.venvs/lede-build/bin/activate
+python3 -m pip install pyelftools cryptography
+export PYTHONPATH=&quot;$(python3 -c &#39;import site; print(site.getsitepackages()[0])&#39;)${PYTHONPATH:+:$PYTHONPATH}&quot;
+&lt;/code&gt;&lt;/pre&gt; &lt;p&gt;每次新开终端编译前需重新激活该环境并执行上述 &lt;code&gt;export&lt;/code&gt;，使构建系统缓存的 Python 命令也能找到模块。 &lt;code&gt;--system-site-packages&lt;/code&gt; 保留 Homebrew setuptools 的可用性。&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;准备&lt;strong&gt;区分大小写&lt;/strong&gt;的构建文件系统。macOS 默认的 APFS 通常不区分大小写，不能直接在默认的家目录中编译。 在“磁盘工具”中向现有 APFS 容器添加一个“APFS（区分大小写）”卷，例如 &lt;code&gt;LEDE-build&lt;/code&gt;，然后在 &lt;code&gt;/Volumes/LEDE-build&lt;/code&gt; 中存放源码和构建目录。 建议至少保留 100 GB 可用空间；多个 target 的构建回归需要更多空间。APFS 卷默认共享容器空间，可不设置配额上限。&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;进入 Bash，配置 GNU 工具路径（通过 Homebrew 前缀同时兼容 Intel 和 Apple Silicon）：&lt;/p&gt; &lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;# Intel Mac 的 Homebrew 通常位于 /usr/local，Apple Silicon 通常位于 /opt/homebrew
+eval &quot;$(/opt/homebrew/bin/brew shellenv)&quot; # Intel Mac 请改为 /usr/local/bin/brew
+bash
+export BREW_PREFIX=&quot;$(brew --prefix)&quot;
+for tool in coreutils diffutils findutils gnu-tar gnu-sed grep make; do
+  export PATH=&quot;$BREW_PREFIX/opt/$tool/libexec/gnubin:$PATH&quot;
+done
+export PATH=&quot;$BREW_PREFIX/opt/gnu-getopt/bin:$PATH&quot;
+umask 022
+&lt;/code&gt;&lt;/pre&gt; &lt;p&gt;每次新开终端编译前需重新加载以上环境；也可将 &lt;code&gt;export&lt;/code&gt; 和循环部分保存到 &lt;code&gt;~/.bashrc&lt;/code&gt;，进入 Bash 后执行 &lt;code&gt;source ~/.bashrc&lt;/code&gt;。 macOS 默认的 Zsh 不会自动加载 &lt;code&gt;~/.bashrc&lt;/code&gt;。&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;在上述大小写敏感卷内获取源码，按本文的 feeds 和配置步骤进行编译；使用普通用户执行，不要使用 &lt;code&gt;sudo make&lt;/code&gt;。 例如选择 &lt;code&gt;Target System: x86&lt;/code&gt;、&lt;code&gt;Subtarget: x86_64&lt;/code&gt; 后：&lt;/p&gt; &lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;make defconfig
+make download -j8
+make V=s -j$(nproc)
+# 如果失败，使用单线程详细输出定位首个错误
+make -j1 V=s
+&lt;/code&gt;&lt;/pre&gt; &lt;p&gt;长时间或通过 SSH 编译时，可使用 &lt;code&gt;caffeinate -i make V=s -j$(nproc)&lt;/code&gt;，在构建任务运行期间防止 Mac 因空闲而睡眠。&lt;/p&gt; &lt;p&gt;这是 macOS 原生交叉编译，Apple Silicon 主机也可构建 x86_64 固件，无需虚拟机或容器。 Airoha AN7581/AN7583 的 BL2 构建会自动下载经过 SHA256 校验的 Arm 工具链；Apple Silicon 使用原生 macOS ARM64 版本。Intel Mac 需额外执行 &lt;code&gt;brew install arm-none-eabi-gcc&lt;/code&gt;。&lt;/p&gt; &lt;p&gt;mvebu 的 Cortex-A53 / Cortex-A72 SD 卡镜像默认使用 32 MiB boot 分区。复用旧配置时，请在 &lt;code&gt;Image Options&lt;/code&gt; 中将 &lt;code&gt;Kernel partition size (in MiB)&lt;/code&gt; 设为至少 &lt;code&gt;32&lt;/code&gt;，为内核、设备树和文件系统元数据留出空间。&lt;/p&gt; &lt;p&gt;UML（User Mode Linux）目标仅支持 Linux x86_64 主机构建，不适用于本节的 macOS 原生构建流程。&lt;/p&gt; &lt;p&gt;小容量设备仅支持 ROM 至少 8 MiB 的机型；4 MiB 及以下不再纳入支持范围，对应的 ath79、ramips 设备 profile 已屏蔽。Lantiq 固件分区不足 4 MiB 的设备 profile 也已屏蔽；&lt;code&gt;ase&lt;/code&gt;、&lt;code&gt;xway_legacy&lt;/code&gt; 已从子目标选择中移除。不会通过扩大分区绕过设备容量限制。&lt;/p&gt; &lt;p&gt;8 MiB 设备需在 &lt;code&gt;make menuconfig&lt;/code&gt; 中裁减可选应用：关闭 SSR Plus 及其专用依赖、DDNS、UPnP、FTP、KMS 和流量统计等，保留基本 LuCI 管理、防火墙、SSH 和设备驱动；镜像仍超限时，可将 Design 主题替换为体积较小的 Bootstrap 主题。TLS 可选用 mbedTLS，避免同时引入 OpenSSL；裁减后仍须确认所选设备的正常 sysupgrade 镜像生成成功且未超过原分区容量。&lt;/p&gt; &lt;p&gt;对于仍然超限的 8 MiB 设备（如部分 Lantiq xway），还需按用途裁减可选网络模块，以及内核调试、跟踪、cgroups、MPTCP、swap 和 core dump 等功能，并启用内核体积优化。保留设备所需的 DSL、无线、IPv6、防火墙和进程隔离功能；每次修改后重新完整编译并检查正常升级镜像，不能仅凭 initramfs 镜像或 &lt;code&gt;make&lt;/code&gt; 退出码判断通过。&lt;/p&gt; &lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;h2&gt;特别提示&lt;/h2&gt; 
+&lt;ol&gt; 
+ &lt;li&gt; &lt;p&gt;源代码中绝不含任何后门和可以监控或者劫持你的 HTTPS 的闭源软件， SSL 安全是互联网最后的壁垒，安全干净才是固件应该做到的。&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;想学习 OpenWrt 开发，但是摸不着门道？自学没毅力？基础太差？怕太难学不会？跟着佐大学 OpenWrt 开发入门培训班助你能学有所成 报名地址：&lt;a href=&quot;http://forgotfun.org/2018/04/openwrt-training-2018.html&quot; title=&quot;报名&quot;&gt;点击报名&lt;/a&gt;&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;QCA IPQ60xx 开源仓库地址：&lt;a href=&quot;https://github.com/coolsnowwolf/openwrt-gl-ax1800&quot;&gt;https://github.com/coolsnowwolf/openwrt-gl-ax1800&lt;/a&gt;&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;存档版本仓库地址：&lt;a href=&quot;https://github.com/coolsnowwolf/openwrt&quot;&gt;https://github.com/coolsnowwolf/openwrt&lt;/a&gt;&lt;/p&gt; &lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;h2&gt;捐贈&lt;/h2&gt; 
+&lt;p&gt;如果你觉得此项目对你有帮助，可以捐助我们，以鼓励项目能持续发展，更加完善&lt;/p&gt; 
+&lt;p&gt;&lt;img src=&quot;https://raw.githubusercontent.com/coolsnowwolf/lede/master/doc/star.png&quot; alt=&quot;star&quot; /&gt;&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/cf92655de233a2f0f0c7da260fd167ce71d8ec275090ed204981df9291f115d4/coolsnowwolf/lede" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>openssl/openssl</title>
+      <link>https://github.com/openssl/openssl</link>
+      <description>&lt;p&gt;General purpose TLS and crypto library&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://openssl-library.org/&quot;&gt;https://openssl-library.org/&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;Welcome to the OpenSSL Project&lt;/h1&gt; 
+&lt;p&gt;&lt;a href=&quot;https://www.openssl.org&quot; title=&quot;OpenSSL Homepage&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/openssl/openssl/master/doc/images/openssl.svg?sanitize=true&quot; alt=&quot;openssl logo&quot; title=&quot;OpenSSL Logo&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/openssl/openssl/actions/workflows/ci.yml&quot; title=&quot;GitHub Actions CI&quot;&gt;&lt;img src=&quot;https://github.com/openssl/openssl/workflows/GitHub%20CI/badge.svg?sanitize=true&quot; alt=&quot;github actions ci badge&quot; title=&quot;GitHub Actions CI Status&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/openssl/openssl/actions/workflows/os-zoo.yml&quot;&gt;&lt;img src=&quot;https://github.com/openssl/openssl/actions/workflows/os-zoo.yml/badge.svg?event=schedule&quot; alt=&quot;Nightly OS Zoo ci badge&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/openssl/openssl/actions/workflows/provider-compatibility.yml&quot;&gt;&lt;img src=&quot;https://github.com/openssl/openssl/actions/workflows/provider-compatibility.yml/badge.svg?sanitize=true&quot; alt=&quot;Provider Compatibility&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/openssl/openssl/actions/workflows/run_quic_interop.yml&quot;&gt;&lt;img src=&quot;https://github.com/openssl/openssl/actions/workflows/run_quic_interop.yml/badge.svg?sanitize=true&quot; alt=&quot;Quic Interop&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/openssl/openssl/actions/workflows/run-checker-daily.yml&quot;&gt;&lt;img src=&quot;https://github.com/openssl/openssl/actions/workflows/run-checker-daily.yml/badge.svg?event=schedule&quot; alt=&quot;Daily checks&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://insights.linuxfoundation.org/project/openssl&quot;&gt;&lt;img src=&quot;https://insights.linuxfoundation.org/api/badge/health-score?project=openssl&quot; alt=&quot;LFX Health Score&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;OpenSSL is a robust, commercial-grade, full-featured Open Source Toolkit for the Transport Layer Security (TLS, formerly SSL), Datagram TLS (DTLS), and QUIC protocols.&lt;/p&gt; 
+&lt;p&gt;The protocol implementations are based on a full-strength general purpose cryptographic library, which can also be used stand-alone. Also included is a cryptographic module validated to conform with FIPS standards.&lt;/p&gt; 
+&lt;p&gt;OpenSSL is descended from the SSLeay library developed by Eric A. Young and Tim J. Hudson.&lt;/p&gt; 
+&lt;p&gt;The official Home Page of the OpenSSL Project is &lt;a href=&quot;https://www.openssl.org&quot; title=&quot;OpenSSL Homepage&quot;&gt;www.openssl.org&lt;/a&gt;.&lt;/p&gt; 
+&lt;h1&gt;Table of Contents&lt;/h1&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/#overview&quot;&gt;Overview&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/#download&quot;&gt;Download&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/#build-and-install&quot;&gt;Build and Install&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/#documentation&quot;&gt;Documentation&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/#license&quot;&gt;License&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/#support&quot;&gt;Support&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/#contributing&quot;&gt;Contributing&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/#legalities&quot;&gt;Legalities&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h1&gt;Overview&lt;/h1&gt; 
+&lt;p&gt;The OpenSSL toolkit includes:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;strong&gt;libssl&lt;/strong&gt; an implementation of all TLS protocol versions up to TLSv1.3 (&lt;a href=&quot;https://tools.ietf.org/html/rfc8446&quot;&gt;RFC 8446&lt;/a&gt;), DTLS protocol versions up to DTLSv1.3 (&lt;a href=&quot;https://tools.ietf.org/html/rfc9147&quot;&gt;RFC 9147&lt;/a&gt;) and the QUIC version 1 protocol (&lt;a href=&quot;https://tools.ietf.org/html/rfc9000&quot;&gt;RFC 9000&lt;/a&gt;).&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;strong&gt;libcrypto&lt;/strong&gt; a full-strength general purpose cryptographic library. It constitutes the basis of the TLS implementation, but can also be used independently.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;strong&gt;openssl&lt;/strong&gt; the OpenSSL command line tool, a Swiss Army knife for cryptographic tasks, testing and analyzing. It can be used for&lt;/p&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;creation of key parameters&lt;/li&gt; 
+   &lt;li&gt;creation of X.509 certificates, CSRs and CRLs&lt;/li&gt; 
+   &lt;li&gt;calculation of message digests&lt;/li&gt; 
+   &lt;li&gt;encryption and decryption&lt;/li&gt; 
+   &lt;li&gt;SSL/TLS/DTLS and client and server tests&lt;/li&gt; 
+   &lt;li&gt;QUIC client tests&lt;/li&gt; 
+   &lt;li&gt;handling of S/MIME signed or encrypted mail&lt;/li&gt; 
+   &lt;li&gt;and more...&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h1&gt;Download&lt;/h1&gt; 
+&lt;h2&gt;For Production Use&lt;/h2&gt; 
+&lt;p&gt;Source code tarballs of the official releases can be downloaded from &lt;a href=&quot;https://openssl-library.org/source/&quot;&gt;openssl-library.org/source/&lt;/a&gt;. The OpenSSL project does not distribute the toolkit in binary form.&lt;/p&gt; 
+&lt;p&gt;However, for a large variety of operating systems precompiled versions of the OpenSSL toolkit are available. In particular, on Linux and other Unix operating systems, it is normally recommended to link against the precompiled shared libraries provided by the distributor or vendor.&lt;/p&gt; 
+&lt;p&gt;We also maintain a list of third parties that produce OpenSSL binaries for various Operating Systems (including Windows) on the &lt;a href=&quot;https://github.com/openssl/openssl/wiki/Binaries&quot; title=&quot;List of third party OpenSSL binaries&quot;&gt;Binaries&lt;/a&gt; page on our wiki.&lt;/p&gt; 
+&lt;h2&gt;For Testing and Development&lt;/h2&gt; 
+&lt;p&gt;Although testing and development could in theory also be done using the source tarballs, having a local copy of the git repository with the entire project history gives you much more insight into the code base.&lt;/p&gt; 
+&lt;p&gt;The main OpenSSL Git repository is private. There is a public GitHub mirror of it at &lt;a href=&quot;https://github.com/openssl/openssl&quot; title=&quot;OpenSSL GitHub Mirror&quot;&gt;github.com/openssl/openssl&lt;/a&gt;, which is updated automatically from the former on every commit.&lt;/p&gt; 
+&lt;p&gt;A local copy of the Git repository can be obtained by cloning it from the GitHub mirror using&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;git clone https://github.com/openssl/openssl.git
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;If you intend to contribute to OpenSSL, either to fix bugs or contribute new features, you need to fork the GitHub mirror and clone your public fork instead.&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;git clone https://github.com/yourname/openssl.git
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;This is necessary because all development of OpenSSL nowadays is done via GitHub pull requests. For more details, see &lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/#contributing&quot;&gt;Contributing&lt;/a&gt;.&lt;/p&gt; 
+&lt;h1&gt;Build and Install&lt;/h1&gt; 
+&lt;p&gt;After obtaining the Source, have a look at the &lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/INSTALL.md&quot;&gt;INSTALL&lt;/a&gt; file for detailed instructions about building and installing OpenSSL. For some platforms, the installation instructions are amended by a platform specific document.&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/NOTES-UNIX.md&quot;&gt;Notes for UNIX-like platforms&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/NOTES-ANDROID.md&quot;&gt;Notes for Android platforms&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/NOTES-WINDOWS.md&quot;&gt;Notes for Windows platforms&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/NOTES-DJGPP.md&quot;&gt;Notes for the DOS platform with DJGPP&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/NOTES-VMS.md&quot;&gt;Notes for the OpenVMS platform&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/NOTES-PERL.md&quot;&gt;Notes on Perl&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/NOTES-VALGRIND.md&quot;&gt;Notes on Valgrind&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;Specific notes on upgrading to OpenSSL 3.x from previous versions can be found in the &lt;a href=&quot;https://docs.openssl.org/master/man7/ossl-guide-migration&quot; title=&quot;OpenSSL Migration Guide&quot;&gt;ossl-guide-migration(7ossl)&lt;/a&gt; manual page.&lt;/p&gt; 
+&lt;h1&gt;Documentation&lt;/h1&gt; 
+&lt;h2&gt;README Files&lt;/h2&gt; 
+&lt;p&gt;There are some &lt;a href=&quot;http://README.md&quot;&gt;README.md&lt;/a&gt; files in the top level of the source distribution containing additional information on specific topics.&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/README-QUIC.md&quot;&gt;Information about the OpenSSL QUIC protocol implementation&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/README-PROVIDERS.md&quot;&gt;Information about the OpenSSL Provider architecture&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/README-FIPS.md&quot;&gt;Information about using the OpenSSL FIPS validated module&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;The OpenSSL Guide&lt;/h2&gt; 
+&lt;p&gt;There are some tutorial and introductory pages on some important OpenSSL topics within the &lt;a href=&quot;https://docs.openssl.org/master/man7/ossl-guide-introduction&quot; title=&quot;An introduction to OpenSSL&quot;&gt;OpenSSL Guide&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Manual Pages&lt;/h2&gt; 
+&lt;p&gt;The manual pages for the master branch and all current stable releases are available online.&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://docs.openssl.org/master/&quot;&gt;OpenSSL master&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://docs.openssl.org/4.1/&quot;&gt;OpenSSL 4.1&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://docs.openssl.org/4.0/&quot;&gt;OpenSSL 4.0&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://docs.openssl.org/3.5/&quot;&gt;OpenSSL 3.5&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Demos&lt;/h2&gt; 
+&lt;p&gt;There are numerous source code demos for using various OpenSSL capabilities in the &lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/demos&quot;&gt;demos subfolder&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Wiki&lt;/h2&gt; 
+&lt;p&gt;There is a &lt;a href=&quot;https://github.com/openssl/openssl/wiki&quot; title=&quot;OpenSSL Wiki&quot;&gt;GitHub Wiki&lt;/a&gt; which is currently not very active.&lt;/p&gt; 
+&lt;h1&gt;License&lt;/h1&gt; 
+&lt;p&gt;OpenSSL is licensed under the Apache License 2.0, which means that you are free to get and use it for commercial and non-commercial purposes as long as you fulfill its conditions.&lt;/p&gt; 
+&lt;p&gt;See the &lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/LICENSE.txt&quot;&gt;LICENSE.txt&lt;/a&gt; file for more details.&lt;/p&gt; 
+&lt;h1&gt;Support&lt;/h1&gt; 
+&lt;p&gt;There are various ways to get in touch. The correct channel depends on your requirement. See the &lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/SUPPORT.md&quot;&gt;SUPPORT&lt;/a&gt; file for more details.&lt;/p&gt; 
+&lt;h1&gt;Contributing&lt;/h1&gt; 
+&lt;p&gt;If you are interested and willing to contribute to the OpenSSL project, please take a look at the &lt;a href=&quot;https://raw.githubusercontent.com/openssl/openssl/master/CONTRIBUTING.md&quot;&gt;CONTRIBUTING&lt;/a&gt; file.&lt;/p&gt; 
+&lt;h1&gt;Legalities&lt;/h1&gt; 
+&lt;p&gt;A number of nations restrict the use or export of cryptography. If you are potentially subject to such restrictions, you should seek legal advice before attempting to develop or distribute cryptographic code.&lt;/p&gt; 
+&lt;h1&gt;Copyright&lt;/h1&gt; 
+&lt;p&gt;Copyright (c) 1998-2026 The OpenSSL Project Authors&lt;/p&gt; 
+&lt;p&gt;Copyright (c) 1995-1998 Eric A. Young, Tim J. Hudson&lt;/p&gt; 
+&lt;p&gt;All rights reserved.&lt;/p&gt; 
+&lt;!-- Links  --&gt; 
+&lt;!-- Logos and Badges --&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/7ff5fb825374fdce99839da4499699413b9d5cef3c3b253d6199e1f1f0499f8c/openssl/openssl" medium="image" />
+      
+    </item>
+    
+  </channel>
+</rss>

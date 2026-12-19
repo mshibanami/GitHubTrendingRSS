@@ -1,0 +1,1783 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    
+    <title>GitHub Objective-C Weekly Trending Repositories</title>
+    <description>Weekly Trending Repositories of Objective-C on GitHub</description>
+    
+    <pubDate>Sat, 19 Dec 2026 06:03:53 GMT</pubDate>
+    <link>https://mshibanami.github.io/GitHubTrendingRSS</link>
+    
+    <item>
+      <title>darlinghq/darling</title>
+      <link>https://github.com/darlinghq/darling</link>
+      <description>&lt;p&gt;Darwin/macOS emulation layer for Linux&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;http://www.darlinghq.org&quot;&gt;http://www.darlinghq.org&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;p align=&quot;center&quot;&gt; &lt;a href=&quot;https://darlinghq.org/&quot;&gt; &lt;img alt=&quot;Darling logo&quot; src=&quot;https://darlinghq.org/img/darling250.png&quot; /&gt; &lt;/a&gt; &lt;/p&gt; 
+&lt;hr /&gt; 
+&lt;p align=&quot;center&quot;&gt; &lt;a href=&quot;https://github.com/darlinghq/darling/releases/latest&quot;&gt; &lt;img alt=&quot;Darling Latest Release&quot; src=&quot;https://img.shields.io/badge/latest-release-0688CB.svg?sanitize=true&quot; /&gt; &lt;/a&gt; &lt;a href=&quot;https://github.com/darlinghq/darling/raw/master/LICENSE&quot;&gt; &lt;img alt=&quot;License&quot; src=&quot;https://img.shields.io/badge/license-GNU_GPL_3.0-E44E4A.svg?sanitize=true&quot; /&gt; &lt;/a&gt; &lt;a href=&quot;https://opencollective.com/darlinghq&quot;&gt; &lt;img alt=&quot;Donate&quot; src=&quot;https://img.shields.io/badge/%24-donate-FF813F.svg?sanitize=true&quot; /&gt; &lt;/a&gt; &lt;/p&gt; 
+&lt;h2&gt;Quick links&lt;/h2&gt; 
+&lt;p&gt;&lt;a href=&quot;https://darlinghq.org/&quot;&gt;Website&lt;/a&gt; • &lt;a href=&quot;https://discord.gg/XRD3mQA&quot;&gt;Community Discord&lt;/a&gt; • &lt;a href=&quot;https://github.com/darlinghq/darling/issues&quot;&gt;Bug Tracker&lt;/a&gt; • &lt;a href=&quot;https://appdb.darlinghq.org&quot;&gt;AppDB&lt;/a&gt; • &lt;a href=&quot;https://blog.darlinghq.org&quot;&gt;Blog&lt;/a&gt; • &lt;a href=&quot;https://downloads.darlinghq.org/#/nightly/&quot;&gt;Nightly builds&lt;/a&gt;&lt;/p&gt; 
+&lt;h2&gt;Introduction&lt;/h2&gt; 
+&lt;p&gt;Darling is a runtime environment that allows running macOS applications on Linux without a virtual machine. It consists of a Mach-O binary loader and a userspace kernel server (darlingserver) that implements macOS&#39;s Mach IPC, POSIX, and Darwin syscall interfaces on top of Linux — along with reimplementations of Apple&#39;s frameworks, such as Foundation, AppKit (based on Cocotron), CoreAudio, and CoreFoundation.&lt;/p&gt; 
+&lt;p&gt;Darling&#39;s low-level components (XNU, libSystem, Security) are based on &lt;a href=&quot;https://github.com/apple-oss-distributions&quot;&gt;Apple&#39;s open-source&lt;/a&gt; releases. Higher-level frameworks are being actively reimplemented, with many CLI tools already functional. GUI application support is in active development, backed by an AppKit implementation and an initial Metal backend powered by Vulkan translation.&lt;/p&gt; 
+&lt;p&gt;The code of Darling is licensed under &lt;a href=&quot;https://github.com/darlinghq/darling/raw/master/LICENSE&quot;&gt;GNU GPL 3.0&lt;/a&gt;. Individual submodules may be licensed differently, as indicated within each of them.&lt;/p&gt; 
+&lt;p&gt;The 68k engine that runs classic Mac OS applications builds on &lt;a href=&quot;https://github.com/dirkwhoffmann/Moira&quot;&gt;Moira&lt;/a&gt;, a Motorola 68000 to 68040 emulator by Dirk W. Hoffmann, licensed under the MIT License (its floating-point code includes excerpts of SoftFloat, BSD-3-Clause).&lt;/p&gt; 
+&lt;h2&gt;Sponsors&lt;/h2&gt; 
+&lt;p&gt;Darling is made possible in part by our sponsors. Sponsors support the project either financially or by providing access to AI tools, such as LLM subscriptions or usage allowances for our developers.&lt;/p&gt; 
+&lt;p align=&quot;center&quot;&gt; &lt;a href=&quot;https://totalhardwaredomination.uk/&quot; title=&quot;Total Hardware Domination&quot;&gt; &lt;img alt=&quot;Total Hardware Domination (THD Systems)&quot; src=&quot;https://darlinghq.org/img/sponsors/thd.png&quot; width=&quot;128&quot; /&gt; &lt;/a&gt; &lt;/p&gt; 
+&lt;p&gt;Interested in sponsoring Darling? &lt;a href=&quot;https://opencollective.com/darlinghq&quot;&gt;Support us on Open Collective&lt;/a&gt; or &lt;a href=&quot;https://discord.gg/XRD3mQA&quot;&gt;get in touch on Discord&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Install&lt;/h2&gt; 
+&lt;p&gt;Official packages for some distributions are available under &lt;a href=&quot;https://github.com/darlinghq/darling/releases&quot;&gt;releases&lt;/a&gt;.&lt;/p&gt; 
+&lt;h3&gt;Community Packages&lt;/h3&gt; 
+&lt;div class=&quot;markdown-alert markdown-alert-caution&quot;&gt;
+ &lt;p class=&quot;markdown-alert-title&quot;&gt;
+  &lt;svg class=&quot;octicon octicon-stop mr-2&quot; viewbox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;
+   &lt;path d=&quot;M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z&quot;&gt;&lt;/path&gt;
+  &lt;/svg&gt;Caution&lt;/p&gt;
+ &lt;p&gt;&lt;strong&gt;These packages are neither maintained nor vetted by the Darling team.&lt;/strong&gt;&lt;br /&gt; Use them at your own risk.&lt;/p&gt; 
+&lt;/div&gt; 
+&lt;p&gt;For a list of community packages, see the &lt;a href=&quot;https://docs.darlinghq.org/community/packages.html&quot;&gt;Community Packages&lt;/a&gt; section in the Darling documentation.&lt;/p&gt; 
+&lt;h2&gt;Build Instructions&lt;/h2&gt; 
+&lt;p&gt;For build instructions, visit &lt;a href=&quot;https://docs.darlinghq.org/build-instructions.html&quot;&gt;Darling Docs&lt;/a&gt;.&lt;/p&gt; 
+&lt;h3&gt;Swift toolchain (Combine.framework and the other Swift overlays)&lt;/h3&gt; 
+&lt;p&gt;&lt;code&gt;Combine.framework&lt;/code&gt; and the other Swift SDK overlays (&lt;code&gt;libswiftFoundation&lt;/code&gt;, &lt;code&gt;libswiftDispatch&lt;/code&gt;, CryptoKit and more) are built from the &lt;code&gt;src/external/swift&lt;/code&gt; submodule with a Linux Swift toolchain. Without one, CMake configures with a warning, skips all of them, and the install has no &lt;code&gt;/System/Library/Frameworks/Combine.framework&lt;/code&gt;: applications that link Combine then fail to start with &lt;code&gt;Library not loaded: /System/Library/Frameworks/Combine.framework/Versions/A/Combine&lt;/code&gt;.&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Install the Linux Swift release named in &lt;code&gt;src/external/swift/version.txt&lt;/code&gt; (6.3 or newer is accepted), for example &lt;code&gt;swift-6.3.3-RELEASE-debian12.tar.gz&lt;/code&gt; (&lt;code&gt;-debian12-aarch64&lt;/code&gt; on aarch64) from &lt;a href=&quot;https://www.swift.org/install/linux/&quot;&gt;swift.org&lt;/a&gt; (the archives are at &lt;a href=&quot;https://download.swift.org&quot;&gt;download.swift.org&lt;/a&gt;), unpack it and configure with &lt;code&gt;-DSWIFT_TOOLCHAIN=&amp;lt;unpacked directory&amp;gt;&lt;/code&gt;. Without that option, &lt;code&gt;$SWIFT_TOOLCHAIN&lt;/code&gt;, &lt;code&gt;/opt/swift-*&lt;/code&gt;, &lt;code&gt;/usr/local/swift*&lt;/code&gt; and &lt;code&gt;PATH&lt;/code&gt; are searched.&lt;/li&gt; 
+ &lt;li&gt;Initialise the &lt;code&gt;src/external/swift-foundation&lt;/code&gt; and &lt;code&gt;src/external/swift-cmark&lt;/code&gt; submodules, which the Foundation overlay needs.&lt;/li&gt; 
+ &lt;li&gt;&lt;code&gt;-DSWIFT_TOOLCHAIN_REQUIRED=ON&lt;/code&gt; turns the warning into a configure error, for scripted and CI builds. &lt;code&gt;-DSWIFT_TOOLCHAIN=OFF&lt;/code&gt; skips the overlays on purpose, without a warning.&lt;/li&gt; 
+ &lt;li&gt;The build never downloads anything: neither the toolchain nor sources. Everything it compiles is in a submodule.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h3&gt;SwiftUI.framework&lt;/h3&gt; 
+&lt;p&gt;&lt;code&gt;SwiftUI.framework&lt;/code&gt; is built from &lt;a href=&quot;https://github.com/OpenSwiftUIProject/OpenSwiftUI&quot;&gt;OpenSwiftUI&lt;/a&gt; and its support libraries, which are the submodules &lt;code&gt;src/external/OpenSwiftUI&lt;/code&gt;, &lt;code&gt;OpenAttributeGraph&lt;/code&gt;, &lt;code&gt;OpenRenderBox&lt;/code&gt;, &lt;code&gt;OpenObservation&lt;/code&gt;, &lt;code&gt;OpenCoreGraphics&lt;/code&gt;, &lt;code&gt;swift-log&lt;/code&gt; and &lt;code&gt;swift-runtime-headers&lt;/code&gt; (Darling&#39;s changes to them are commits on their &lt;code&gt;master&lt;/code&gt; branches; see &lt;code&gt;src/external/swift/overlays/OpenSwiftUI/README.md&lt;/code&gt;). It needs the Swift toolchain above and a build with a 64-bit slice (x86_64, arm64 or both; the libraries are fat). The &lt;code&gt;SwiftUI&lt;/code&gt; workflow builds it for both and uploads it. &lt;code&gt;-DDARLING_BUILD_OPENSWIFTUI=AUTO&lt;/code&gt; (the default) builds it when both are there and the submodules are checked out (&lt;code&gt;git submodule update --init --jobs 8&lt;/code&gt;), and otherwise prints one line that says what is missing; &lt;code&gt;ON&lt;/code&gt; makes that an error and &lt;code&gt;OFF&lt;/code&gt; leaves it out.&lt;/p&gt; 
+&lt;h3&gt;PowerPC programs&lt;/h3&gt; 
+&lt;p&gt;On x86_64 hosts, Darling can also run 32-bit PowerPC programs. Configure with &lt;code&gt;-DDARLING_PPC=ON -DDARLING_PPC_TOOLCHAIN=&amp;lt;toolchain directory&amp;gt; &quot;-DDARLING_EMU_GUESTS=i386;ppc&quot;&lt;/code&gt;; both options are needed. The ppc slice of the libraries is compiled with a GCC cross toolchain: a prebuilt GCC 16.2 &lt;code&gt;powerpc-apple-darwin8&lt;/code&gt; toolchain for x86_64 Linux (a vanilla GCC build, no extra patches) can be downloaded &lt;a href=&quot;https://drive.google.com/file/d/1ZdFJiaKQojiN4alG930mXuwp7lJQrL31/view?usp=drivesdk&quot;&gt;here&lt;/a&gt;. See &lt;a href=&quot;https://docs.darlinghq.org/build-instructions.html#powerpc-ppc-programs&quot;&gt;PowerPC (ppc) Programs&lt;/a&gt; in the build instructions for details.&lt;/p&gt; 
+&lt;h2&gt;Usage&lt;/h2&gt; 
+&lt;h3&gt;Prefixes&lt;/h3&gt; 
+&lt;p&gt;Darling has support for DPREFIXes, which are very similar to WINEPREFIXes. They are virtual “chroot” environments with a macOS-like filesystem structure, where you can install software safely. The default DPREFIX location is &lt;code&gt;~/.darling&lt;/code&gt;, but this can be changed by exporting an identically named environment variable set to an absolute path. A prefix is automatically created and initialized on first use.&lt;/p&gt; 
+&lt;p&gt;Please note that we use &lt;code&gt;overlayfs&lt;/code&gt; for creating prefixes, and so we cannot support putting prefix on a filesystem like NFS or eCryptfs. In particular, the default prefix location won&#39;t work if you have an encrypted home directory.&lt;/p&gt; 
+&lt;h3&gt;Prefix commands&lt;/h3&gt; 
+&lt;p&gt;&lt;code&gt;darling prefix&lt;/code&gt; works on a prefix without starting a container:&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;$ darling prefix create ~/my-prefix
+$ darling prefix detect ~/my-prefix
+/home/user/my-prefix: a Darling prefix (initialized), made by master @ abc1234
+$ darling prefix update            # the setup steps again, for a prefix an older build made
+$ darling prefix delete --force    # remove the prefix and its work directory
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;&lt;code&gt;create&lt;/code&gt; does the prefix part of a normal start and stops there, &lt;code&gt;update&lt;/code&gt; is the &lt;code&gt;wineboot -u&lt;/code&gt; of Darling (and gives a prefix made before the marker file existed one), and &lt;code&gt;delete&lt;/code&gt; needs &lt;code&gt;--force&lt;/code&gt;, refuses while the prefix has a running container, and only ever removes a directory that is a Darling prefix. &lt;code&gt;detect&lt;/code&gt; answers for any directory — including a prefix an older launcher made, which carries no marker file — and exits non-zero for anything that is not a Darling prefix, so it can be used in a test. &lt;code&gt;--json&lt;/code&gt; prints one object for scripts, and the directory may be given on its own or as &lt;code&gt;--prefix DIRECTORY&lt;/code&gt;.&lt;/p&gt; 
+&lt;h3&gt;Status&lt;/h3&gt; 
+&lt;p&gt;&lt;code&gt;darling status&lt;/code&gt; reports what the launcher is, where it is installed, which mode it would run in, and what would stop it, without creating or changing anything: it reads the prefix, the system image and the host, and it answers in the situations where starting a container is refused. &lt;code&gt;--json&lt;/code&gt; prints it as one JSON object for launchers and scripts (&lt;code&gt;darling --version --json&lt;/code&gt; prints the same document):&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;$ darling status --json
+{
+  &quot;schema&quot;: 1,
+  &quot;darling&quot;: { &quot;branch&quot;: &quot;master&quot;, &quot;commit&quot;: &quot;c3c9276&quot;, &quot;install_prefix&quot;: &quot;/opt/darling&quot;, … },
+  &quot;mode&quot;: { &quot;selected&quot;: &quot;rootless&quot;, &quot;reason&quot;: &quot;DARLING_ROOTLESS&quot;, &quot;privilege&quot;: &quot;unprivileged&quot; },
+  &quot;host&quot;: { &quot;userns_allowed&quot;: true, … },
+  &quot;prefix&quot;: { &quot;path&quot;: &quot;/home/user/.darling&quot;, &quot;state&quot;: &quot;initialized&quot;, &quot;fs_mode&quot;: { … } },
+  &quot;image&quot;: { &quot;path&quot;: &quot;/opt/darling/libexec/darling&quot;, &quot;slices&quot;: [&quot;i386&quot;, &quot;x86_64&quot;, &quot;ppc&quot;, &quot;arm64&quot;], … },
+  &quot;container&quot;: { &quot;running&quot;: false, … },
+  &quot;warnings&quot;: []
+}
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;Hello world&lt;/h3&gt; 
+&lt;p&gt;Let&#39;s start with a Hello world:&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;$ darling shell echo Hello world
+Hello world
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Congratulations, you have printed Hello world through Darling&#39;s OS X system call emulation and runtime libraries.&lt;/p&gt; 
+&lt;h3&gt;Installing software&lt;/h3&gt; 
+&lt;h4&gt;Working with &lt;code&gt;.pkg&lt;/code&gt; files&lt;/h4&gt; 
+&lt;p&gt;You can install &lt;code&gt;.pkg&lt;/code&gt; packages with the installer tool available inside shell. It is a somewhat limited cousin of OS X&#39;s installer:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;$ darling shell
+Darling [~]$ installer -pkg mc-4.8.7-0.pkg -target /
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;blockquote&gt; 
+ &lt;p&gt;Darling does not support installing &lt;a href=&quot;https://github.com/darlinghq/darling/issues/1662&quot;&gt;&lt;code&gt;.mpkg&lt;/code&gt;&lt;/a&gt; files yet&lt;/p&gt; 
+&lt;/blockquote&gt; 
+&lt;p&gt;The Midnight Commander package from the above example is &lt;a href=&quot;https://darling-misc.s3.eu-central-1.amazonaws.com/mc-4.8.7-0.pkg&quot;&gt;available for download&lt;/a&gt;.&lt;/p&gt; 
+&lt;p&gt;You can uninstall and list packages with the &lt;code&gt;uninstaller&lt;/code&gt; command.&lt;/p&gt; 
+&lt;h4&gt;Working with DMG images&lt;/h4&gt; 
+&lt;p&gt;DMG images can be attached and detached from inside &lt;code&gt;darling shell&lt;/code&gt; with &lt;code&gt;hdiutil&lt;/code&gt;. This is how you can install Xcode along with its toolchain and SDKs (note that Xcode itself doesn&#39;t run yet):&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;Darling [~]$ hdiutil attach Xcode_7.2.dmg
+/Volumes/Xcode_7.2
+Darling [~]$ cp -r /Volumes/Xcode_7.2/Xcode.app /Applications
+Darling [~]$ export SDKROOT=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.11.sdk
+Darling [~]$ echo &#39;void main() { puts(&quot;Hello world&quot;); }&#39; &amp;gt; helloworld.c
+Darling [~]$ /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang helloworld.c -o helloworld
+Darling [~]$ ./helloworld
+Hello world
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Congratulations, you have just compiled and run your own Hello world application with Apple&#39;s toolchain.&lt;/p&gt; 
+&lt;h4&gt;Opening files from the Linux desktop&lt;/h4&gt; 
+&lt;p&gt;The GUI package adds Finder (Darling) and System Preferences (Darling) to the Linux applications menu. These launchers and the packaged disk-image handler use the default Darling prefix (&lt;code&gt;~/.darling&lt;/code&gt;). For a custom Darling installation outside the desktop&#39;s data search path, add its &lt;code&gt;share&lt;/code&gt; directory to &lt;code&gt;XDG_DATA_DIRS&lt;/code&gt;.&lt;/p&gt; 
+&lt;p&gt;&lt;code&gt;darling open&lt;/code&gt; opens files of the host in Darling, as &lt;code&gt;open&lt;/code&gt; does inside it. A disk image is mounted by DiskImageMounter (after you accept its licence agreement, if it has one) and its window is shown in Finder:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;$ darling open ~/Downloads/SomeApp.dmg
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Darling installs a desktop entry for disk images, &quot;Disk Image Mounter (Darling)&quot;, so that file managers offer it under &quot;Open With&quot;. To make it what a double-click on a &lt;code&gt;.dmg&lt;/code&gt; does:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;$ xdg-mime default org.darlinghq.Darling.DiskImageMounter.desktop application/x-apple-diskimage
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h4&gt;Running macOS binaries directly (optional)&lt;/h4&gt; 
+&lt;p&gt;Darling ships a host-facing &lt;a href=&quot;https://www.kernel.org/doc/html/latest/admin-guide/binfmt-misc.html&quot;&gt;binfmt_misc&lt;/a&gt; configuration in &lt;code&gt;share/darling/binfmt/darling.conf&lt;/code&gt;. It is not enabled by default: the &lt;code&gt;lib/binfmt.d/darling.conf&lt;/code&gt; is for binaries already inside a container and must not be used on the host. With systemd-binfmt, opt in with:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;$ sudo install -Dm644 /usr/local/share/darling/binfmt/darling.conf /etc/binfmt.d/darling-host.conf
+$ sudo systemctl restart systemd-binfmt
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Replace &lt;code&gt;/usr/local&lt;/code&gt; with your installation prefix. Do not register this file together with the in-container &lt;code&gt;lib/binfmt.d/darling.conf&lt;/code&gt;: both match the same magics, and only one interpreter can win. If your distribution installed that file under &lt;code&gt;/usr/lib/binfmt.d&lt;/code&gt;, remove it first. The host handler also serves guest &lt;code&gt;execve()&lt;/code&gt; calls, so containers keep working. A 64-bit, 32-bit or fat Mach-O executable can now be run directly; if no container is running, the handler starts one. Remove the file from &lt;code&gt;/etc/binfmt.d&lt;/code&gt; and restart systemd-binfmt to undo this. On a host without systemd, the same lines can be written to &lt;code&gt;/proc/sys/fs/binfmt_misc/register&lt;/code&gt; as root.&lt;/p&gt; 
+&lt;h4&gt;Desktop entries for installed apps&lt;/h4&gt; 
+&lt;p&gt;&lt;code&gt;darling-desktop sync&lt;/code&gt; creates menu entries for the GUI apps registered with LaunchServices in the default Darling prefix (&lt;code&gt;~/.darling&lt;/code&gt;):&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;$ darling-desktop sync
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Re-run sync after installing, moving or removing apps. It uses the running guest, starting it if needed, and writes to &lt;code&gt;$XDG_DATA_HOME/applications&lt;/code&gt; (normally &lt;code&gt;~/.local/share/applications&lt;/code&gt;). Use &lt;code&gt;darling-desktop clean&lt;/code&gt; to remove its generated entries. All three commands accept &lt;code&gt;--output-dir&lt;/code&gt; and &lt;code&gt;--prefix&lt;/code&gt;. The latter selects the Darling installation directory. Older scan-based entries can be removed manually from the applications directory.&lt;/p&gt; 
+&lt;p&gt;&lt;code&gt;darling-desktop list&lt;/code&gt; prints the same applications without changing anything — as text, or with &lt;code&gt;--json&lt;/code&gt; as one object for launchers, each app carrying its bundle identifier, its guest path, the identity &lt;code&gt;darling-desktop launch&lt;/code&gt; takes, whether its entry is published, and whether Darling publishes it itself:&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;$ darling-desktop list --json
+{
+  &quot;schema&quot;: 1,
+  &quot;prefix&quot;: &quot;/opt/darling&quot;,
+  &quot;scope&quot;: &quot;7b4e…&quot;,
+  &quot;output_dir&quot;: &quot;/home/user/.local/share/applications&quot;,
+  &quot;apps&quot;: [
+    {
+      &quot;name&quot;: &quot;Viewer&quot;,
+      &quot;bundle_id&quot;: &quot;org.example.viewer&quot;,
+      &quot;path&quot;: &quot;/Applications/Viewer.app&quot;,
+      &quot;app_id&quot;: &quot;9f2c…&quot;,
+      &quot;entry&quot;: &quot;/home/user/.local/share/applications/org.darlinghq.Darling.App.h9f2c….desktop&quot;,
+      &quot;published&quot;: true,
+      &quot;packaged&quot;: false
+    }
+  ]
+}
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Generated entries start the selected bundle in a new instance. To open a document with a specific app, use &lt;code&gt;darling open -a&lt;/code&gt;:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;$ darling open -a TextEdit ~/Documents/notes.txt
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Darling also installs generic desktop entries and shared MIME information for Mach-O executables and &lt;code&gt;.app&lt;/code&gt; bundles so file managers can offer Darling for them.&lt;/p&gt; 
+&lt;h4&gt;Working with XIP archives&lt;/h4&gt; 
+&lt;p&gt;Xcode is now distributed in &lt;code&gt;.xip&lt;/code&gt; files. These can be installed using &lt;code&gt;unxip&lt;/code&gt;:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;cd /Applications
+unxip Xcode_11.3.xip
+&lt;/code&gt;&lt;/pre&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/e2041453b91b8bcc0c4b09c00cdd0429de79eb23c823f3e66dfa3a247dbb1376/darlinghq/darling" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>iodefog/VipVideo</title>
+      <link>https://github.com/iodefog/VipVideo</link>
+      <description>&lt;p&gt;这是一个Mac/Windows聚合App，聚合常见电视/视频/音乐/小说。比如CCTV中央电视台直播免费观看, 爱奇艺、腾讯视频、芒果视频、优酷视频付费电影，VIP会员剧等免费观看，红果、河马短剧，bilibili、美剧、韩剧、日剧、网易云音乐、腾讯音乐、酷狗音乐、喜马拉雅、起点、七猫、有声小说等&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;VipVideo&lt;/h1&gt; 
+&lt;p&gt;VipVideo 是一个&lt;strong&gt;站点导航 + 在线解析入口聚合&lt;/strong&gt;工具，内置常用视频、电视、音乐、短剧、小说、漫画与 AI 站点，并提供可自定义的 VIP 解析线路。&lt;/p&gt; 
+&lt;p&gt;软件本身不破解、不绕过会员鉴权，也不托管任何影视资源；实际播放由目标站点和第三方解析服务提供。若某条线路不可用，请切换其他线路，或在“编辑”中自行维护解析地址。&lt;/p&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;更新日志&lt;/h2&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;更新日期&lt;/th&gt; 
+   &lt;th&gt;更新内容&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2026-12-15&lt;/td&gt; 
+   &lt;td&gt;1. 2.0.0 版本发布，改掉多个反馈问题 2. 新增多个短剧入口 &lt;br /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2026-12-08&lt;/td&gt; 
+   &lt;td&gt;1. 1.1.9 版本发布 2. 新增红果、河马等短剧，以及小说、漫画、AI 等其他入口 3. 从 Electron 迁移到 macOS Swift / Windows C# 原生实现，体积降至约 1MB（macOS）/ 2–5MB（Windows）&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2026-12-03&lt;/td&gt; 
+   &lt;td&gt;1. 1.1.8版本发布 2. 更新多个vip解析url并去除失效url &lt;br /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2026-09-29&lt;/td&gt; 
+   &lt;td&gt;1. 1.1.7版本发布 2. 更新多个vip解析url 3. 支持测试vip解析地址 4. 支持用浏览器打开页面 &lt;br /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2026-05-07&lt;/td&gt; 
+   &lt;td&gt;1. 1.1.6版本发布 2. 解决bilibili多次弹框后没有“vip”入口问题 &lt;br /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2026-01-17&lt;/td&gt; 
+   &lt;td&gt;1. 修复“编辑”渠道后保存不了问题 2.渠道过多，增加筛选功能 &lt;br /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2025-11-17&lt;/td&gt; 
+   &lt;td&gt;1. 保存自定义增加密码功能 &lt;br /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2025-11-10&lt;/td&gt; 
+   &lt;td&gt;1. 新增支持自定义播放列表和播放源的能力 &lt;br /&gt; 2.新增优酷源 &lt;br /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2025-08-27&lt;/td&gt; 
+   &lt;td&gt;1. 增加windows支持VIP播放功能 &lt;br /&gt; 2.解决网易云音乐不能播放和后台时自动停止问题 &lt;br /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2025-02-14&lt;/td&gt; 
+   &lt;td&gt;1. 新增抖音、快手等短视频渠道&lt;br /&gt; 2.新增腾讯音乐、网易云音乐等音乐渠道 &lt;br /&gt; 3.关闭编辑面板自动修正能力 &lt;br /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2025-02-10&lt;/td&gt; 
+   &lt;td&gt;1. 支持vip源自定义能力&lt;br /&gt; 2.支持添加新平台可编辑或排序 &lt;br /&gt; 3.更新一些vip解析源 &lt;br /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2023-01-17&lt;/td&gt; 
+   &lt;td&gt;1. 修复腾讯视频不能使用VIP问题&lt;br /&gt; 2.替换部分失效导航网站 &lt;br /&gt; 3. pkg支持Mac M1安装&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2022-11-08&lt;/td&gt; 
+   &lt;td&gt;1. 删除不可用视VIP源，添加新的VIP源&lt;br /&gt; 2.删除抖音网页版源 &lt;br /&gt; 3. 解决一些不友好操作，并更新安装包。&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2020-05-26&lt;/td&gt; 
+   &lt;td&gt;1. 移除部分视频源&lt;br /&gt; 2.增加抖音网页版源 &lt;br /&gt; 3. 并更新包。&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2020-04-02&lt;/td&gt; 
+   &lt;td&gt;修改证书问题&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2020-04-01&lt;/td&gt; 
+   &lt;td&gt;1. 修复某些网站点击出现空白页面问题 &lt;br /&gt; 2. 增加一个数据源 &lt;br /&gt;3.CCTV直播放入第一位&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2020-01&lt;/td&gt; 
+   &lt;td&gt;1. 视频网站入口改为CollectionView显示&lt;br /&gt; 2. 优化UI &lt;br /&gt;3. 增加历史记录功能 &lt;br /&gt; 4.历史记录存储顺序调整&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2019-12-23&lt;/td&gt; 
+   &lt;td&gt;1. 新增VIP解析源 &lt;br /&gt; 2. 完成调用本地播放器进行播放视频(利用&lt;font color=&quot;red&quot;&gt;MPV&lt;/font&gt;软件和&lt;font color=&quot;red&quot;&gt;FFPlay&lt;/font&gt;软件) &lt;br /&gt;3. 增加一列&quot;更新日志” &lt;br /&gt;4. dmg文件更新&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2019-8-24&lt;/td&gt; 
+   &lt;td&gt;1. 试部分源，失效源优先级挪低。&lt;br /&gt; 2. 更新icon&amp;nbsp;&lt;br /&gt; 3. &quot;转换接口&quot;改为&quot;破解接口&quot;&amp;nbsp;&lt;br /&gt; 4. 新增音乐破解地址&lt;br /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2019-2-21&lt;/td&gt; 
+   &lt;td&gt;新增2个电视直播源&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2019-2-15&lt;/td&gt; 
+   &lt;td&gt;全屏时隐藏底部按钮&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2019-1-7&lt;/td&gt; 
+   &lt;td&gt;修正dmg地址&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;2018-7-26&lt;/td&gt; 
+   &lt;td&gt;更新解析接口&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;概述&lt;/h2&gt; 
+&lt;p&gt;VipVideo 将常用站点入口和第三方 VIP 解析线路聚合在一个窗口里：&lt;/p&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;电视、视频、音乐、短剧、小说、漫画与 AI 等站点快捷入口。&lt;/li&gt; 
+ &lt;li&gt;腾讯视频、爱奇艺、芒果、优酷的 VIP 解析入口，内置 21 条可编辑线路。&lt;/li&gt; 
+ &lt;li&gt;分类筛选、自定义站点、配置备份与历史记录。&lt;/li&gt; 
+ &lt;li&gt;仅做入口聚合与地址拼接，不破解、不绕过鉴权、不托管影视内容。&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;blockquote&gt; 
+ &lt;p&gt;本软件仅供学习参考，切勿商业使用。接口与站点数据来源于互联网，如有侵权请联系删除。&lt;/p&gt; 
+&lt;/blockquote&gt; 
+&lt;p&gt;&lt;strong&gt;GitHub:&lt;/strong&gt; &lt;a href=&quot;https://github.com/iodefog/VipVideo&quot;&gt;https://github.com/iodefog/VipVideo&lt;/a&gt;&lt;/p&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;下载安装&lt;/h2&gt; 
+&lt;p&gt;&lt;strong&gt;v2.0.0&lt;/strong&gt;（支持自定义站点与解析线路）&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/iodefog/VipVideo/releases&quot;&gt;GitHub Releases&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;百度网盘：&lt;a href=&quot;https://pan.baidu.com/s/1wcpReZs2-UG71g1idPyPmA?pwd=nkye%EF%BC%88%E6%8F%90%E5%8F%96%E7%A0%81%EF%BC%9A%60nkye%60%EF%BC%89&quot;&gt;https://pan.baidu.com/s/1wcpReZs2-UG71g1idPyPmA?pwd=nkye（提取码：`nkye`）&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;macOS 提供 Universal 通用二进制；Windows 提供 x86 / x64 两个版本。&lt;font color=&quot;red&quot;&gt;&lt;strong&gt;Windows 版本需要目标机安装 .NET 8 Desktop Runtime 与 Edge WebView2 Runtime。&lt;/strong&gt;&lt;/font&gt;&lt;/p&gt; 
+&lt;h2&gt;开发与构建&lt;/h2&gt; 
+&lt;p&gt;原生版（macOS Swift / Windows C#）的目录结构、桥接协议与多架构构建说明见 &lt;a href=&quot;https://raw.githubusercontent.com/iodefog/VipVideo/master/NewApp/README.md&quot;&gt;NewApp/README.md&lt;/a&gt;。&lt;/p&gt; 
+&lt;h2&gt;功能&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;strong&gt;站点导航&lt;/strong&gt;：内置 31 个站点，覆盖电视、视频、音乐、小说、漫画、短剧和其他；支持分类筛选与横向滚动。&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;VIP 解析入口&lt;/strong&gt;：腾讯视频、爱奇艺、芒果、优酷显示 VIP 按钮，内置 21 条解析线路，可切换、可自定义。&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;配置编辑&lt;/strong&gt;：在“编辑”中直接修改站点与解析线路 JSON，带格式校验、格式化、备份与恢复默认。&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;历史记录&lt;/strong&gt;：保存最近 100 条访问记录，60 秒内同址去重，记录解析前 / 加载 / 最终三段地址。&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;浏览操作&lt;/strong&gt;：后退、全屏、在浏览器中打开、开发者工具（&lt;code&gt;Cmd/Ctrl+Shift+I&lt;/code&gt;）、复制 / 粘贴。&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;跨平台原生运行&lt;/strong&gt;：macOS 使用 Swift + WKWebView，Windows 使用 C# + WebView2，不再打包 Chromium。&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;hr /&gt; 
+&lt;h3&gt;主页&lt;/h3&gt; 
+&lt;p&gt;&lt;img src=&quot;https://raw.githubusercontent.com/iodefog/VipVideo/master/images/home-v2.jpg&quot; alt=&quot;主页&quot; /&gt;&lt;/p&gt; 
+&lt;p&gt;使用方法：先选择支持 VIP 的平台（腾讯视频、爱奇艺、芒果、优酷），打开具体影片页后点击悬浮的「VIP」按钮，选择解析线路即可。线路不通时切换其他线路；VIP 按钮可拖动位置，解析页也可点 🌐 用系统浏览器打开。&lt;/p&gt; 
+&lt;h3&gt;支持源&lt;/h3&gt; 
+&lt;p&gt;以下为 &lt;code&gt;NewApp/shared/vlist.json&lt;/code&gt; 中的内置平台，共 31 个。&lt;code&gt;bilibili&lt;/code&gt; 显式标记为不支持，其他平台不提供 VIP 入口。可在“编辑”中自行增删或修改。&lt;/p&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;分类&lt;/th&gt; 
+   &lt;th&gt;平台名称&lt;/th&gt; 
+   &lt;th&gt;VIP 入口&lt;/th&gt; 
+   &lt;th&gt;网址&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;电视&lt;/td&gt; 
+   &lt;td&gt;CCTV&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;http://tv.cctv.com/live/cctv5/&quot;&gt;http://tv.cctv.com/live/cctv5/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;视频&lt;/td&gt; 
+   &lt;td&gt;腾讯视频&lt;/td&gt; 
+   &lt;td&gt;✅&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://v.qq.com/&quot;&gt;https://v.qq.com/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;视频&lt;/td&gt; 
+   &lt;td&gt;爱奇艺&lt;/td&gt; 
+   &lt;td&gt;✅&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://www.iqiyi.com/&quot;&gt;https://www.iqiyi.com/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;视频&lt;/td&gt; 
+   &lt;td&gt;芒果&lt;/td&gt; 
+   &lt;td&gt;✅&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://www.mgtv.com/&quot;&gt;https://www.mgtv.com/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;视频&lt;/td&gt; 
+   &lt;td&gt;优酷&lt;/td&gt; 
+   &lt;td&gt;✅&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://www.youku.com/&quot;&gt;https://www.youku.com/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;视频&lt;/td&gt; 
+   &lt;td&gt;抖音&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://www.douyin.com/&quot;&gt;https://www.douyin.com/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;视频&lt;/td&gt; 
+   &lt;td&gt;快手&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://www.kuaishou.com/&quot;&gt;https://www.kuaishou.com/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;视频&lt;/td&gt; 
+   &lt;td&gt;bilibili&lt;/td&gt; 
+   &lt;td&gt;不支持&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://www.bilibili.com/&quot;&gt;https://www.bilibili.com/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;视频&lt;/td&gt; 
+   &lt;td&gt;韩剧&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://www.kan.cc/&quot;&gt;https://www.kan.cc/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;视频&lt;/td&gt; 
+   &lt;td&gt;1905&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://vip.1905.com/&quot;&gt;https://vip.1905.com/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;视频&lt;/td&gt; 
+   &lt;td&gt;大师兄影视&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://dsxys.com/&quot;&gt;https://dsxys.com/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;视频&lt;/td&gt; 
+   &lt;td&gt;西瓜视频&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://www.ixigua.com/&quot;&gt;https://www.ixigua.com/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;视频&lt;/td&gt; 
+   &lt;td&gt;Netflix(奈飞)&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://www.netflix.com/&quot;&gt;https://www.netflix.com/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;视频&lt;/td&gt; 
+   &lt;td&gt;瓜子&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://gz360.tv/&quot;&gt;https://gz360.tv/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;音乐&lt;/td&gt; 
+   &lt;td&gt;网易云音乐&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://music.163.com/&quot;&gt;https://music.163.com/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;音乐&lt;/td&gt; 
+   &lt;td&gt;QQ音乐&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://y.qq.com/&quot;&gt;https://y.qq.com/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;音乐&lt;/td&gt; 
+   &lt;td&gt;酷狗音乐&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://www.kugou.com/&quot;&gt;https://www.kugou.com/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;音乐&lt;/td&gt; 
+   &lt;td&gt;酷我音乐&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://www.kuwo.cn/&quot;&gt;https://www.kuwo.cn/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;音乐&lt;/td&gt; 
+   &lt;td&gt;喜马拉雅&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://www.ximalaya.com/&quot;&gt;https://www.ximalaya.com/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;音乐&lt;/td&gt; 
+   &lt;td&gt;送歌网&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://www.songe.cc/&quot;&gt;https://www.songe.cc/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;音乐&lt;/td&gt; 
+   &lt;td&gt;极光无损&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://jgwav.cc/&quot;&gt;https://jgwav.cc/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;小说&lt;/td&gt; 
+   &lt;td&gt;起点&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://www.qidian.com/&quot;&gt;https://www.qidian.com/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;小说&lt;/td&gt; 
+   &lt;td&gt;七猫&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://www.qimao.com/&quot;&gt;https://www.qimao.com/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;漫画&lt;/td&gt; 
+   &lt;td&gt;MangaPlus&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://mangaplus.shueisha.co.jp/&quot;&gt;https://mangaplus.shueisha.co.jp/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;短剧&lt;/td&gt; 
+   &lt;td&gt;红果&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://hongguoduanju.com/?tab=feed&quot;&gt;https://hongguoduanju.com/?tab=feed&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;短剧&lt;/td&gt; 
+   &lt;td&gt;河马&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://www.kuaikaw.cn/browse&quot;&gt;https://www.kuaikaw.cn/browse&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;短剧&lt;/td&gt; 
+   &lt;td&gt;瓜子短剧&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://gz360.tv/shortMovie?micro_type=1&amp;amp;movie_entrance=%E7%9F%AD%E5%89%A7&quot;&gt;https://gz360.tv/shortMovie?micro_type=1&amp;amp;movie_entrance=短剧&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;短剧&lt;/td&gt; 
+   &lt;td&gt;Boju&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://ysxq.cc/vodshow/60-----------.html&quot;&gt;https://ysxq.cc/vodshow/60-----------.html&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;其他&lt;/td&gt; 
+   &lt;td&gt;deepseek&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://chat.deepseek.com/&quot;&gt;https://chat.deepseek.com/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;其他&lt;/td&gt; 
+   &lt;td&gt;chatgpt&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://chatgpt.com/&quot;&gt;https://chatgpt.com/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;其他&lt;/td&gt; 
+   &lt;td&gt;豆包&lt;/td&gt; 
+   &lt;td&gt;—&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://www.doubao.com/chat/&quot;&gt;https://www.doubao.com/chat/&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;blockquote&gt; 
+ &lt;p&gt;内置解析线路共 21 条（含“原地址”），可在“编辑”中查看和修改。线路来自第三方服务，可用性会随时间变化。&lt;/p&gt; 
+&lt;/blockquote&gt; 
+&lt;h3&gt;macOS 提示“已损坏”或无法打开&lt;/h3&gt; 
+&lt;p&gt;新版 macOS 会拦截未签名或未公证的应用。按以下顺序尝试：&lt;/p&gt; 
+&lt;ol&gt; 
+ &lt;li&gt; &lt;p&gt;在 Finder 中右键点击 App →「打开」→「仍要打开」；或打开「系统设置 → 隐私与安全性」，在“安全性”处点击「仍要打开」。&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;若仍被拦截，移除下载隔离属性后重新打开：&lt;/p&gt; &lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;xattr -cr /Applications/VipVideo.app
+&lt;/code&gt;&lt;/pre&gt; &lt;p&gt;&lt;code&gt;/Applications/VipVideo.app&lt;/code&gt; 请替换为实际路径。该命令只清除隔离标记，不会修改应用内容。&lt;/p&gt; &lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;p&gt;本地构建版本已经 ad-hoc 签名并清除隔离属性；从网络下载或从其他机器拷贝后，仍可能因缺少 Apple Developer ID 签名与公证而触发上述提示。&lt;/p&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;反馈&lt;/h2&gt; 
+&lt;p&gt;优先在 &lt;a href=&quot;https://github.com/iodefog/VipVideo/issues&quot;&gt;GitHub Issues&lt;/a&gt; 提交问题，也可发送邮件至 &lt;a href=&quot;mailto:592658688@qq.com&quot;&gt;592658688@qq.com&lt;/a&gt;。&lt;/p&gt; 
+&lt;p&gt;QQ 群：2 群 786219580；1 群 567503018（已满）。&lt;/p&gt; 
+&lt;h2&gt;Star History&lt;/h2&gt; 
+&lt;p&gt;&lt;a href=&quot;https://www.star-history.com/#iodefog/VipVideo&amp;amp;type=date&amp;amp;legend=top-left&quot;&gt;&lt;img src=&quot;https://api.star-history.com/svg?repos=iodefog/VipVideo&amp;amp;type=date&amp;amp;legend=top-left&quot; alt=&quot;Star History Chart&quot; /&gt;&lt;/a&gt;&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/4f292476ed516ea2aaaa36be8ec1e03b0122a07e88007fa512448ba774fb9be7/iodefog/VipVideo" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>NeoFreeBird/app</title>
+      <link>https://github.com/NeoFreeBird/app</link>
+      <description>&lt;p&gt;A modified Twitter app, with branding reverts, BHTwitter and other QoL modifications.&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://neofreebird.com&quot;&gt;https://neofreebird.com&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;div align=&quot;center&quot;&gt; 
+ &lt;img src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/icon_rounded.png&quot; alt=&quot;Twitter Bird Icon&quot; width=&quot;130&quot; height=&quot;130&quot; /&gt; 
+ &lt;h1&gt;NeoFreeBird&lt;/h1&gt; 
+ &lt;p&gt;&lt;i&gt;The ultimate way to tweak your Twitter/X experience.&lt;/i&gt; Open the NeoFreeBird settings by holding the Twitter/X icon at the top of the main feed. See &lt;a href=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/#opening-the-settings&quot;&gt;Opening the settings&lt;/a&gt;.&lt;/p&gt; 
+ &lt;h2&gt;Twitter Branding&lt;/h2&gt; 
+ &lt;div&gt; 
+  &lt;a href=&quot;https://intradeus.github.io/http-protocol-redirector?r=altstore://source?url=https://raw.githubusercontent.com/NeoFreeBird/app/refs/heads/v7/resources/AltSource.json&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/badges/add_to_altstore.png&quot; alt=&quot;Add to AltStore&quot; height=&quot;40&quot; /&gt;&lt;/a&gt; &amp;nbsp; 
+  &lt;a href=&quot;https://intradeus.github.io/http-protocol-redirector?r=sidestore://source?url=https://raw.githubusercontent.com/NeoFreeBird/app/refs/heads/v7/resources/AltSource.json&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/badges/add_to_sidestore.png&quot; alt=&quot;Add to SideStore&quot; height=&quot;40&quot; /&gt;&lt;/a&gt; &amp;nbsp; 
+  &lt;a href=&quot;https://intradeus.github.io/http-protocol-redirector?r=feather://source/https://raw.githubusercontent.com/NeoFreeBird/app/refs/heads/v7/resources/AltSource.json&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/badges/add_to_feather.png&quot; alt=&quot;Add to Feather&quot; height=&quot;40&quot; /&gt;&lt;/a&gt; &amp;nbsp; 
+  &lt;a href=&quot;https://github.com/NeoFreeBird/app/releases&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/badges/download_from_github.png&quot; alt=&quot;Download from GitHub&quot; height=&quot;40&quot; /&gt;&lt;/a&gt; &amp;nbsp; 
+ &lt;/div&gt; 
+ &lt;h2&gt;X Branding&lt;/h2&gt; 
+ &lt;div&gt; 
+  &lt;a href=&quot;https://intradeus.github.io/http-protocol-redirector?r=altstore://source?url=https://raw.githubusercontent.com/NeoFreeBird/app/refs/heads/v7/resources/AltSource-X.json&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/badges/add_to_altstore.png&quot; alt=&quot;Add to AltStore&quot; height=&quot;40&quot; /&gt;&lt;/a&gt; &amp;nbsp; 
+  &lt;a href=&quot;https://intradeus.github.io/http-protocol-redirector?r=sidestore://source?url=https://raw.githubusercontent.com/NeoFreeBird/app/refs/heads/v7/resources/AltSource-X.json&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/badges/add_to_sidestore.png&quot; alt=&quot;Add to SideStore&quot; height=&quot;40&quot; /&gt;&lt;/a&gt; &amp;nbsp; 
+  &lt;a href=&quot;https://intradeus.github.io/http-protocol-redirector?r=feather://source/https://raw.githubusercontent.com/NeoFreeBird/app/refs/heads/v7/resources/AltSource-X.json&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/badges/add_to_feather.png&quot; alt=&quot;Add to Feather&quot; height=&quot;40&quot; /&gt;&lt;/a&gt; &amp;nbsp; 
+  &lt;a href=&quot;https://github.com/NeoFreeBird/app/releases&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/badges/download_from_github.png&quot; alt=&quot;Download from GitHub&quot; height=&quot;40&quot; /&gt;&lt;/a&gt; &amp;nbsp; 
+ &lt;/div&gt; 
+&lt;/div&gt; 
+&lt;br /&gt; 
+&lt;h1&gt;Opening the settings&lt;/h1&gt; 
+&lt;p&gt;Hold down the Twitter/X icon at the top of the main feed (the home timeline). The NeoFreeBird settings page opens.&lt;/p&gt; 
+&lt;p&gt;There is no NeoFreeBird entry in Twitter&#39;s own Settings and privacy menu, in Privacy and safety, or in the iOS Settings app. If you cannot find the settings, you are most likely looking in the wrong place.&lt;/p&gt; 
+&lt;h1&gt;Which build do I need?&lt;/h1&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Build&lt;/th&gt; 
+   &lt;th&gt;Tweak&lt;/th&gt; 
+   &lt;th&gt;Branding and icons&lt;/th&gt; 
+   &lt;th&gt;For&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;code&gt;.ipa&lt;/code&gt; (sideloaded)&lt;/td&gt; 
+   &lt;td&gt;yes&lt;/td&gt; 
+   &lt;td&gt;yes&lt;/td&gt; 
+   &lt;td&gt;AltStore, SideStore, Feather, Sideloadly, &lt;a href=&quot;https://beamipa.app/install?repo=NeoFreeBird/app&quot;&gt;BeamIPA&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;code&gt;.tipa&lt;/code&gt; (TrollStore)&lt;/td&gt; 
+   &lt;td&gt;yes&lt;/td&gt; 
+   &lt;td&gt;yes&lt;/td&gt; 
+   &lt;td&gt;TrollStore&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;code&gt;.deb&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;yes&lt;/td&gt; 
+   &lt;td&gt;no (intended)&lt;/td&gt; 
+   &lt;td&gt;Jailbroken devices&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;p&gt;DEB packages contain only the tweak, not the app, so they cannot change the app icon or name. This is intended behaviour for now. Use an IPA or TIPA build if you want the full NeoFreeBird branding.&lt;/p&gt; 
+&lt;p&gt;Which DEB to install:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;code&gt;iphoneos-arm64&lt;/code&gt;: rootless jailbreaks (palera1n default, Dopamine, and similar).&lt;/li&gt; 
+ &lt;li&gt;&lt;code&gt;iphoneos-arm&lt;/code&gt;: rootful jailbreaks (for example palera1n started with &lt;code&gt;-f&lt;/code&gt;).&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;Installing the wrong one fails with an architecture error in Sileo.&lt;/p&gt; 
+&lt;h1&gt;Troubleshooting&lt;/h1&gt; 
+&lt;p&gt;&lt;strong&gt;I cannot find the NeoFreeBird settings.&lt;/strong&gt; Hold down the Twitter/X icon at the top of the main feed. See &lt;a href=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/#opening-the-settings&quot;&gt;Opening the settings&lt;/a&gt;.&lt;/p&gt; 
+&lt;p&gt;&lt;strong&gt;I installed the DEB and the app is unchanged.&lt;/strong&gt; Check that you installed the package matching your jailbreak type (see above), respring, and fully close and reopen Twitter. Then open the settings by holding the icon in the feed. Note that the DEB does not include branding or icons.&lt;/p&gt; 
+&lt;p&gt;&lt;strong&gt;The tweak is &lt;code&gt;bhtwitter.dylib&lt;/code&gt; in the package.&lt;/strong&gt; That is expected. NeoFreeBird is built on BHTwitter and some internal file names keep the old name.&lt;/p&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th style=&quot;text-align:center&quot;&gt;&lt;/th&gt; 
+   &lt;th style=&quot;text-align:center&quot;&gt;&lt;/th&gt; 
+   &lt;th style=&quot;text-align:center&quot;&gt;&lt;/th&gt; 
+   &lt;th style=&quot;text-align:center&quot;&gt;&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 1&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/main/1.png&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 2&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/main/2.png&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 3&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/main/3.png&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 4&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/main/4.png&quot; /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;h1&gt;Preview&lt;/h1&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th style=&quot;text-align:center&quot;&gt;&lt;/th&gt; 
+   &lt;th style=&quot;text-align:center&quot;&gt;&lt;/th&gt; 
+   &lt;th style=&quot;text-align:center&quot;&gt;&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 1&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline1.png&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 2&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline2.png&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 3&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline3.png&quot; /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 4&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline4.png&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 5&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline5.png&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 6&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline6.png&quot; /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;h1&gt;Features&lt;/h1&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th style=&quot;text-align:center&quot;&gt;&lt;/th&gt; 
+   &lt;th style=&quot;text-align:center&quot;&gt;&lt;/th&gt; 
+   &lt;th style=&quot;text-align:center&quot;&gt;&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 1&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/settings/settings1.png&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 2&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/settings/settings2.png&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 3&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/settings/settings3.png&quot; /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 4&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/settings/settings4.png&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 5&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/settings/settings5.png&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 6&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/settings/settings6.png&quot; /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 7&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/settings/settings7.png&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 8&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/settings/settings8.png&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 9&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/settings/settings9.png&quot; /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 10&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/settings/settings10.png&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 11&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/settings/settings11.png&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 12&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/settings/settings12.png&quot; /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 13&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/settings/settings13.png&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 14&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/settings/settings14.png&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 15&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/settings/settings15.png&quot; /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 16&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/settings/settings16.png&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 17&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/settings/settings17.png&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 18&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/settings/settings18.png&quot; /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 19&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/settings/settings19.png&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 20&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/settings/settings20.png&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;img width=&quot;1604&quot; alt=&quot;Screenshot 21&quot; src=&quot;https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/settings/settings21.png&quot; /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;h1&gt;Downloading&lt;/h1&gt; 
+&lt;p&gt;Go to the &lt;a href=&quot;https://github.com/NeoFreeBird/app/releases&quot;&gt;Releases&lt;/a&gt; page to download the latest version of NeoFreeBird. You can also build it yourself by following the instructions below.&lt;/p&gt; 
+&lt;h1&gt;Supporting the Project&lt;/h1&gt; 
+&lt;p&gt;I welcome all help on NeoFreeBird! Translations, bug fixes, and new features are all welcome. If you do see any issues with the app, feel free to open an issue and follow the templates provided. I also have a Ko-Fi linked in the repo if you wish to support me directly, but by no means is it required! NeoFreeBird will always be open-source and free to use.&lt;/p&gt; 
+&lt;h1&gt;Compiling NeoFreeBird&lt;/h1&gt; 
+&lt;h2&gt;Using your computer&lt;/h2&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;Install &lt;a href=&quot;https://github.com/theos/theos&quot;&gt;Theos&lt;/a&gt;.&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;blockquote&gt; 
+ &lt;p&gt;Note for Linux users: the current toolchain that ships with Theos is too outdated to build successfully (&quot;Undefined symbols for architecture arm64&quot;). Download the latest toolchain for your distro from &lt;a href=&quot;https://github.com/L1ghtmann/swift-toolchain-linux/releases/latest&quot;&gt;here&lt;/a&gt; and replace &lt;code&gt;$THEOS/toolchain/linux&lt;/code&gt; with its contents.&lt;/p&gt; 
+&lt;/blockquote&gt; 
+&lt;blockquote&gt; 
+ &lt;p&gt;Theos does not include the iOS 26.5 SDK that this project builds with. Download it into &lt;code&gt;$THEOS/sdks&lt;/code&gt;:&lt;/p&gt; 
+ &lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;git clone -n --depth=1 --filter=tree:0 https://github.com/xybp888/iOS-SDKs
+git -C iOS-SDKs sparse-checkout set --no-cone iPhoneOS26.5.sdk
+git -C iOS-SDKs checkout
+mv iOS-SDKs/iPhoneOS26.5.sdk &quot;$THEOS/sdks/&quot;
+rm -rf iOS-SDKs
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;/blockquote&gt; 
+&lt;ol start=&quot;2&quot;&gt; 
+ &lt;li&gt;Install &lt;a href=&quot;https://github.com/asdfzxcvbn/pyzule-rw&quot;&gt;cyan&lt;/a&gt; if you want sideload or TrollStore builds.&lt;/li&gt; 
+ &lt;li&gt;Clone the NeoFreeBird repository:&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;git clone --recursive https://github.com/NeoFreeBird/app
+cd app
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;ol start=&quot;4&quot;&gt; 
+ &lt;li&gt;Make the build script executable:&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;chmod +x ./build.sh
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;ol start=&quot;5&quot;&gt; 
+ &lt;li&gt;Run the script with your preferred option:&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;./build.sh [OPTIONS]
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Available options:&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;--sideloaded: for sideloading.
+--trollstore: for TrollStore users.
+--rootless: for rootless jailbreaks.
+--rootfull: for rootful jailbreaks.
+--help: for help
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;Using GitHub Actions&lt;/h2&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;Fork this repository.&lt;/li&gt; 
+ &lt;li&gt;Open the &quot;Actions&quot; tab and enable workflows.&lt;/li&gt; 
+ &lt;li&gt;Choose &quot;Release&quot;.&lt;/li&gt; 
+ &lt;li&gt;Click &quot;Run workflow&quot; and provide: 
+  &lt;ul&gt; 
+   &lt;li&gt;A decrypted IPA URL for sideloaded/TrollStore builds.&lt;/li&gt; 
+   &lt;li&gt;Any value for rootful/rootless builds.&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt;Check the &quot;Releases&quot; tab once the build completes.&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;h1&gt;Examples&lt;/h1&gt; 
+&lt;h2&gt;Build for Sideloading&lt;/h2&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;Get a decrypted IPA for Twitter/X.&lt;/li&gt; 
+ &lt;li&gt;Rename it to &lt;code&gt;com.atebits.Tweetie2.ipa&lt;/code&gt; and move it to the &lt;code&gt;packages&lt;/code&gt; folder.&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;./build.sh --sideloaded
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Result: &lt;code&gt;NeoFreeBird-sideloaded.ipa&lt;/code&gt; inside &lt;code&gt;packages&lt;/code&gt;.&lt;/p&gt; 
+&lt;h2&gt;Build for TrollStore&lt;/h2&gt; 
+&lt;p&gt;Follow the same steps as sideloading, then run:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;./build.sh --trollstore
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Result: &lt;code&gt;NeoFreeBird-trollstore.tipa&lt;/code&gt; inside &lt;code&gt;packages&lt;/code&gt;.&lt;/p&gt; 
+&lt;h2&gt;Build for Rootless Jailbreaks&lt;/h2&gt; 
+&lt;p&gt;Just run:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;./build.sh --rootless
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Result: a rootless &lt;code&gt;.deb&lt;/code&gt; (&lt;code&gt;iphoneos-arm64&lt;/code&gt;) inside &lt;code&gt;packages&lt;/code&gt;.&lt;/p&gt; 
+&lt;h2&gt;Build for Rootful Jailbreaks&lt;/h2&gt; 
+&lt;p&gt;Just run:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;./build.sh --rootfull
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Result: a rootful &lt;code&gt;.deb&lt;/code&gt; (&lt;code&gt;iphoneos-arm&lt;/code&gt;) inside &lt;code&gt;packages&lt;/code&gt;.&lt;/p&gt; 
+&lt;h1&gt;Rebranding&lt;/h1&gt; 
+&lt;p&gt;&lt;code&gt;rebrand.sh&lt;/code&gt; applies name and icon branding to an IPA. This can be done before or after patching with the tweak.&lt;/p&gt; 
+&lt;p&gt;Resource packs work on both macOS and Linux via &lt;a href=&quot;https://github.com/theacrat/scar&quot;&gt;scar&lt;/a&gt;, which rebuilds the app&#39;s asset catalogs, and &lt;a href=&quot;https://github.com/linebender/resvg&quot;&gt;resvg&lt;/a&gt;, which rasterizes a pack&#39;s &lt;code&gt;svgs/&lt;/code&gt; glyphs into them. Both are downloaded automatically if they aren&#39;t in &lt;code&gt;PATH&lt;/code&gt; (or set &lt;code&gt;NFB_SCAR&lt;/code&gt; / &lt;code&gt;NFB_RESVG&lt;/code&gt; to a binary). The Pillow package they need is installed automatically into a cached venv on first use. There is a GitHub Actions workflow if you&#39;d rather not run it locally.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;./rebrand.sh [-t | --twitter-branding] [--resource-pack ZIP] [-o OUTPUT] IPA
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;At least one branding option is required:&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;-t, --twitter-branding: sets the app&#39;s display name to Twitter.
+--resource-pack ZIP: applies a theme pack ZIP.
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;By default the IPA is rebranded in place. Pass &lt;code&gt;-o&lt;/code&gt;/&lt;code&gt;--output&lt;/code&gt; to write a rebranded copy instead:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;./rebrand.sh -t --resource-pack theme.zip -o packages/Twitter-rebranded.ipa packages/NeoFreeBird-sideloaded.ipa
+&lt;/code&gt;&lt;/pre&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/718e5e418239a6dd3cc6dbe306b6dd758c336b3391daf8f91a3d2863c7664d64/NeoFreeBird/app" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>google/gtm-session-fetcher</title>
+      <link>https://github.com/google/gtm-session-fetcher</link>
+      <description>&lt;p&gt;Google Toolbox for Mac - Session Fetcher&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;Google Toolbox for Mac - Session Fetcher&lt;/h1&gt; 
+&lt;p&gt;&lt;strong&gt;Project site&lt;/strong&gt; &lt;a href=&quot;https://github.com/google/gtm-session-fetcher&quot;&gt;https://github.com/google/gtm-session-fetcher&lt;/a&gt;&lt;br /&gt; &lt;strong&gt;Discussion group&lt;/strong&gt; &lt;a href=&quot;http://groups.google.com/group/google-toolbox-for-mac&quot;&gt;http://groups.google.com/group/google-toolbox-for-mac&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/google/gtm-session-fetcher/actions/workflows/swiftpm.yml&quot;&gt;&lt;img src=&quot;https://github.com/google/gtm-session-fetcher/actions/workflows/swiftpm.yml/badge.svg?branch=main&quot; alt=&quot;SwiftPM&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/google/gtm-session-fetcher/actions/workflows/bazel.yml&quot;&gt;&lt;img src=&quot;https://github.com/google/gtm-session-fetcher/actions/workflows/bazel.yml/badge.svg?branch=main&quot; alt=&quot;Bazel&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;&lt;code&gt;GTMSessionFetcher&lt;/code&gt; makes it easy for Cocoa applications to perform http operations. The fetcher is implemented as a wrapper on &lt;code&gt;NSURLSession&lt;/code&gt;, so its behavior is asynchronous and uses operating-system settings.&lt;/p&gt; 
+&lt;p&gt;Features include:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Simple to build; only one source/header file pair is required&lt;/li&gt; 
+ &lt;li&gt;Simple to use: takes just two lines of code to fetch a request&lt;/li&gt; 
+ &lt;li&gt;Supports upload and download sessions&lt;/li&gt; 
+ &lt;li&gt;Flexible cookie storage&lt;/li&gt; 
+ &lt;li&gt;Automatic retry on errors, with exponential backoff&lt;/li&gt; 
+ &lt;li&gt;Support for generating multipart MIME upload streams&lt;/li&gt; 
+ &lt;li&gt;Easy, convenient logging of http requests and responses&lt;/li&gt; 
+ &lt;li&gt;Supports plug-in authentication such as with GTMAppAuth&lt;/li&gt; 
+ &lt;li&gt;Easily testable; self-mocking&lt;/li&gt; 
+ &lt;li&gt;Automatic rate limiting when created by the &lt;code&gt;GTMSessionFetcherService&lt;/code&gt; factory class&lt;/li&gt; 
+ &lt;li&gt;Fully independent of other projects&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;&lt;strong&gt;To get started&lt;/strong&gt; please read &lt;a href=&quot;https://raw.githubusercontent.com/google/gtm-session-fetcher/main/USING.md&quot;&gt;USING.md&lt;/a&gt; for detailed information.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/8e89b06caf34c59da8deb96d4434a84177d96392eeab80d96e327ff8328d2a8b/google/gtm-session-fetcher" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>google/promises</title>
+      <link>https://github.com/google/promises</link>
+      <description>&lt;p&gt;Promises is a modern framework that provides a synchronization construct for Swift and Objective-C.&lt;/p&gt;&lt;hr&gt;&lt;p&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/LICENSE&quot;&gt;&lt;img src=&quot;https://img.shields.io/github/license/google/promises.svg?sanitize=true&quot; alt=&quot;Apache
+License&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://travis-ci.org/google/promises&quot;&gt;&lt;img src=&quot;https://api.travis-ci.org/google/promises.svg?branch=master&quot; alt=&quot;Travis&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://gitter.im/google/promises&quot;&gt;&lt;img src=&quot;https://badges.gitter.im/google/promises.svg?sanitize=true&quot; alt=&quot;Gitter Chat&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;&lt;img src=&quot;https://img.shields.io/badge/platforms-macOS%20%7C%20iOS%20%7C%20tvOS%20%7C%20watchOS-blue.svg?longCache=true&amp;amp;style=flat&quot; alt=&quot;Platforms&quot; /&gt; &lt;img src=&quot;https://img.shields.io/badge/languages-Swift%20%7C%20ObjC-orange.svg?longCache=true&amp;amp;style=flat&quot; alt=&quot;Languages&quot; /&gt; &lt;img src=&quot;https://img.shields.io/badge/supports-Bazel%20%7C%20SwiftPM%20%7C%20CocoaPods%20%7C%20Carthage-yellow.svg?longCache=true&amp;amp;style=flat&quot; alt=&quot;Package Managers&quot; /&gt;&lt;/p&gt; 
+&lt;h1&gt;Promises&lt;/h1&gt; 
+&lt;p&gt;Promises is a modern framework that provides a synchronization construct for Objective-C and Swift to facilitate writing asynchronous code.&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md&quot;&gt;Introduction&lt;/a&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#the-problem-with-async-code&quot;&gt;The problem with async code&lt;/a&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#promises-to-the-rescue&quot;&gt;Promises to the rescue&lt;/a&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#what-is-a-promise&quot;&gt;What is a promise?&lt;/a&gt;&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#framework&quot;&gt;Framework&lt;/a&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#features&quot;&gt;Features&lt;/a&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#benchmark&quot;&gt;Benchmark&lt;/a&gt;&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#getting-started&quot;&gt;Getting started&lt;/a&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#add-dependency&quot;&gt;Add dependency&lt;/a&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#import&quot;&gt;Import&lt;/a&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#adopt&quot;&gt;Adopt&lt;/a&gt;&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#basics&quot;&gt;Basics&lt;/a&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#creating-promises&quot;&gt;Creating promises&lt;/a&gt; 
+    &lt;ul&gt; 
+     &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#async&quot;&gt;Async&lt;/a&gt;&lt;/li&gt; 
+     &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#do&quot;&gt;Do&lt;/a&gt;&lt;/li&gt; 
+     &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#pending&quot;&gt;Pending&lt;/a&gt;&lt;/li&gt; 
+     &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#create-a-resolved-promise&quot;&gt;Resolved&lt;/a&gt;&lt;/li&gt; 
+    &lt;/ul&gt; &lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#observing-fulfillment&quot;&gt;Observing fulfillment&lt;/a&gt; 
+    &lt;ul&gt; 
+     &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#then&quot;&gt;Then&lt;/a&gt;&lt;/li&gt; 
+    &lt;/ul&gt; &lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#observing-rejection&quot;&gt;Observing rejection&lt;/a&gt; 
+    &lt;ul&gt; 
+     &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#catch&quot;&gt;Catch&lt;/a&gt;&lt;/li&gt; 
+    &lt;/ul&gt; &lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#extensions&quot;&gt;Extensions&lt;/a&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#all&quot;&gt;All&lt;/a&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#always&quot;&gt;Always&lt;/a&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#any&quot;&gt;Any&lt;/a&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#awaitpromise&quot;&gt;AwaitPromise&lt;/a&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#delay&quot;&gt;Delay&lt;/a&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#race&quot;&gt;Race&lt;/a&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#recover&quot;&gt;Recover&lt;/a&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#reduce&quot;&gt;Reduce&lt;/a&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#retry&quot;&gt;Retry&lt;/a&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#timeout&quot;&gt;Timeout&lt;/a&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#validate&quot;&gt;Validate&lt;/a&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#wrap&quot;&gt;Wrap&lt;/a&gt;&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#advanced-topics&quot;&gt;Advanced topics&lt;/a&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#default-dispatch-queue&quot;&gt;Default dispatch queue&lt;/a&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#ownership-and-retain-cycles&quot;&gt;Ownership and retain cycles&lt;/a&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#testing&quot;&gt;Testing&lt;/a&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#objective-c---swift-interoperability&quot;&gt;Objective-C &amp;lt;-&amp;gt; Swift interoperability&lt;/a&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#dot-syntax-in-objective-c&quot;&gt;Dot-syntax in Objective-C&lt;/a&gt;&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#anti-patterns&quot;&gt;Anti-patterns&lt;/a&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#broken-chain&quot;&gt;Broken chain&lt;/a&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/promises/master/g3doc/index.md#nested-promises&quot;&gt;Nested promises&lt;/a&gt;&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+&lt;/ul&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/f2d2df64722fd0d94510f8b71573140bc9356784a7f6a070fcc9d9e00ee1dfc4/google/promises" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>google/GoogleUtilities</title>
+      <link>https://github.com/google/GoogleUtilities</link>
+      <description>&lt;p&gt;&lt;a href=&quot;https://cocoapods.org/pods/GoogleUtilities&quot;&gt;&lt;img src=&quot;https://img.shields.io/cocoapods/v/GoogleUtilities.svg?style=flat&quot; alt=&quot;Version&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://cocoapods.org/pods/GoogleUtilities&quot;&gt;&lt;img src=&quot;https://img.shields.io/cocoapods/l/GoogleUtilities.svg?style=flat&quot; alt=&quot;License&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://cocoapods.org/pods/GoogleUtilities&quot;&gt;&lt;img src=&quot;https://img.shields.io/cocoapods/p/GoogleUtilities.svg?style=flat&quot; alt=&quot;Platform&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/firebase/firebase-ios-sdk/actions&quot;&gt;&lt;img src=&quot;https://github.com/firebase/firebase-ios-sdk/workflows/google-utilities/badge.svg?sanitize=true&quot; alt=&quot;Actions Status&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;h1&gt;GoogleUtilities&lt;/h1&gt; 
+&lt;p&gt;GoogleUtilities provides a set of utilities for Firebase and other Google SDKs for Apple platform development.&lt;/p&gt; 
+&lt;p&gt;The utilities are not directly supported for non-Google library usage.&lt;/p&gt; 
+&lt;h2&gt;Integration Testing&lt;/h2&gt; 
+&lt;p&gt;These instructions apply to minor and patch version updates. Major versions need a customized adaptation.&lt;/p&gt; 
+&lt;p&gt;After the CI is green:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Determine the next version for release by checking the &lt;a href=&quot;https://github.com/google/GoogleUtilities/tags&quot;&gt;tagged releases&lt;/a&gt;. Ensure that the next release version keeps the Swift PM and CocoaPods versions in sync.&lt;/li&gt; 
+ &lt;li&gt;Verify that the releasing version is the latest entry in the &lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleUtilities/main/CHANGELOG.md&quot;&gt;CHANGELOG.md&lt;/a&gt;, updating it if necessary.&lt;/li&gt; 
+ &lt;li&gt;Update the version in the podspec to match the latest entry in the &lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleUtilities/main/CHANGELOG.md&quot;&gt;CHANGELOG.md&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;Checkout the &lt;code&gt;main&lt;/code&gt; branch and ensure it is up to date&lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;git checkout main
+git pull
+&lt;/code&gt;&lt;/pre&gt; &lt;/li&gt; 
+ &lt;li&gt;Add the CocoaPods tag (&lt;code&gt;{version}&lt;/code&gt; will be the latest version in the &lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleUtilities/main/GoogleUtilities.podspec#L3&quot;&gt;podspec&lt;/a&gt;)&lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;git tag CocoaPods-{version}
+git push origin CocoaPods-{version}
+&lt;/code&gt;&lt;/pre&gt; &lt;/li&gt; 
+ &lt;li&gt;Push the podspec to the designated repo 
+  &lt;ul&gt; 
+   &lt;li&gt; &lt;p&gt;If this version of GoogleUtilities is intended to launch &lt;strong&gt;before or with&lt;/strong&gt; the next Firebase release:&lt;/p&gt; 
+    &lt;details&gt; 
+     &lt;summary&gt;Push to &lt;b&gt;SpecsStaging&lt;/b&gt;&lt;/summary&gt; 
+     &lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;pod repo push --skip-tests --use-json staging GoogleUtilities.podspec
+&lt;/code&gt;&lt;/pre&gt; 
+     &lt;p&gt;If the command fails with &lt;code&gt;Unable to find the &#39;staging&#39; repo.&lt;/code&gt;, add the staging repo with:&lt;/p&gt; 
+     &lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;pod repo add staging git@github.com:firebase/SpecsStaging.git
+&lt;/code&gt;&lt;/pre&gt; 
+    &lt;/details&gt; &lt;/li&gt; 
+   &lt;li&gt; &lt;p&gt;Otherwise:&lt;/p&gt; 
+    &lt;details&gt; 
+     &lt;summary&gt;Push to &lt;b&gt;SpecsDev&lt;/b&gt;&lt;/summary&gt; 
+     &lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;pod repo push --skip-tests --use-json dev GoogleUtilities.podspec
+&lt;/code&gt;&lt;/pre&gt; 
+     &lt;p&gt;If the command fails with &lt;code&gt;Unable to find the &#39;dev&#39; repo.&lt;/code&gt;, add the dev repo with:&lt;/p&gt; 
+     &lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;pod repo add dev git@github.com:firebase/SpecsDev.git
+&lt;/code&gt;&lt;/pre&gt; 
+    &lt;/details&gt; &lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt;Run Firebase CI by waiting until next nightly or adding a PR that touches &lt;code&gt;Gemfile&lt;/code&gt;.&lt;/li&gt; 
+ &lt;li&gt;On google3, run copybara using the command below. Then, start a global TAP on the generated CL. Deflake as needed.&lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;third_party/firebase/ios/Releases/run_copy_bara.py --directory GoogleUtilities --branch main
+&lt;/code&gt;&lt;/pre&gt; &lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Publishing&lt;/h2&gt; 
+&lt;p&gt;The release process is as follows:&lt;/p&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleUtilities/main/#swift-package-manager&quot;&gt;Tag and release for Swift PM&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleUtilities/main/#cocoapods&quot;&gt;Publish to CocoaPods&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleUtilities/main/#create-github-release&quot;&gt;Create GitHub Release&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleUtilities/main/#post-release-cleanup&quot;&gt;Perform post release cleanup&lt;/a&gt;&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;h3&gt;Swift Package Manager&lt;/h3&gt; 
+&lt;p&gt;By creating and &lt;a href=&quot;https://github.com/google/GoogleUtilities/tags&quot;&gt;pushing a tag&lt;/a&gt; for Swift PM, the newly tagged version will be immediately released for public use. Given this, please verify the intended time of release for Swift PM.&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Add a version tag for Swift PM&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;git tag {version}
+git push origin {version}
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;&lt;em&gt;Note: Ensure that any inflight PRs that depend on the new &lt;code&gt;GoogleUtilities&lt;/code&gt; version are updated to point to the newly tagged version rather than a checksum.&lt;/em&gt;&lt;/p&gt; 
+&lt;h3&gt;CocoaPods&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt; &lt;p&gt;Publish the newly versioned pod to CocoaPods&lt;/p&gt; &lt;p&gt;It&#39;s recommended to point to the &lt;code&gt;GoogleUtilities.podspec&lt;/code&gt; in &lt;code&gt;staging&lt;/code&gt; to make sure the correct spec is being published.&lt;/p&gt; &lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;pod trunk push ~/.cocoapods/repos/staging/GoogleUtilities/{version}/GoogleUtilities.podspec.json
+&lt;/code&gt;&lt;/pre&gt; &lt;p&gt;&lt;em&gt;Note: In some cases, it may be acceptable to &lt;code&gt;pod trunk push&lt;/code&gt; with the &lt;code&gt;--skip-tests&lt;/code&gt; flag. Please double check with the maintainers before doing so.&lt;/em&gt;&lt;/p&gt; &lt;p&gt;The pod push was successful if the above command logs: &lt;code&gt;🚀 GoogleUtilities ({version}) successfully published&lt;/code&gt;. In addition, a new commit that publishes the new version (co-authored by &lt;a href=&quot;https://github.com/CocoaPodsAtGoogle&quot;&gt;CocoaPodsAtGoogle&lt;/a&gt;) should appear in the &lt;a href=&quot;https://github.com/CocoaPods/Specs&quot;&gt;CocoaPods specs repo&lt;/a&gt;. Last, the latest version should be displayed on &lt;a href=&quot;https://cocoapods.org/pods/GoogleUtilities&quot;&gt;GoogleUtilities&#39;s CocoaPods page&lt;/a&gt;.&lt;/p&gt; &lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h3&gt;&lt;a href=&quot;https://github.com/google/GoogleUtilities/releases/new/&quot;&gt;Create GitHub Release&lt;/a&gt;&lt;/h3&gt; 
+&lt;p&gt;Update the &lt;a href=&quot;https://github.com/google/GoogleUtilities/releases/new/&quot;&gt;release template&lt;/a&gt;&#39;s &lt;strong&gt;Tag version&lt;/strong&gt; and &lt;strong&gt;Release title&lt;/strong&gt; fields with the latest version. In addition, reference the &lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleUtilities/main/CHANGELOG.md&quot;&gt;Release Notes&lt;/a&gt; in the release&#39;s description.&lt;/p&gt; 
+&lt;p&gt;See &lt;a href=&quot;https://github.com/google/GoogleUtilities/releases/edit/7.7.0&quot;&gt;this release&lt;/a&gt; for an example.&lt;/p&gt; 
+&lt;p&gt;&lt;em&gt;Don&#39;t forget to perform the &lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleUtilities/main/#post-release-cleanup&quot;&gt;post release cleanup&lt;/a&gt;!&lt;/em&gt;&lt;/p&gt; 
+&lt;h3&gt;Post Release Cleanup&lt;/h3&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;Clean up &lt;b&gt;SpecsStaging&lt;/b&gt;&lt;/summary&gt; 
+ &lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;pwd=$(pwd)
+mkdir -p /tmp/release-cleanup &amp;amp;&amp;amp; cd $_
+git clone git@github.com:firebase/SpecsStaging.git
+cd SpecsStaging/
+git rm -rf GoogleUtilities/
+git commit -m &quot;Post publish cleanup&quot;
+git push origin master
+rm -rf /tmp/release-cleanup
+cd $pwd
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;/details&gt; 
+&lt;h2&gt;Development&lt;/h2&gt; 
+&lt;p&gt;To develop in this repository, ensure that you have at least the following software:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Xcode 12.0 (or later)&lt;/li&gt; 
+ &lt;li&gt;CocoaPods 1.10.0 (or later)&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/square/cocoapods-generate&quot;&gt;CocoaPods generate&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;For the pod that you want to develop:&lt;/p&gt; 
+&lt;p&gt;&lt;code&gt;pod gen GoogleUtilities.podspec --local-sources=./ --auto-open --platforms=ios&lt;/code&gt;&lt;/p&gt; 
+&lt;p&gt;Note: If the CocoaPods cache is out of date, you may need to run &lt;code&gt;pod repo update&lt;/code&gt; before the &lt;code&gt;pod gen&lt;/code&gt; command.&lt;/p&gt; 
+&lt;p&gt;Note: Set the &lt;code&gt;--platforms&lt;/code&gt; option to &lt;code&gt;macos&lt;/code&gt; or &lt;code&gt;tvos&lt;/code&gt; to develop/test for those platforms. Since 10.2, Xcode does not properly handle multi-platform CocoaPods workspaces.&lt;/p&gt; 
+&lt;h3&gt;Development for Catalyst&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;code&gt;pod gen GoogleUtilities.podspec --local-sources=./ --auto-open --platforms=ios&lt;/code&gt;&lt;/li&gt; 
+ &lt;li&gt;Check the Mac box in the App-iOS Build Settings&lt;/li&gt; 
+ &lt;li&gt;Sign the App in the Settings Signing &amp;amp; Capabilities tab&lt;/li&gt; 
+ &lt;li&gt;Click Pods in the Project Manager&lt;/li&gt; 
+ &lt;li&gt;Add Signing to the iOS host app and unit test targets&lt;/li&gt; 
+ &lt;li&gt;Select the Unit-unit scheme&lt;/li&gt; 
+ &lt;li&gt;Run it to build and test&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;Alternatively disable signing in each target:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Go to Build Settings tab&lt;/li&gt; 
+ &lt;li&gt;Click &lt;code&gt;+&lt;/code&gt;&lt;/li&gt; 
+ &lt;li&gt;Select &lt;code&gt;Add User-Defined Setting&lt;/code&gt;&lt;/li&gt; 
+ &lt;li&gt;Add &lt;code&gt;CODE_SIGNING_REQUIRED&lt;/code&gt; setting with a value of &lt;code&gt;NO&lt;/code&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h3&gt;Code Formatting&lt;/h3&gt; 
+&lt;p&gt;See &lt;a href=&quot;https://github.com/firebase/firebase-ios-sdk?tab=readme-ov-file#code-formatting&quot;&gt;firebase-ios-sdk&#39;s code formatting docs&lt;/a&gt;.&lt;/p&gt; 
+&lt;h3&gt;Running Unit Tests&lt;/h3&gt; 
+&lt;p&gt;Select a scheme and press Command-u to build a component and run its unit tests.&lt;/p&gt; 
+&lt;h2&gt;Contributing&lt;/h2&gt; 
+&lt;p&gt;See &lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleUtilities/main/CONTRIBUTING.md&quot;&gt;Contributing&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;License&lt;/h2&gt; 
+&lt;p&gt;The contents of this repository is licensed under the &lt;a href=&quot;http://www.apache.org/licenses/LICENSE-2.0&quot;&gt;Apache License, version 2.0&lt;/a&gt;.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/a013f8cbf835992ebc66b68a30045b745d0337da36e010e4a13acd588eeb37eb/google/GoogleUtilities" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>google/GoogleDataTransport</title>
+      <link>https://github.com/google/GoogleDataTransport</link>
+      <description>&lt;p&gt;&lt;a href=&quot;https://cocoapods.org/pods/GoogleDataTransport&quot;&gt;&lt;img src=&quot;https://img.shields.io/cocoapods/v/GoogleDataTransport.svg?style=flat&quot; alt=&quot;Version&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://cocoapods.org/pods/GoogleDataTransport&quot;&gt;&lt;img src=&quot;https://img.shields.io/cocoapods/l/GoogleDataTransport.svg?style=flat&quot; alt=&quot;License&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://cocoapods.org/pods/GoogleDataTransport&quot;&gt;&lt;img src=&quot;https://img.shields.io/cocoapods/p/GoogleDataTransport.svg?style=flat&quot; alt=&quot;Platform&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/firebase/firebase-ios-sdk/actions&quot;&gt;&lt;img src=&quot;https://github.com/firebase/firebase-ios-sdk/workflows/datatransport/badge.svg?sanitize=true&quot; alt=&quot;Actions Status&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;h1&gt;GoogleDataTransport&lt;/h1&gt; 
+&lt;p&gt;This library is for internal Google use only. It allows the logging of data and telemetry from Google SDKs.&lt;/p&gt; 
+&lt;h2&gt;Integration Testing&lt;/h2&gt; 
+&lt;p&gt;These instructions apply to minor and patch version updates. Major versions need a customized adaptation.&lt;/p&gt; 
+&lt;p&gt;After the CI is green:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Determine the next version for release by checking the &lt;a href=&quot;https://github.com/google/GoogleDataTransport/tags&quot;&gt;tagged releases&lt;/a&gt;. Ensure that the next release version keeps the Swift PM and CocoaPods versions in sync.&lt;/li&gt; 
+ &lt;li&gt;Verify that the releasing version is the latest entry in the &lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleDataTransport/main/CHANGELOG.md&quot;&gt;CHANGELOG.md&lt;/a&gt;, updating it if necessary.&lt;/li&gt; 
+ &lt;li&gt;Update the version in the podspec to match the latest entry in the &lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleDataTransport/main/CHANGELOG.md&quot;&gt;CHANGELOG.md&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;Checkout the &lt;code&gt;main&lt;/code&gt; branch and ensure it is up to date.&lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;git checkout main
+git pull
+&lt;/code&gt;&lt;/pre&gt; &lt;/li&gt; 
+ &lt;li&gt;Add the CocoaPods tag (&lt;code&gt;{version}&lt;/code&gt; will be the latest version in the &lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleDataTransport/main/GoogleDataTransport.podspec#L3&quot;&gt;podspec&lt;/a&gt;)&lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;git tag CocoaPods-{version}
+git push origin CocoaPods-{version}
+&lt;/code&gt;&lt;/pre&gt; &lt;/li&gt; 
+ &lt;li&gt;Push the podspec to the designated repo 
+  &lt;ul&gt; 
+   &lt;li&gt; &lt;p&gt;If this version of GDT is intended to launch &lt;strong&gt;before or with&lt;/strong&gt; the next Firebase release:&lt;/p&gt; 
+    &lt;details&gt; 
+     &lt;summary&gt;Push to &lt;b&gt;SpecsStaging&lt;/b&gt;&lt;/summary&gt; 
+     &lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;pod repo push --skip-tests --use-json staging GoogleDataTransport.podspec
+&lt;/code&gt;&lt;/pre&gt; 
+     &lt;p&gt;If the command fails with &lt;code&gt;Unable to find the &#39;staging&#39; repo.&lt;/code&gt;, add the staging repo with:&lt;/p&gt; 
+     &lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;pod repo add staging git@github.com:firebase/SpecsStaging.git
+&lt;/code&gt;&lt;/pre&gt; 
+    &lt;/details&gt; &lt;/li&gt; 
+   &lt;li&gt; &lt;p&gt;Otherwise:&lt;/p&gt; 
+    &lt;details&gt; 
+     &lt;summary&gt;Push to &lt;b&gt;SpecsDev&lt;/b&gt;&lt;/summary&gt; 
+     &lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;pod repo push --skip-tests --use-json dev GoogleDataTransport.podspec
+&lt;/code&gt;&lt;/pre&gt; 
+     &lt;p&gt;If the command fails with &lt;code&gt;Unable to find the &#39;dev&#39; repo.&lt;/code&gt;, add the dev repo with:&lt;/p&gt; 
+     &lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;pod repo add dev git@github.com:firebase/SpecsDev.git
+&lt;/code&gt;&lt;/pre&gt; 
+    &lt;/details&gt; &lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt;Run Firebase CI by waiting until next nightly or adding a PR that touches &lt;code&gt;Gemfile&lt;/code&gt;.&lt;/li&gt; 
+ &lt;li&gt;On google3, create a workspace and new CL. Then copybara and run a global TAP.&lt;pre&gt;
+/google/data/ro/teams/copybara/copybara third_party/firebase/ios/Releases/GoogleDataTransport/copy.bara.sky \
+--piper-description-behavior=OVERWRITE \
+--destination-cl=&lt;b&gt;YOUR_CL&lt;/b&gt; gdt
+&lt;/pre&gt; &lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Publishing&lt;/h2&gt; 
+&lt;p&gt;The release process is as follows:&lt;/p&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleDataTransport/main/#swift-package-manager&quot;&gt;Tag and release for Swift PM&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleDataTransport/main/#cocoapods&quot;&gt;Publish to CocoaPods&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleDataTransport/main/#create-github-release&quot;&gt;Create GitHub Release&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleDataTransport/main/#post-release-cleanup&quot;&gt;Perform post release cleanup&lt;/a&gt;&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;h3&gt;Swift Package Manager&lt;/h3&gt; 
+&lt;p&gt;By creating and &lt;a href=&quot;https://github.com/google/GoogleDataTransport/tags&quot;&gt;pushing a tag&lt;/a&gt; for Swift PM, the newly tagged version will be immediately released for public use. Given this, please verify the intended time of release for Swift PM.&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Add a version tag for Swift PM&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;git tag {version}
+git push origin {version}
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;&lt;em&gt;Note: Ensure that any inflight PRs that depend on the new &lt;code&gt;GoogleDataTransport&lt;/code&gt; version are updated to point to the newly tagged version rather than a checksum.&lt;/em&gt;&lt;/p&gt; 
+&lt;h3&gt;CocoaPods&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt; &lt;p&gt;Publish the newly versioned pod to CocoaPods&lt;/p&gt; &lt;p&gt;It&#39;s recommended to point to the &lt;code&gt;GoogleDataTransport.podspec&lt;/code&gt; in &lt;code&gt;staging&lt;/code&gt; to make sure the correct spec is being published.&lt;/p&gt; 
+  &lt;div class=&quot;markdown-alert markdown-alert-warning&quot;&gt;
+   &lt;p class=&quot;markdown-alert-title&quot;&gt;
+    &lt;svg class=&quot;octicon octicon-alert mr-2&quot; viewbox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;
+     &lt;path d=&quot;M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z&quot;&gt;&lt;/path&gt;
+    &lt;/svg&gt;Warning&lt;/p&gt;
+   &lt;p&gt;Manually update your local SpecsStaging clone or run &lt;code&gt;pod repo update&lt;/code&gt; before proceeding.&lt;/p&gt; 
+  &lt;/div&gt; &lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;pod trunk push ~/.cocoapods/repos/staging/GoogleDataTransport/{version}/GoogleDataTransport.podspec.json --skip-tests
+&lt;/code&gt;&lt;/pre&gt; &lt;p&gt;The pod push was successful if the above command logs: &lt;code&gt;🚀 GoogleDataTransport ({version}) successfully published&lt;/code&gt;. In addition, a new commit that publishes the new version (co-authored by &lt;a href=&quot;https://github.com/CocoaPodsAtGoogle&quot;&gt;CocoaPodsAtGoogle&lt;/a&gt;) should appear in the &lt;a href=&quot;https://github.com/CocoaPods/Specs&quot;&gt;CocoaPods specs repo&lt;/a&gt;. Last, the latest version should be displayed on &lt;a href=&quot;https://cocoapods.org/pods/GoogleDataTransport&quot;&gt;GoogleDataTransport&#39;s CocoaPods page&lt;/a&gt;.&lt;/p&gt; &lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h3&gt;&lt;a href=&quot;https://github.com/google/GoogleDataTransport/releases/new/&quot;&gt;Create GitHub Release&lt;/a&gt;&lt;/h3&gt; 
+&lt;p&gt;Update the &lt;a href=&quot;https://github.com/google/GoogleDataTransport/releases/new/&quot;&gt;release template&lt;/a&gt;&#39;s &lt;strong&gt;Tag version&lt;/strong&gt; and &lt;strong&gt;Release title&lt;/strong&gt; fields with the latest version. In addition, reference the &lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleDataTransport/main/CHANGELOG.md&quot;&gt;Release Notes&lt;/a&gt; in the release&#39;s description.&lt;/p&gt; 
+&lt;p&gt;See &lt;a href=&quot;https://github.com/google/GoogleDataTransport/releases/edit/9.0.1&quot;&gt;this release&lt;/a&gt; for an example.&lt;/p&gt; 
+&lt;p&gt;&lt;em&gt;Don&#39;t forget to perform the &lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleDataTransport/main/#post-release-cleanup&quot;&gt;post release cleanup&lt;/a&gt;!&lt;/em&gt;&lt;/p&gt; 
+&lt;h3&gt;Post Release Cleanup&lt;/h3&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;Clean up &lt;b&gt;SpecsStaging&lt;/b&gt;&lt;/summary&gt; 
+ &lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;pwd=$(pwd)
+mkdir -p /tmp/release-cleanup &amp;amp;&amp;amp; cd $_
+git clone git@github.com:firebase/SpecsStaging.git
+cd SpecsStaging/
+git rm -rf GoogleDataTransport/
+git commit -m &quot;Post publish cleanup&quot;
+git push origin master
+rm -rf /tmp/release-cleanup
+cd $pwd
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;/details&gt; 
+&lt;h2&gt;Set logging level&lt;/h2&gt; 
+&lt;h3&gt;Swift&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Import &lt;code&gt;GoogleDataTransport&lt;/code&gt; module:&lt;pre&gt;&lt;code class=&quot;language-swift&quot;&gt;import GoogleDataTransport
+&lt;/code&gt;&lt;/pre&gt; &lt;/li&gt; 
+ &lt;li&gt;Set logging level global variable to the desired value before calling &lt;code&gt;FirebaseApp.configure()&lt;/code&gt;:&lt;pre&gt;&lt;code class=&quot;language-swift&quot;&gt;GDTCORConsoleLoggerLoggingLevel = GDTCORLoggingLevel.debug.rawValue
+&lt;/code&gt;&lt;/pre&gt; &lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h3&gt;Objective-C&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Import &lt;code&gt;GoogleDataTransport&lt;/code&gt;:&lt;pre&gt;&lt;code class=&quot;language-objective-c&quot;&gt;#import &amp;lt;GoogleDataTransport/GoogleDataTransport.h&amp;gt;
+&lt;/code&gt;&lt;/pre&gt; &lt;/li&gt; 
+ &lt;li&gt;Set logging level global variable to the desired value before calling &lt;code&gt;-[FIRApp configure]&lt;/code&gt;:&lt;pre&gt;&lt;code class=&quot;language-objective-c&quot;&gt;GDTCORConsoleLoggerLoggingLevel = GDTCORLoggingLevelDebug;
+&lt;/code&gt;&lt;/pre&gt; &lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Prereqs&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;code&gt;gem install --user cocoapods cocoapods-generate&lt;/code&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;code&gt;brew install protobuf nanopb-generator&lt;/code&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;code&gt;easy_install --user protobuf&lt;/code&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;To develop&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Run &lt;code&gt;./GoogleDataTransport/generate_project.sh&lt;/code&gt; after installing the prereqs&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;When adding new logging endpoint&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Use commands similar to: 
+  &lt;ul&gt; 
+   &lt;li&gt;&lt;code&gt;python -c &quot;line=&#39;https://www.firebase.com&#39;; print line[0::2]&quot; &lt;/code&gt;&lt;/li&gt; 
+   &lt;li&gt;&lt;code&gt;python -c &quot;line=&#39;https://www.firebase.com&#39;; print line[1::2]&quot; &lt;/code&gt;&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;When adding internal code that shouldn&#39;t be easily usable on github&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Consider using go/copybara-library/scrubbing#cc_scrub&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Development&lt;/h2&gt; 
+&lt;p&gt;Ensure that you have at least the following software:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Xcode 12.0 (or later)&lt;/li&gt; 
+ &lt;li&gt;CocoaPods 1.10.0 (or later)&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/square/cocoapods-generate&quot;&gt;CocoaPods generate&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;For the pod that you want to develop:&lt;/p&gt; 
+&lt;p&gt;&lt;code&gt;pod gen GoogleDataTransport.podspec --local-sources=./ --auto-open --platforms=ios&lt;/code&gt;&lt;/p&gt; 
+&lt;p&gt;Note: If the CocoaPods cache is out of date, you may need to run &lt;code&gt;pod repo update&lt;/code&gt; before the &lt;code&gt;pod gen&lt;/code&gt; command.&lt;/p&gt; 
+&lt;p&gt;Note: Set the &lt;code&gt;--platforms&lt;/code&gt; option to &lt;code&gt;macos&lt;/code&gt; or &lt;code&gt;tvos&lt;/code&gt; to develop/test for those platforms. Since 10.2, Xcode does not properly handle multi-platform CocoaPods workspaces.&lt;/p&gt; 
+&lt;h3&gt;Development for Catalyst&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;code&gt;pod gen GoogleDataTransport.podspec --local-sources=./ --auto-open --platforms=ios&lt;/code&gt;&lt;/li&gt; 
+ &lt;li&gt;Check the Mac box in the App-iOS Build Settings&lt;/li&gt; 
+ &lt;li&gt;Sign the App in the Settings Signing &amp;amp; Capabilities tab&lt;/li&gt; 
+ &lt;li&gt;Click Pods in the Project Manager&lt;/li&gt; 
+ &lt;li&gt;Add Signing to the iOS host app and unit test targets&lt;/li&gt; 
+ &lt;li&gt;Select the Unit-unit scheme&lt;/li&gt; 
+ &lt;li&gt;Run it to build and test&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;Alternatively disable signing in each target:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Go to Build Settings tab&lt;/li&gt; 
+ &lt;li&gt;Click &lt;code&gt;+&lt;/code&gt;&lt;/li&gt; 
+ &lt;li&gt;Select &lt;code&gt;Add User-Defined Setting&lt;/code&gt;&lt;/li&gt; 
+ &lt;li&gt;Add &lt;code&gt;CODE_SIGNING_REQUIRED&lt;/code&gt; setting with a value of &lt;code&gt;NO&lt;/code&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h3&gt;Code Formatting&lt;/h3&gt; 
+&lt;p&gt;See &lt;a href=&quot;https://github.com/firebase/firebase-ios-sdk?tab=readme-ov-file#code-formatting&quot;&gt;firebase-ios-sdk&#39;s code formatting docs&lt;/a&gt;.&lt;/p&gt; 
+&lt;h3&gt;Running Unit Tests&lt;/h3&gt; 
+&lt;p&gt;Select a scheme and press Command-u to build a component and run its unit tests.&lt;/p&gt; 
+&lt;h2&gt;Contributing&lt;/h2&gt; 
+&lt;p&gt;See &lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleDataTransport/main/CONTRIBUTING.md&quot;&gt;Contributing&lt;/a&gt; for more information on contributing to the Firebase iOS SDK.&lt;/p&gt; 
+&lt;h2&gt;License&lt;/h2&gt; 
+&lt;p&gt;The contents of this repository is licensed under the &lt;a href=&quot;http://www.apache.org/licenses/LICENSE-2.0&quot;&gt;Apache License, version 2.0&lt;/a&gt;.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/ec5754d0928f262a3b582a953f3d553fc2ef352c631bee494e218000f99b7240/google/GoogleDataTransport" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>SDWebImage/SDWebImage</title>
+      <link>https://github.com/SDWebImage/SDWebImage</link>
+      <description>&lt;p&gt;Asynchronous image downloader with cache support as a UIImageView category&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://sdwebimage.github.io&quot;&gt;https://sdwebimage.github.io&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;p align=&quot;center&quot;&gt; &lt;img src=&quot;https://raw.githubusercontent.com/SDWebImage/SDWebImage/master/SDWebImage_logo.png&quot; title=&quot;SDWebImage logo&quot; float=&quot;left&quot; /&gt; &lt;/p&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/actions/workflows/CI.yml&quot;&gt;&lt;img src=&quot;https://github.com/SDWebImage/SDWebImage/actions/workflows/CI.yml/badge.svg?sanitize=true&quot; alt=&quot;Build Status&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;http://cocoadocs.org/docsets/SDWebImage/&quot;&gt;&lt;img src=&quot;http://img.shields.io/cocoapods/v/SDWebImage.svg?style=flat&quot; alt=&quot;Pod Version&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;http://cocoadocs.org/docsets/SDWebImage/&quot;&gt;&lt;img src=&quot;http://img.shields.io/cocoapods/p/SDWebImage.svg?style=flat&quot; alt=&quot;Pod Platform&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://www.apache.org/licenses/LICENSE-2.0.html&quot;&gt;&lt;img src=&quot;http://img.shields.io/cocoapods/l/SDWebImage.svg?style=flat&quot; alt=&quot;Pod License&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Carthage-compatible-brightgreen.svg?sanitize=true&quot; alt=&quot;Carthage compatible&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://swift.org/package-manager/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/SwiftPM-compatible-brightgreen.svg?sanitize=true&quot; alt=&quot;SwiftPM compatible&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://developer.apple.com/documentation/xcode/creating_a_mac_version_of_your_ipad_app/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Catalyst-compatible-brightgreen.svg?sanitize=true&quot; alt=&quot;Mac Catalyst compatible&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://codecov.io/gh/SDWebImage/SDWebImage&quot;&gt;&lt;img src=&quot;https://codecov.io/gh/SDWebImage/SDWebImage/branch/master/graph/badge.svg?sanitize=true&quot; alt=&quot;codecov&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;This library provides an async image downloader with cache support. For convenience, we added categories for UI elements like &lt;code&gt;UIImageView&lt;/code&gt;, &lt;code&gt;UIButton&lt;/code&gt;, &lt;code&gt;MKAnnotationView&lt;/code&gt;.&lt;/p&gt; 
+&lt;blockquote&gt; 
+ &lt;p&gt;💡NOTE: &lt;code&gt;SD&lt;/code&gt; is the prefix for &lt;strong&gt;Simple Design&lt;/strong&gt; (which is the team name in Daily Motion company from the author Olivier Poitrey)&lt;/p&gt; 
+&lt;/blockquote&gt; 
+&lt;h2&gt;Features&lt;/h2&gt; 
+&lt;ul class=&quot;task-list&quot;&gt; 
+ &lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;cbx_0&quot; checked=&quot;true&quot; disabled=&quot;true&quot; /&gt;&lt;label for=&quot;cbx_0&quot;&gt; Categories for &lt;code&gt;UIImageView&lt;/code&gt;, &lt;code&gt;UIButton&lt;/code&gt;, &lt;code&gt;MKAnnotationView&lt;/code&gt; adding web image and cache management&lt;/label&gt;&lt;/li&gt; 
+ &lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;cbx_1&quot; checked=&quot;true&quot; disabled=&quot;true&quot; /&gt;&lt;label for=&quot;cbx_1&quot;&gt; An asynchronous image downloader&lt;/label&gt;&lt;/li&gt; 
+ &lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;cbx_2&quot; checked=&quot;true&quot; disabled=&quot;true&quot; /&gt;&lt;label for=&quot;cbx_2&quot;&gt; An asynchronous memory + disk image caching with automatic cache expiration handling&lt;/label&gt;&lt;/li&gt; 
+ &lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;cbx_3&quot; checked=&quot;true&quot; disabled=&quot;true&quot; /&gt;&lt;label for=&quot;cbx_3&quot;&gt; A background image decompression to avoid frame rate drop&lt;/label&gt;&lt;/li&gt; 
+ &lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;cbx_4&quot; checked=&quot;true&quot; disabled=&quot;true&quot; /&gt;&lt;label for=&quot;cbx_4&quot;&gt; &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Advanced-Usage#progressive-animation&quot;&gt;Progressive image loading&lt;/a&gt; (including animated image, like GIF showing in Web browser)&lt;/label&gt;&lt;/li&gt; 
+ &lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;cbx_5&quot; checked=&quot;true&quot; disabled=&quot;true&quot; /&gt;&lt;label for=&quot;cbx_5&quot;&gt; &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Advanced-Usage#thumbnail-decoding-550&quot;&gt;Thumbnail image decoding&lt;/a&gt; to save CPU &amp;amp;&amp;amp; Memory for large images&lt;/label&gt;&lt;/li&gt; 
+ &lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;cbx_6&quot; checked=&quot;true&quot; disabled=&quot;true&quot; /&gt;&lt;label for=&quot;cbx_6&quot;&gt; &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Advanced-Usage#custom-coder-420&quot;&gt;Extendable image coder&lt;/a&gt; to support massive image format, like WebP&lt;/label&gt;&lt;/li&gt; 
+ &lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;cbx_7&quot; checked=&quot;true&quot; disabled=&quot;true&quot; /&gt;&lt;label for=&quot;cbx_7&quot;&gt; &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Advanced-Usage#animated-image-50&quot;&gt;Full-stack solution for animated images&lt;/a&gt; which keep a balance between CPU &amp;amp;&amp;amp; Memory&lt;/label&gt;&lt;/li&gt; 
+ &lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;cbx_8&quot; checked=&quot;true&quot; disabled=&quot;true&quot; /&gt;&lt;label for=&quot;cbx_8&quot;&gt; &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Advanced-Usage#transformer-50&quot;&gt;Customizable and composable transformations&lt;/a&gt; can be applied to the images right after download&lt;/label&gt;&lt;/li&gt; 
+ &lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;cbx_9&quot; checked=&quot;true&quot; disabled=&quot;true&quot; /&gt;&lt;label for=&quot;cbx_9&quot;&gt; &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Advanced-Usage#custom-cache-50&quot;&gt;Customizable and multiple caches system&lt;/a&gt;&lt;/label&gt;&lt;/li&gt; 
+ &lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;cbx_10&quot; checked=&quot;true&quot; disabled=&quot;true&quot; /&gt;&lt;label for=&quot;cbx_10&quot;&gt; &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Advanced-Usage#custom-loader-50&quot;&gt;Customizable and multiple loaders system&lt;/a&gt; to expand the capabilities, like &lt;a href=&quot;https://github.com/SDWebImage/SDWebImagePhotosPlugin&quot;&gt;Photos Library&lt;/a&gt;&lt;/label&gt;&lt;/li&gt; 
+ &lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;cbx_11&quot; checked=&quot;true&quot; disabled=&quot;true&quot; /&gt;&lt;label for=&quot;cbx_11&quot;&gt; &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/How-to-use#use-view-indicator-50&quot;&gt;Image loading indicators&lt;/a&gt;&lt;/label&gt;&lt;/li&gt; 
+ &lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;cbx_12&quot; checked=&quot;true&quot; disabled=&quot;true&quot; /&gt;&lt;label for=&quot;cbx_12&quot;&gt; &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Advanced-Usage#image-transition-430&quot;&gt;Image loading transition animation&lt;/a&gt;&lt;/label&gt;&lt;/li&gt; 
+ &lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;cbx_13&quot; checked=&quot;true&quot; disabled=&quot;true&quot; /&gt;&lt;label for=&quot;cbx_13&quot;&gt; A guarantee that the same URL won&#39;t be downloaded several times&lt;/label&gt;&lt;/li&gt; 
+ &lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;cbx_14&quot; checked=&quot;true&quot; disabled=&quot;true&quot; /&gt;&lt;label for=&quot;cbx_14&quot;&gt; A guarantee that bogus URLs won&#39;t be retried again and again&lt;/label&gt;&lt;/li&gt; 
+ &lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;cbx_15&quot; checked=&quot;true&quot; disabled=&quot;true&quot; /&gt;&lt;label for=&quot;cbx_15&quot;&gt; A guarantee that main thread will never be blocked&lt;/label&gt;&lt;/li&gt; 
+ &lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;cbx_16&quot; checked=&quot;true&quot; disabled=&quot;true&quot; /&gt;&lt;label for=&quot;cbx_16&quot;&gt; Modern Objective-C and better Swift support&lt;/label&gt;&lt;/li&gt; 
+ &lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;cbx_17&quot; checked=&quot;true&quot; disabled=&quot;true&quot; /&gt;&lt;label for=&quot;cbx_17&quot;&gt; Performances!&lt;/label&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;For Apple visionOS&lt;/h2&gt; 
+&lt;p&gt;From 5.19+, SDWebImage supports visionOS on all Package Managers (include CocoaPods/Carthage/SPM). Upgrade the related tools if you&#39;re facing issues.&lt;/p&gt; 
+&lt;p&gt;For 5.18+, SDWebImage can be compiled for visionOS platform. However, it&#39;s still in beta and may contains issues unlike the stable iOS UIKit support. Welcome to have a try and &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/issues&quot;&gt;report issue&lt;/a&gt;.&lt;/p&gt; 
+&lt;p&gt;To build on visionOS, currently we only support the standard Xcode integration.&lt;/p&gt; 
+&lt;p&gt;See &lt;code&gt;Installation with Swift Package Manager&lt;/code&gt; and &lt;code&gt;Manual Installation Guide&lt;/code&gt; below.&lt;/p&gt; 
+&lt;h2&gt;Supported Image Formats&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Image formats supported by Apple system (JPEG, PNG, TIFF, BMP, ...), including &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Advanced-Usage#gif-coder&quot;&gt;GIF&lt;/a&gt;/&lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Advanced-Usage#apng-coder&quot;&gt;APNG&lt;/a&gt; animated image&lt;/li&gt; 
+ &lt;li&gt;HEIC format from iOS 11/macOS 10.13, including animated HEIC from iOS 13/macOS 10.15 via &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Advanced-Usage#heic-coder&quot;&gt;SDWebImageHEICCoder&lt;/a&gt;. For lower firmware, use coder plugin &lt;a href=&quot;https://github.com/SDWebImage/SDWebImageHEIFCoder&quot;&gt;SDWebImageHEIFCoder&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;WebP format from iOS 14/macOS 11.0 via &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Advanced-Usage#awebp-coder&quot;&gt;SDWebImageAWebPCoder&lt;/a&gt;. For lower firmware, use coder plugin &lt;a href=&quot;https://github.com/SDWebImage/SDWebImageWebPCoder&quot;&gt;SDWebImageWebPCoder&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;JPEG-XL format from iOS 17/macOS 14.0 built-in. For lower firmware, use coder plugin &lt;a href=&quot;https://github.com/SDWebImage/SDWebImageJPEGXLCoder&quot;&gt;SDWebImageJPEGXLCoder&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;Support extendable coder plugins for new image formats like BPG, AVIF. And vector format like PDF, SVG. See all the list in &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Coder-Plugin-List&quot;&gt;Image coder plugin List&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;blockquote&gt; 
+ &lt;p&gt;💡NOTE: For new user&lt;/p&gt; 
+&lt;/blockquote&gt; 
+&lt;p&gt;SDWebImage use &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Coder-Plugin-List&quot;&gt;Coder Plugin System&lt;/a&gt; to support both Apple&#39;s built-in and external image format. For static image we always use Apple&#39;s built-in as fallback, but not for animated image. Currently (updated to 5.19.x version) we only register traditional animated format like GIF/APNG by default, without the modern format like AWebP/HEICS/AVIF, even on the latest firmware.&lt;/p&gt; 
+&lt;p&gt;If you want these animated image format support, simply register by yourself with one-line code, see more in &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Advanced-Usage#awebp-coder&quot;&gt;WebP Coder&lt;/a&gt; and &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Advanced-Usage#heic-coder&quot;&gt;HEIC Coder&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;In future we will change this behavior by always registering all Apple&#39;s built-in animated image format, to make it easy for new user to integrate.&lt;/p&gt; 
+&lt;h2&gt;Additional modules and Ecosystem&lt;/h2&gt; 
+&lt;p&gt;In order to keep SDWebImage focused and limited to the core features, but also allow extensibility and custom behaviors, during the 5.0 refactoring we focused on modularizing the library. As such, we have moved/built new modules to &lt;a href=&quot;https://github.com/SDWebImage&quot;&gt;SDWebImage org&lt;/a&gt;.&lt;/p&gt; 
+&lt;h4&gt;SwiftUI&lt;/h4&gt; 
+&lt;p&gt;&lt;a href=&quot;https://developer.apple.com/xcode/swiftui/&quot;&gt;SwiftUI&lt;/a&gt; is an innovative UI framework written in Swift to build user interfaces across all Apple platforms.&lt;/p&gt; 
+&lt;p&gt;We support SwiftUI by building a brand new framework called &lt;a href=&quot;https://github.com/SDWebImage/SDWebImageSwiftUI&quot;&gt;SDWebImageSwiftUI&lt;/a&gt;, which is built on top of SDWebImage core functions (caching, loading and animation).&lt;/p&gt; 
+&lt;p&gt;The new framework introduce two View structs &lt;code&gt;WebImage&lt;/code&gt; and &lt;code&gt;AnimatedImage&lt;/code&gt; for SwiftUI world, &lt;code&gt;ImageIndicator&lt;/code&gt; modifier for any View, &lt;code&gt;ImageManager&lt;/code&gt; observable object for data source. Supports iOS 13+/macOS 10.15+/tvOS 13+/watchOS 6+ and Swift 5.1. Have a nice try and provide feedback!&lt;/p&gt; 
+&lt;h4&gt;Coders for additional image formats&lt;/h4&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/SDWebImage/SDWebImageWebPCoder&quot;&gt;SDWebImageWebPCoder&lt;/a&gt; - coder for WebP format. iOS 9+/macOS 10.11+. Based on &lt;a href=&quot;https://chromium.googlesource.com/webm/libwebp&quot;&gt;libwebp&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/SDWebImage/SDWebImageHEIFCoder&quot;&gt;SDWebImageHEIFCoder&lt;/a&gt; - coder for HEIF format, iOS 9+/macOS 10.11+ support. Based on &lt;a href=&quot;https://github.com/strukturag/libheif&quot;&gt;libheif&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/SDWebImage/SDWebImageBPGCoder&quot;&gt;SDWebImageBPGCoder&lt;/a&gt; - coder for BPG format. Based on &lt;a href=&quot;https://github.com/mirrorer/libbpg&quot;&gt;libbpg&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/SDWebImage/SDWebImageFLIFCoder&quot;&gt;SDWebImageFLIFCoder&lt;/a&gt; - coder for FLIF format. Based on &lt;a href=&quot;https://github.com/FLIF-hub/FLIF&quot;&gt;libflif&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/SDWebImage/SDWebImageAVIFCoder&quot;&gt;SDWebImageAVIFCoder&lt;/a&gt; - coder for AVIF (AV1-based) format. Based on &lt;a href=&quot;https://github.com/AOMediaCodec/libavif&quot;&gt;libavif&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/SDWebImage/SDWebImagePDFCoder&quot;&gt;SDWebImagePDFCoder&lt;/a&gt; - coder for PDF vector format. Using built-in frameworks&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/SDWebImage/SDWebImageSVGCoder&quot;&gt;SDWebImageSVGCoder&lt;/a&gt; - coder for SVG vector format. Using built-in frameworks&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/SDWebImage/SDWebImageSVGNativeCoder&quot;&gt;SDWebImageSVGNativeCoder&lt;/a&gt; - coder for SVG-Native vector format. Based on &lt;a href=&quot;https://github.com/adobe/svg-native-viewer&quot;&gt;svg-native&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/SDWebImage/SDWebImageLottieCoder&quot;&gt;SDWebImageLottieCoder&lt;/a&gt; - coder for Lottie animation format. Based on &lt;a href=&quot;https://github.com/Samsung/rlottie&quot;&gt;rlottie&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/SDWebImage/SDWebImageJPEGXLCoder&quot;&gt;SDWebImageJPEGXLCoder&lt;/a&gt; - coder for JPEG-XL format. iOS 9+/macOS 10.11+. Based on &lt;a href=&quot;https://github.com/libjxl/libjxl&quot;&gt;libjxl&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;and more from community!&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h4&gt;Custom Caches&lt;/h4&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/SDWebImage/SDWebImageYYPlugin&quot;&gt;SDWebImageYYPlugin&lt;/a&gt; - plugin to support caching images with &lt;a href=&quot;https://github.com/ibireme/YYCache&quot;&gt;YYCache&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/SDWebImage/SDWebImagePINPlugin&quot;&gt;SDWebImagePINPlugin&lt;/a&gt; - plugin to support caching images with &lt;a href=&quot;https://github.com/pinterest/PINCache&quot;&gt;PINCache&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h4&gt;Custom Loaders&lt;/h4&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/SDWebImage/SDWebImagePhotosPlugin&quot;&gt;SDWebImagePhotosPlugin&lt;/a&gt; - plugin to support loading images from Photos (using &lt;code&gt;Photos.framework&lt;/code&gt;)&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/SDWebImage/SDWebImageLinkPlugin&quot;&gt;SDWebImageLinkPlugin&lt;/a&gt; - plugin to support loading images from rich link url, as well as &lt;code&gt;LPLinkView&lt;/code&gt; (using &lt;code&gt;LinkPresentation.framework&lt;/code&gt;)&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h4&gt;Integration with 3rd party libraries&lt;/h4&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/SDWebImage/SDWebImageLottiePlugin&quot;&gt;SDWebImageLottiePlugin&lt;/a&gt; - plugin to support &lt;a href=&quot;https://github.com/airbnb/lottie-ios&quot;&gt;Lottie-iOS&lt;/a&gt;, vector animation rending with remote JSON files&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/SDWebImage/SDWebImageSVGKitPlugin&quot;&gt;SDWebImageSVGKitPlugin&lt;/a&gt; - plugin to support &lt;a href=&quot;https://github.com/SVGKit/SVGKit&quot;&gt;SVGKit&lt;/a&gt;, SVG rendering using Core Animation, iOS 9+/macOS 10.11+ support&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/SDWebImage/SDWebImageFLPlugin&quot;&gt;SDWebImageFLPlugin&lt;/a&gt; - plugin to support &lt;a href=&quot;https://github.com/Flipboard/FLAnimatedImage&quot;&gt;FLAnimatedImage&lt;/a&gt; as the engine for animated GIFs&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/SDWebImage/SDWebImageYYPlugin&quot;&gt;SDWebImageYYPlugin&lt;/a&gt; - plugin to integrate &lt;a href=&quot;https://github.com/ibireme/YYImage&quot;&gt;YYImage&lt;/a&gt; &amp;amp; &lt;a href=&quot;https://github.com/ibireme/YYCache&quot;&gt;YYCache&lt;/a&gt; for image rendering &amp;amp; caching&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h4&gt;Community driven popular libraries&lt;/h4&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/firebase/FirebaseUI-iOS&quot;&gt;FirebaseUI&lt;/a&gt; - Firebase Storage binding for query images, based on SDWebImage loader system&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/DylanVann/react-native-fast-image&quot;&gt;react-native-fast-image&lt;/a&gt; - React Native fast image component, based on SDWebImage Animated Image solution&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/OpenFlutter/flutter_image_compress&quot;&gt;flutter_image_compress&lt;/a&gt; - Flutter compresses image plugin, based on SDWebImage WebP coder plugin&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h4&gt;Make our lives easier&lt;/h4&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/SDWebImage/libwebp-Xcode&quot;&gt;libwebp-Xcode&lt;/a&gt; - A wrapper for &lt;a href=&quot;https://chromium.googlesource.com/webm/libwebp&quot;&gt;libwebp&lt;/a&gt; + an Xcode project.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/SDWebImage/libheif-Xcode&quot;&gt;libheif-Xcode&lt;/a&gt; - A wrapper for &lt;a href=&quot;https://github.com/strukturag/libheif&quot;&gt;libheif&lt;/a&gt; + an Xcode project.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/SDWebImage/libavif-Xcode&quot;&gt;libavif-Xcode&lt;/a&gt; - A wrapper for &lt;a href=&quot;https://github.com/AOMediaCodec/libavif&quot;&gt;libavif&lt;/a&gt; + an Xcode project.&lt;/li&gt; 
+ &lt;li&gt;and more third-party C/C++ image codec libraries with CocoaPods/Carthage/SwiftPM support.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;You can use those directly, or create similar components of your own, by using the customizable architecture of SDWebImage.&lt;/p&gt; 
+&lt;h2&gt;Requirements&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;iOS 9.0 or later&lt;/li&gt; 
+ &lt;li&gt;tvOS 9.0 or later&lt;/li&gt; 
+ &lt;li&gt;watchOS 2.0 or later&lt;/li&gt; 
+ &lt;li&gt;macOS 10.11 or later (10.15 for Catalyst)&lt;/li&gt; 
+ &lt;li&gt;visionOS 1.0 or later&lt;/li&gt; 
+ &lt;li&gt;Xcode 15.0 or later&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h4&gt;Backwards compatibility&lt;/h4&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;For iOS 8, macOS 10.10 or Xcode &amp;lt; 11, use &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/releases/tag/5.9.5&quot;&gt;any 5.x version up to 5.9.5&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;For iOS 7, macOS 10.9 or Xcode &amp;lt; 8, use &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/releases/tag/4.4.6&quot;&gt;any 4.x version up to 4.4.6&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;For macOS 10.8, use &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/releases/tag/4.3.0&quot;&gt;any 4.x version up to 4.3.0&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;For iOS 5 and 6, use &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/releases/tag/3.7.6&quot;&gt;any 3.x version up to 3.7.6&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;For iOS &amp;lt; 5.0, please use the last &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/tree/2.0-compat&quot;&gt;2.0 version&lt;/a&gt;.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Getting Started&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Read this Readme doc&lt;/li&gt; 
+ &lt;li&gt;Read the &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage#how-to-use&quot;&gt;How to use section&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;Read the &lt;a href=&quot;https://sdwebimage.github.io/&quot;&gt;Latest Documentation&lt;/a&gt; and &lt;a href=&quot;http://cocoadocs.org/docsets/SDWebImage/&quot;&gt;CocoaDocs for old version&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;Try the example by downloading the project from Github or even easier using CocoaPods try &lt;code&gt;pod try SDWebImage&lt;/code&gt;&lt;/li&gt; 
+ &lt;li&gt;Read the &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Installation-Guide&quot;&gt;Installation Guide&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;Read the &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/raw/master/Docs/SDWebImage-5.0-Migration-guide.md&quot;&gt;SDWebImage 5.0 Migration Guide&lt;/a&gt; to get an idea of the changes from 4.x to 5.x&lt;/li&gt; 
+ &lt;li&gt;Read the &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/raw/master/Docs/SDWebImage-4.0-Migration-guide.md&quot;&gt;SDWebImage 4.0 Migration Guide&lt;/a&gt; to get an idea of the changes from 3.x to 4.x&lt;/li&gt; 
+ &lt;li&gt;Read the &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Common-Problems&quot;&gt;Common Problems&lt;/a&gt; to find the solution for common problems&lt;/li&gt; 
+ &lt;li&gt;Go to the &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki&quot;&gt;Wiki Page&lt;/a&gt; for more information such as &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Advanced-Usage&quot;&gt;Advanced Usage&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Who Uses It&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Find out &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Who-Uses-SDWebImage&quot;&gt;who uses SDWebImage&lt;/a&gt; and add your app to the list.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Communication&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;If you &lt;strong&gt;need help&lt;/strong&gt;, use &lt;a href=&quot;http://stackoverflow.com/questions/tagged/sdwebimage&quot;&gt;Stack Overflow&lt;/a&gt;. (Tag &#39;sdwebimage&#39;)&lt;/li&gt; 
+ &lt;li&gt;If you&#39;d like to &lt;strong&gt;ask a general question&lt;/strong&gt;, use &lt;a href=&quot;http://stackoverflow.com/questions/tagged/sdwebimage&quot;&gt;Stack Overflow&lt;/a&gt;.&lt;/li&gt; 
+ &lt;li&gt;If you &lt;strong&gt;found a bug&lt;/strong&gt;, open an issue.&lt;/li&gt; 
+ &lt;li&gt;If you &lt;strong&gt;have a feature request&lt;/strong&gt;, open an issue.&lt;/li&gt; 
+ &lt;li&gt;If you &lt;strong&gt;need IRC channel&lt;/strong&gt;, use &lt;a href=&quot;https://gitter.im/SDWebImage/community&quot;&gt;Gitter&lt;/a&gt;.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Contribution&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;If you &lt;strong&gt;want to contribute&lt;/strong&gt;, read the &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/raw/master/.github/CONTRIBUTING.md&quot;&gt;Contributing Guide&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;For &lt;strong&gt;development contribution guide&lt;/strong&gt;, read the &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/How-to-Contribute&quot;&gt;How-To-Contribute&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;For &lt;strong&gt;understanding code architecture&lt;/strong&gt;, read the &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/5.6-Code-Architecture-Analysis&quot;&gt;Code Architecture Analysis&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;How To Use&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Objective-C&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-objective-c&quot;&gt;#import &amp;lt;SDWebImage/SDWebImage.h&amp;gt;
+...
+[imageView sd_setImageWithURL:[NSURL URLWithString:@&quot;http://www.domain.com/path/to/image.jpg&quot;]
+             placeholderImage:[UIImage imageNamed:@&quot;placeholder.png&quot;]];
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Swift&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-swift&quot;&gt;import SDWebImage
+
+imageView.sd_setImage(with: URL(string: &quot;http://www.domain.com/path/to/image.jpg&quot;), placeholderImage: UIImage(named: &quot;placeholder.png&quot;))
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;For details about how to use the library and clear examples, see &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/raw/master/Docs/HowToUse.md&quot;&gt;The detailed How to use&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Animated Images (GIF) support&lt;/h2&gt; 
+&lt;p&gt;In 5.0, we introduced a brand new mechanism for supporting animated images. This includes animated image loading, rendering, decoding, and also supports customizations (for advanced users).&lt;/p&gt; 
+&lt;p&gt;This animated image solution is available for &lt;code&gt;iOS&lt;/code&gt;/&lt;code&gt;tvOS&lt;/code&gt;/&lt;code&gt;macOS&lt;/code&gt;. The &lt;code&gt;SDAnimatedImage&lt;/code&gt; is subclass of &lt;code&gt;UIImage/NSImage&lt;/code&gt;, and &lt;code&gt;SDAnimatedImageView&lt;/code&gt; is subclass of &lt;code&gt;UIImageView/NSImageView&lt;/code&gt;, to make them compatible with the common frameworks APIs.&lt;/p&gt; 
+&lt;p&gt;The &lt;code&gt;SDAnimatedImageView&lt;/code&gt; supports the familiar image loading category methods, works like drop-in replacement for &lt;code&gt;UIImageView/NSImageView&lt;/code&gt;.&lt;/p&gt; 
+&lt;p&gt;Don&#39;t have &lt;code&gt;UIView&lt;/code&gt; (like &lt;code&gt;WatchKit&lt;/code&gt; or &lt;code&gt;CALayer&lt;/code&gt;)? you can still use &lt;code&gt;SDAnimatedPlayer&lt;/code&gt; the player engine for advanced playback and rendering.&lt;/p&gt; 
+&lt;p&gt;See &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Advanced-Usage#animated-image-50&quot;&gt;Animated Image&lt;/a&gt; for more detailed information.&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Objective-C&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-objective-c&quot;&gt;SDAnimatedImageView *imageView = [SDAnimatedImageView new];
+SDAnimatedImage *animatedImage = [SDAnimatedImage imageNamed:@&quot;image.gif&quot;];
+imageView.image = animatedImage;
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Swift&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-swift&quot;&gt;let imageView = SDAnimatedImageView()
+let animatedImage = SDAnimatedImage(named: &quot;image.gif&quot;)
+imageView.image = animatedImage
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h4&gt;FLAnimatedImage integration has its own dedicated repo&lt;/h4&gt; 
+&lt;p&gt;In order to clean up things and make our core project do less things, we decided that the &lt;code&gt;FLAnimatedImage&lt;/code&gt; integration does not belong here. From 5.0, this will still be available, but under a dedicated repo &lt;a href=&quot;https://github.com/SDWebImage/SDWebImageFLPlugin&quot;&gt;SDWebImageFLPlugin&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Installation&lt;/h2&gt; 
+&lt;p&gt;There are 5 ways to use SDWebImage in your project:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;using CocoaPods&lt;/li&gt; 
+ &lt;li&gt;using Carthage&lt;/li&gt; 
+ &lt;li&gt;using Swift Package Manager&lt;/li&gt; 
+ &lt;li&gt;download binary XCFramework&lt;/li&gt; 
+ &lt;li&gt;manual install (build frameworks or embed Xcode Project)&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h3&gt;Installation with CocoaPods&lt;/h3&gt; 
+&lt;p&gt;&lt;a href=&quot;http://cocoapods.org/&quot;&gt;CocoaPods&lt;/a&gt; is a dependency manager for Objective-C, which automates and simplifies the process of using 3rd-party libraries in your projects. See the &lt;a href=&quot;http://cocoapods.org/#get_started&quot;&gt;Get Started&lt;/a&gt; section for more details.&lt;/p&gt; 
+&lt;h4&gt;Podfile&lt;/h4&gt; 
+&lt;pre&gt;&lt;code&gt;platform :ios, &#39;8.0&#39;
+pod &#39;SDWebImage&#39;, &#39;~&amp;gt; 5.0&#39;
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h5&gt;Swift and static framework&lt;/h5&gt; 
+&lt;p&gt;Swift project previously had to use &lt;code&gt;use_frameworks!&lt;/code&gt; to make all Pods into dynamic framework to let CocoaPods work.&lt;/p&gt; 
+&lt;p&gt;However, starting with &lt;code&gt;CocoaPods 1.5.0+&lt;/code&gt; (with &lt;code&gt;Xcode 9+&lt;/code&gt;), which supports to build both Objective-C &amp;amp;&amp;amp; Swift code into static framework. You can use modular headers to use SDWebImage as static framework, without the need of &lt;code&gt;use_frameworks!&lt;/code&gt;:&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;platform :ios, &#39;8.0&#39;
+# Uncomment the next line when you want all Pods as static framework
+# use_modular_headers!
+pod &#39;SDWebImage&#39;, :modular_headers =&amp;gt; true
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;See more on &lt;a href=&quot;http://blog.cocoapods.org/CocoaPods-1.5.0/&quot;&gt;CocoaPods 1.5.0 — Swift Static Libraries&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;If not, you still need to add &lt;code&gt;use_frameworks!&lt;/code&gt; to use SDWebImage as dynamic framework:&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;platform :ios, &#39;8.0&#39;
+use_frameworks!
+pod &#39;SDWebImage&#39;
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h4&gt;Subspecs&lt;/h4&gt; 
+&lt;p&gt;There are 2 subspecs available now: &lt;code&gt;Core&lt;/code&gt; and &lt;code&gt;MapKit&lt;/code&gt; (this means you can install only some of the SDWebImage modules. By default, you get just &lt;code&gt;Core&lt;/code&gt;, so if you need &lt;code&gt;MapKit&lt;/code&gt;, you need to specify it).&lt;/p&gt; 
+&lt;p&gt;Podfile example:&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;pod &#39;SDWebImage/MapKit&#39;
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;Installation with Carthage&lt;/h3&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/Carthage/Carthage&quot;&gt;Carthage&lt;/a&gt; is a lightweight dependency manager for Swift and Objective-C. It leverages CocoaTouch modules and is less invasive than CocoaPods.&lt;/p&gt; 
+&lt;p&gt;To install with carthage, follow the instruction on &lt;a href=&quot;https://github.com/Carthage/Carthage&quot;&gt;Carthage&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;Carthage users can point to this repository and use whichever generated framework they&#39;d like: SDWebImage, SDWebImageMapKit or both.&lt;/p&gt; 
+&lt;p&gt;Make the following entry in your Cartfile: &lt;code&gt;github &quot;SDWebImage/SDWebImage&quot;&lt;/code&gt; Then run &lt;code&gt;carthage update&lt;/code&gt; If this is your first time using Carthage in the project, you&#39;ll need to go through some additional steps as explained &lt;a href=&quot;https://github.com/Carthage/Carthage#adding-frameworks-to-an-application&quot;&gt;over at Carthage&lt;/a&gt;.&lt;/p&gt; 
+&lt;blockquote&gt; 
+ &lt;p&gt;💡NOTE: At this time, Carthage does not provide a way to build only specific repository subcomponents (or equivalent of CocoaPods&#39;s subspecs). All components and their dependencies will be built with the above command. However, you don&#39;t need to copy frameworks you aren&#39;t using into your project. For instance, if you aren&#39;t using &lt;code&gt;SDWebImageMapKit&lt;/code&gt;, feel free to delete that framework from the Carthage Build directory after &lt;code&gt;carthage update&lt;/code&gt; completes.&lt;/p&gt; 
+&lt;/blockquote&gt; 
+&lt;blockquote&gt; 
+ &lt;p&gt;💡NOTE: &lt;a href=&quot;https://developer.apple.com/support/third-party-SDK-requirements/&quot;&gt;Apple requires SDWebImage contains signatures&lt;/a&gt;. So, by default the &lt;code&gt;carthage build&lt;/code&gt; binary framework does not do codesign, this will cause validation error. You can sign yourself with the Apple Developer Program identity, or using the binary framework:&lt;/p&gt; 
+&lt;/blockquote&gt; 
+&lt;pre&gt;&lt;code&gt;binary &quot;https://github.com/SDWebImage/SDWebImage/raw/master/SDWebImage.json&quot;
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;Installation with Swift Package Manager (Xcode 11+)&lt;/h3&gt; 
+&lt;p&gt;&lt;a href=&quot;https://swift.org/package-manager/&quot;&gt;Swift Package Manager&lt;/a&gt; (SwiftPM) is a tool for managing the distribution of Swift code as well as C-family dependency. From Xcode 11, SwiftPM got natively integrated with Xcode.&lt;/p&gt; 
+&lt;p&gt;SDWebImage support SwiftPM from version 5.1.0. To use SwiftPM, you should use Xcode 11 to open your project. Click &lt;code&gt;File&lt;/code&gt; -&amp;gt; &lt;code&gt;Swift Packages&lt;/code&gt; -&amp;gt; &lt;code&gt;Add Package Dependency&lt;/code&gt;, enter &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage.git&quot;&gt;SDWebImage repo&#39;s URL&lt;/a&gt;. Or you can login Xcode with your GitHub account and just type &lt;code&gt;SDWebImage&lt;/code&gt; to search.&lt;/p&gt; 
+&lt;p&gt;After select the package, you can choose the dependency type (tagged version, branch or commit). Then Xcode will setup all the stuff for you.&lt;/p&gt; 
+&lt;p&gt;If you&#39;re a framework author and use SDWebImage as a dependency, update your &lt;code&gt;Package.swift&lt;/code&gt; file:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-swift&quot;&gt;let package = Package(
+    // 5.1.0 ..&amp;lt; 6.0.0
+    dependencies: [
+        .package(url: &quot;https://github.com/SDWebImage/SDWebImage.git&quot;, from: &quot;5.1.0&quot;)
+    ],
+    // ...
+)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;Download binary XCFramework&lt;/h3&gt; 
+&lt;p&gt;From 5.19.2, SDWebImage provide the canonical official binary XCFramework on &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/releases&quot;&gt;GitHub release pages&lt;/a&gt;.&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Download XCFramework&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;You can choose to download &lt;code&gt;SDWebImage-dynamic.xcframework.zip&lt;/code&gt; for dynamic linked one, or &lt;code&gt;SDWebImage-static.xcframework.zip&lt;/code&gt; for static-linked one.&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Integrate to Xcode Project&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;Drag the unzipped &lt;code&gt;.xcframework&lt;/code&gt; into your Xcode Project&#39;s Framework tab.&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Verify signature of binary XCFramework&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;From Xcode 15 Apple will verify the signature of binary XCFramework, to avoid supply chain attack.&lt;/p&gt; 
+&lt;p&gt;The fingerprint currently should be &lt;code&gt;FC 3B 10 13 86 34 4C 50 DB 70 2A 9A D1 01 6F B5 1A 3E CC 8B 9D A9 B7 AE 47 A0 48 D4 D0 63 39 83&lt;/code&gt;&lt;/p&gt; 
+&lt;p&gt;The certificate is stored in the repo &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/raw/master/Certificate/SDWebImage%20Signing%20Certificate.cer&quot;&gt;here&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;The public key is stored in the repo &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/raw/master/Certificate/SDWebImage%20Signing%20Certificate.pem&quot;&gt;here&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;See more: &lt;a href=&quot;https://developer.apple.com/documentation/Xcode/verifying-the-origin-of-your-xcframeworks&quot;&gt;Verifying the origin of your XCFrameworks&lt;/a&gt;&lt;/p&gt; 
+&lt;h3&gt;Manual Installation Guide&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Check your command line Xcode version&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;pre&gt;&lt;code&gt;sudo xcode-select -s /path/to/Xcode.app
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;or&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;export DEVELOPER_DIR=/path/to/Xcode.app/Contents/Developer
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Run the script to build frameworks&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;pre&gt;&lt;code&gt;./Scripts/build-frameworks.sh
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Run the script to merge XCFramework&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;pre&gt;&lt;code&gt;./Scripts/create-xcframework.sh
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Use your own certificate to sign XCFramework&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;pre&gt;&lt;code&gt;// https://developer.apple.com/support/third-party-SDK-requirements/
+codesign --timestamp -v --sign &quot;your own certificate&quot; SDWebImage.xcframework
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;See more on wiki: &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/Installation-Guide#manual-installation-guide&quot;&gt;Manual install Guide&lt;/a&gt;&lt;/p&gt; 
+&lt;h3&gt;Import headers in your source files&lt;/h3&gt; 
+&lt;p&gt;In the source files where you need to use the library, import the umbrella header file:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-objective-c&quot;&gt;#import &amp;lt;SDWebImage/SDWebImage.h&amp;gt;
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;It&#39;s also recommend to use the module import syntax, available for CocoaPods(enable &lt;code&gt;modular_headers&lt;/code&gt;)/Carthage/SwiftPM.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-objecitivec&quot;&gt;@import SDWebImage;
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;Build Project&lt;/h3&gt; 
+&lt;p&gt;At this point your workspace should build without error. If you are having problem, post to the Issue and the community can help you solve it.&lt;/p&gt; 
+&lt;h2&gt;Data Collection Practices&lt;/h2&gt; 
+&lt;p&gt;From Xcode 15, we provide the new &lt;code&gt;PrivacyInfo.xcprivacy&lt;/code&gt; file for privacy details, see &lt;a href=&quot;https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests?language=objc&quot;&gt;Describing data use in privacy manifests&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;You can exports the privacy report after archive your App by integrate SDWebImage via SwiftPM/XCFramework or CocoaPods (&lt;code&gt;use_frameworks&lt;/code&gt; set to true).&lt;/p&gt; 
+&lt;p&gt;For old version or if you&#39;re using static ar archive, as required by the &lt;a href=&quot;https://developer.apple.com/app-store/app-privacy-details/&quot;&gt;App privacy details on the App Store&lt;/a&gt;, here&#39;s SDWebImage&#39;s list of &lt;a href=&quot;https://sdwebimage.github.io/DataCollection/index.html&quot;&gt;Data Collection Practices&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Author&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/rs&quot;&gt;Olivier Poitrey&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Collaborators&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/mythodeia&quot;&gt;Konstantinos K.&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/bpoplauschi&quot;&gt;Bogdan Poplauschi&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/skyline75489&quot;&gt;Chester Liu&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/dreampiggy&quot;&gt;DreamPiggy&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/zhongwuzw&quot;&gt;Wu Zhong&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Credits&lt;/h2&gt; 
+&lt;p&gt;Thank you to all the people who have already contributed to SDWebImage.&lt;/p&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/graphs/contributors&quot;&gt;&lt;img src=&quot;https://opencollective.com/SDWebImage/contributors.svg?width=890&quot; alt=&quot;Contributors&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;h2&gt;Licenses&lt;/h2&gt; 
+&lt;p&gt;All source code is licensed under the &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/raw/master/LICENSE&quot;&gt;MIT License&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Architecture&lt;/h2&gt; 
+&lt;p&gt;To learn about SDWebImage&#39;s architecture design for contribution, read &lt;a href=&quot;https://github.com/SDWebImage/SDWebImage/wiki/5.6-Code-Architecture-Analysis&quot;&gt;The Core of SDWebImage v5.6 Architecture&lt;/a&gt;. Thanks @looseyi for the post and translation.&lt;/p&gt; 
+&lt;h4&gt;High Level Diagram&lt;/h4&gt; 
+&lt;p align=&quot;center&quot;&gt; &lt;img src=&quot;https://raw.githubusercontent.com/SDWebImage/SDWebImage/master/Docs/Diagrams/SDWebImageHighLevelDiagram.jpeg&quot; title=&quot;SDWebImage high level diagram&quot; /&gt; &lt;/p&gt; 
+&lt;h4&gt;Overall Class Diagram&lt;/h4&gt; 
+&lt;p align=&quot;center&quot;&gt; &lt;img src=&quot;https://raw.githubusercontent.com/SDWebImage/SDWebImage/master/Docs/Diagrams/SDWebImageClassDiagram.png&quot; title=&quot;SDWebImage overall class diagram&quot; /&gt; &lt;/p&gt; 
+&lt;h4&gt;Top Level API Diagram&lt;/h4&gt; 
+&lt;p align=&quot;center&quot;&gt; &lt;img src=&quot;https://raw.githubusercontent.com/SDWebImage/SDWebImage/master/Docs/Diagrams/SDWebImageTopLevelClassDiagram.png&quot; title=&quot;SDWebImage top level API diagram&quot; /&gt; &lt;/p&gt; 
+&lt;h4&gt;Main Sequence Diagram&lt;/h4&gt; 
+&lt;p align=&quot;center&quot;&gt; &lt;img src=&quot;https://raw.githubusercontent.com/SDWebImage/SDWebImage/master/Docs/Diagrams/SDWebImageSequenceDiagram.png&quot; title=&quot;SDWebImage sequence diagram&quot; /&gt; &lt;/p&gt; 
+&lt;h4&gt;More detailed diagrams&lt;/h4&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/SDWebImage/SDWebImage/master/Docs/Diagrams/SDWebImageManagerClassDiagram.png&quot;&gt;Manager API Diagram&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/SDWebImage/SDWebImage/master/Docs/Diagrams/SDWebImageCodersClassDiagram.png&quot;&gt;Coders API Diagram&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/SDWebImage/SDWebImage/master/Docs/Diagrams/SDWebImageLoaderClassDiagram.png&quot;&gt;Loader API Diagram&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/SDWebImage/SDWebImage/master/Docs/Diagrams/SDWebImageCacheClassDiagram.png&quot;&gt;Cache API Diagram&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/c88316d808f35986a12ec3c5683bf4cfee05f913016f547579608634e79c2f1b/SDWebImage/SDWebImage" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>adjust/ios_sdk</title>
+      <link>https://github.com/adjust/ios_sdk</link>
+      <description>&lt;p&gt;This is the iOS SDK of&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;http://www.adjust.com&quot;&gt;http://www.adjust.com&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;Adjust SDK for iOS&lt;/h1&gt; 
+&lt;p&gt;This is the &lt;a href=&quot;https://adjust.com&quot;&gt;Adjust&lt;/a&gt;™ SDK for iOS. Documentation is available on our help center in the following languages:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://help.adjust.com/en/developer/ios-sdk-documentation&quot;&gt;English&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://help.adjust.com/zh/developer/ios-sdk-documentation&quot;&gt;中文&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://help.adjust.com/ja/developer/ios-sdk-documentation&quot;&gt;日本語&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://help.adjust.com/ko/developer/ios-sdk-documentation&quot;&gt;한국어&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;License&lt;/h2&gt; 
+&lt;p&gt;Distributed under the &lt;a href=&quot;https://opensource.org/licenses/MIT&quot;&gt;MIT license&lt;/a&gt;. See &lt;a href=&quot;https://raw.githubusercontent.com/adjust/ios_sdk/master/MIT-LICENSE&quot;&gt;&lt;code&gt;MIT-LICENSE&lt;/code&gt;&lt;/a&gt; for the full text.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/3dff9e772ea662bbdb3f32750b628c75ea94ed56557b6792a9859ba945b63565/adjust/ios_sdk" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>google/GoogleSignIn-iOS</title>
+      <link>https://github.com/google/GoogleSignIn-iOS</link>
+      <description>&lt;p&gt;Enables iOS and macOS apps to sign in with Google.&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://developers.google.com/identity/sign-in/ios&quot;&gt;https://developers.google.com/identity/sign-in/ios&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/google/GoogleSignIn-iOS/releases&quot;&gt;&lt;img src=&quot;https://img.shields.io/github/v/release/google/GoogleSignIn-iOS?style=flat&quot; alt=&quot;Release&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://swift.org/package-manager/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Swift_Package_Manager-compatible-brightgreen?style=flat&quot; alt=&quot;Swift Package Manager&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleSignIn-iOS/main/LICENSE&quot;&gt;&lt;img src=&quot;https://img.shields.io/github/license/google/GoogleSignIn-iOS?style=flat&quot; alt=&quot;License&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/google/GoogleSignIn-iOS/actions/workflows/unit_tests.yml&quot;&gt;&lt;img src=&quot;https://github.com/google/GoogleSignIn-iOS/actions/workflows/unit_tests.yml/badge.svg?branch=main&quot; alt=&quot;unit_tests&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/google/GoogleSignIn-iOS/actions/workflows/integration_tests.yml&quot;&gt;&lt;img src=&quot;https://github.com/google/GoogleSignIn-iOS/actions/workflows/integration_tests.yml/badge.svg?branch=main&quot; alt=&quot;integration_tests&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;div class=&quot;markdown-alert markdown-alert-important&quot;&gt;
+ &lt;p class=&quot;markdown-alert-title&quot;&gt;
+  &lt;svg class=&quot;octicon octicon-report mr-2&quot; viewbox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;
+   &lt;path d=&quot;M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z&quot;&gt;&lt;/path&gt;
+  &lt;/svg&gt;Important&lt;/p&gt;
+ &lt;p&gt;&lt;strong&gt;CocoaPods distribution is deprecated.&lt;/strong&gt; CocoaPods trunk becomes read-only on December 2, 2026, and future Google Sign-In releases will be distributed through Swift Package Manager only. See &lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleSignIn-iOS/main/MIGRATING_FROM_COCOAPODS.md&quot;&gt;Migrating from CocoaPods to Swift Package Manager&lt;/a&gt;.&lt;/p&gt; 
+&lt;/div&gt; 
+&lt;h1&gt;Google Sign-In for iOS and macOS&lt;/h1&gt; 
+&lt;p&gt;Get users into your apps quickly and securely, using a registration system they already use and trust—their Google account.&lt;/p&gt; 
+&lt;p&gt;Visit &lt;a href=&quot;https://developers.google.com/identity/sign-in/ios/&quot;&gt;our developer site&lt;/a&gt; for integration instructions, documentation, support information, and terms of service.&lt;/p&gt; 
+&lt;h2&gt;Installation&lt;/h2&gt; 
+&lt;p&gt;Google Sign-In is distributed with &lt;a href=&quot;https://swift.org/package-manager/&quot;&gt;Swift Package Manager&lt;/a&gt;.&lt;/p&gt; 
+&lt;p&gt;In Xcode, choose &lt;strong&gt;File &amp;gt; Add Package Dependencies…&lt;/strong&gt;, enter &lt;code&gt;https://github.com/google/GoogleSignIn-iOS&lt;/code&gt;, and add the product you need to your target:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;code&gt;GoogleSignIn&lt;/code&gt; — the core SDK (Swift and Objective-C).&lt;/li&gt; 
+ &lt;li&gt;&lt;code&gt;GoogleSignInSwift&lt;/code&gt; — the SwiftUI &lt;code&gt;GoogleSignInButton&lt;/code&gt;.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;Or add it to your &lt;code&gt;Package.swift&lt;/code&gt;:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-swift&quot;&gt;dependencies: [
+  .package(url: &quot;https://github.com/google/GoogleSignIn-iOS&quot;, from: &quot;10.0.0&quot;)
+]
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;and depend on &lt;code&gt;.product(name: &quot;GoogleSignIn&quot;, package: &quot;GoogleSignIn-iOS&quot;)&lt;/code&gt; (and, for SwiftUI, &lt;code&gt;.product(name: &quot;GoogleSignInSwift&quot;, package: &quot;GoogleSignIn-iOS&quot;)&lt;/code&gt;) in your target.&lt;/p&gt; 
+&lt;p&gt;If you currently use CocoaPods, see &lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleSignIn-iOS/main/MIGRATING_FROM_COCOAPODS.md&quot;&gt;Migrating from CocoaPods to Swift Package Manager&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Getting Started&lt;/h2&gt; 
+&lt;p&gt;Try either the &lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleSignIn-iOS/main/Samples/ObjC&quot;&gt;Objective-C&lt;/a&gt; or &lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleSignIn-iOS/main/Samples/Swift&quot;&gt;Swift&lt;/a&gt; sample app. For example, to demo the Objective-C sample project:&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;git clone https://github.com/google/GoogleSignIn-iOS
+open GoogleSignIn-iOS/Samples/ObjC/SignInSample/SignInSample.xcodeproj
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;If you would like to see a Swift example, take a look at &lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleSignIn-iOS/main/Samples/Swift/DaysUntilBirthday&quot;&gt;Samples/Swift/DaysUntilBirthday&lt;/a&gt;.&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Add Google Sign-In to your own app by following our &lt;a href=&quot;https://developers.google.com/identity/sign-in/ios/start-integrating&quot;&gt;getting started guides&lt;/a&gt;.&lt;/li&gt; 
+ &lt;li&gt;Take a look at the &lt;a href=&quot;https://developers.google.com/identity/sign-in/ios/api/&quot;&gt;API reference&lt;/a&gt;.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Google Sign-In on macOS&lt;/h2&gt; 
+&lt;p&gt;Google Sign-In allows your users to sign-in to your native macOS app using their Google account and default browser. When building for macOS, the &lt;code&gt;signInWithConfiguration:&lt;/code&gt; and &lt;code&gt;addScopes:&lt;/code&gt; methods take a &lt;code&gt;presentingWindow:&lt;/code&gt; parameter in place of &lt;code&gt;presentingViewController:&lt;/code&gt;. Note that in order for your macOS app to store credentials via the Keychain on macOS, you will need to add &lt;code&gt;$(AppIdentifierPrefix)$(CFBundleIdentifier)&lt;/code&gt; as the first item in its keychain access group.&lt;/p&gt; 
+&lt;h3&gt;Mac Catalyst&lt;/h3&gt; 
+&lt;p&gt;Google Sign-In also supports iOS apps that are built for macOS via &lt;a href=&quot;https://developer.apple.com/mac-catalyst/&quot;&gt;Mac Catalyst&lt;/a&gt;. In order for your Mac Catalyst app to store credentials via the Keychain on macOS, you will need to add &lt;code&gt;$(AppIdentifierPrefix)$(CFBundleIdentifier)&lt;/code&gt; as the first item in the keychain access group.&lt;/p&gt; 
+&lt;h2&gt;Using the Google Sign-In Button&lt;/h2&gt; 
+&lt;p&gt;There are several ways to add a &#39;Sign in with Google&#39; button to your app, which path you choose will depend on your UI framework and target platform.&lt;/p&gt; 
+&lt;h3&gt;SwiftUI (iOS and macOS)&lt;/h3&gt; 
+&lt;p&gt;Creating a &#39;Sign in with Google&#39; button in SwiftUI can be as simple as this:&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;GoogleSignInButton {
+  GIDSignIn.sharedInstance.signIn(withPresenting: yourViewController) { signInResult, error in
+      // check `error`; do something with `signInResult`
+  }
+}
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;This example takes advantage of the initializer&#39;s &lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleSignIn-iOS/main/GoogleSignInSwift/Sources/GoogleSignInButton.swift#L39&quot;&gt;default argument for the view model&lt;/a&gt;. The default arguments for the view model will use the light scheme, the standard button style, and the normal button state. You can supply an instance of &lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleSignIn-iOS/main/GoogleSignInSwift/Sources/GoogleSignInButtonViewModel.swift&quot;&gt;&lt;code&gt;GoogleSignInButtonViewModel&lt;/code&gt;&lt;/a&gt; with different values for these properties to customize the button. &lt;a href=&quot;https://raw.githubusercontent.com/google/GoogleSignIn-iOS/main/GoogleSignInSwift/Sources/GoogleSignInButton.swift#L56&quot;&gt;This convenience initializer&lt;/a&gt; provides parameters that you can use to set these values as needed.&lt;/p&gt; 
+&lt;h3&gt;UIKit (iOS)&lt;/h3&gt; 
+&lt;p&gt;If you are not using SwiftUI to build your user interfaces, you can either create &lt;code&gt;GIDSignInButton&lt;/code&gt; programmatically, or in a Xib/Storyboard. If you are writing programmatic UI code, it will look something like this:&lt;/p&gt; 
+&lt;p&gt;&lt;code&gt;let button = GIDSignInButton(frame: CGRect(&amp;lt;YOUR_RECT&amp;gt;))&lt;/code&gt;&lt;/p&gt; 
+&lt;h3&gt;AppKit (macOS)&lt;/h3&gt; 
+&lt;p&gt;Given that &lt;code&gt;GIDSignInButton&lt;/code&gt; is implemented as a subclass of &lt;code&gt;UIControl&lt;/code&gt;, it will not be available on macOS. You can instead use the SwiftUI Google sign-in button. Doing so will require that you wrap the SwiftUI button in a hosting view so that it will be available for use in AppKit.&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;let signInButton = GoogleSignInButton {
+  GIDSignIn.sharedInstance.signIn(withPresenting: yourViewController) { signInResult, error in
+      // check `error`; do something with `signInResult`
+  }
+}
+let hostedButton = NSHostingView(rootView: signInButton)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;A Note on iOS Keychain Access Groups&lt;/h2&gt; 
+&lt;p&gt;GSI uses your default (first listed) keychain access group. If you don&#39;t add a custom keychain access group, the default keychain access group is provided by Xcode and looks like &lt;code&gt;$(AppIdentifierPrefix)$(CFBundleIdentifier)&lt;/code&gt;.&lt;/p&gt; 
+&lt;p&gt;GSI &lt;a href=&quot;https://github.com/google/GoogleSignIn-iOS/pull/567&quot;&gt;removes keychain items upon fresh install&lt;/a&gt; to ensure that stale credentials from previous installs of your app are not mistakenly used. If your app uses a shared access group by default this may lead to new installs of apps sharing the same keychain access group to remove keychain credentials for apps already installed.&lt;/p&gt; 
+&lt;p&gt;To prevent unintentional credential removal, you can explicitly list the typical default access group (or whatever you prefer so long as it is not shared) in your list first. GSI, will then use that default access group.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/ff5060aebab842694fdb2b255c22fd9e7cc89cb9cc88f9f5f34fed9bcdc2f09c/google/GoogleSignIn-iOS" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>AzureAD/microsoft-authentication-library-common-for-objc</title>
+      <link>https://github.com/AzureAD/microsoft-authentication-library-common-for-objc</link>
+      <description>&lt;p&gt;Common code used by both the Active Directory Authentication Library (ADAL) and the Microsoft Authentication Library (MSAL)&lt;/p&gt;&lt;hr&gt;&lt;div class=&quot;markdown-alert markdown-alert-important&quot;&gt;
+ &lt;p class=&quot;markdown-alert-title&quot;&gt;
+  &lt;svg class=&quot;octicon octicon-report mr-2&quot; viewbox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;
+   &lt;path d=&quot;M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z&quot;&gt;&lt;/path&gt;
+  &lt;/svg&gt;Important&lt;/p&gt;
+ &lt;p&gt;Do not consume this repository directly. IdentityCore is being migrated to the MSAL monorepo.&lt;/p&gt; 
+&lt;/div&gt; 
+&lt;p&gt;This library contains code shared between the &lt;a href=&quot;https://github.com/AzureAD/azure-activedirectory-library-for-objc&quot;&gt;Active Directory Authentication Library (ADAL) for Objective-C&lt;/a&gt; and the &lt;a href=&quot;https://github.com/AzureAD/microsoft-authentication-library-for-objc&quot;&gt;Microsoft Authentication Library (MSAL) for iOS and macOS&lt;/a&gt;. This library includes only internal classes and is NOT part of the public API. The contents of this library are subject to change without notice.&lt;/p&gt; 
+&lt;h2&gt;Master branch deprercation&lt;/h2&gt; 
+&lt;p&gt;The master branch has been copied over to main branch. The master branch will contain updates only until version 1.7.24, for further releases please refer to &#39;main&#39; branch instead of &#39;master&#39;.&lt;/p&gt; 
+&lt;h2&gt;Issues&lt;/h2&gt; 
+&lt;p&gt;We encourage users of ADAL and MSAL to file issues against the library that they are using rather than against common. This helps us understand the version of the common library in use based on the version of ADAL or MSAL against which you report the issue. With that said, if you determine that the issue is indeed with common please go ahead and create it within this repo. Likewise if you have a suggestion, request and/or other feedback relative to common please file it here.&lt;/p&gt; 
+&lt;h2&gt;Contributing&lt;/h2&gt; 
+&lt;p&gt;This project welcomes contributions and suggestions. Most contributions require you to agree to a Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us the rights to use your contribution. For details, visit &lt;a href=&quot;https://cla.microsoft.com&quot;&gt;https://cla.microsoft.com&lt;/a&gt;.&lt;/p&gt; 
+&lt;p&gt;When you submit a pull request, a CLA-bot will automatically determine whether you need to provide a CLA and decorate the PR appropriately (e.g., label, comment). Simply follow the instructions provided by the bot. You will only need to do this once across all repos using our CLA.&lt;/p&gt; 
+&lt;p&gt;This project has adopted the &lt;a href=&quot;https://opensource.microsoft.com/codeofconduct/&quot;&gt;Microsoft Open Source Code of Conduct&lt;/a&gt;. For more information see the &lt;a href=&quot;https://opensource.microsoft.com/codeofconduct/faq/&quot;&gt;Code of Conduct FAQ&lt;/a&gt; or contact &lt;a href=&quot;mailto:opencode@microsoft.com&quot;&gt;opencode@microsoft.com&lt;/a&gt; with any additional questions or comments.&lt;/p&gt; 
+&lt;h2&gt;Security Library&lt;/h2&gt; 
+&lt;p&gt;This library controls how users sign-in and access services. We recommend you always take the latest version of our library in your app when possible. We use &lt;a href=&quot;http://semver.org&quot;&gt;semantic versioning&lt;/a&gt; so you can control the risk associated with updating your app. As an example, always downloading the latest minor version number (e.g. x.&lt;em&gt;y&lt;/em&gt;.x) ensures you get the latest security and feature enhanements but our API surface remains the same. You can always see the latest version and release notes under the Releases tab of GitHub.&lt;/p&gt; 
+&lt;h3&gt;Security Reporting&lt;/h3&gt; 
+&lt;p&gt;If you find a security issue with our libraries or services please report it to &lt;a href=&quot;mailto:secure@microsoft.com&quot;&gt;secure@microsoft.com&lt;/a&gt; with as much detail as possible. Your submission may be eligible for a bounty through the &lt;a href=&quot;http://aka.ms/bugbounty&quot;&gt;Microsoft Bounty&lt;/a&gt; program. Please do not post security issues to GitHub Issues or any other public site. We will contact you shortly upon receiving the information. We encourage you to get notifications of when security incidents occur by visiting &lt;a href=&quot;https://technet.microsoft.com/en-us/security/dd252948&quot;&gt;this page&lt;/a&gt; and subscribing to Security Advisory Alerts.&lt;/p&gt; 
+&lt;h2&gt;License&lt;/h2&gt; 
+&lt;p&gt;Copyright (c) Microsoft Corporation. All rights reserved. Licensed under the MIT License (the &quot;License&quot;).&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/299ff85744e03cb1be31175a1fa93c5fb021172165348c9b78f2025d9ea060bd/AzureAD/microsoft-authentication-library-common-for-objc" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>jdg/MBProgressHUD</title>
+      <link>https://github.com/jdg/MBProgressHUD</link>
+      <description>&lt;p&gt;MBProgressHUD + Customizations&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;http://www.bukovinski.com/&quot;&gt;http://www.bukovinski.com/&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;MBProgressHUD&lt;/h1&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/jdg/MBProgressHUD/actions/workflows/ci.yml&quot;&gt;&lt;img src=&quot;https://github.com/jdg/MBProgressHUD/actions/workflows/ci.yml/badge.svg?branch=master&quot; alt=&quot;CI&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/apple/swift-package-manager&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/SwiftPM-compatible-brightgreen.svg?sanitize=true&quot; alt=&quot;SwiftPM compatible&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/Carthage/Carthage#adding-frameworks-to-an-application&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Carthage-compatible-4BC51D.svg?style=flat&quot; alt=&quot;Carthage compatible&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://cocoapods.org/pods/MBProgressHUD&quot;&gt;&lt;img src=&quot;https://img.shields.io/cocoapods/v/MBProgressHUD.svg?style=flat&quot; alt=&quot;CocoaPods compatible&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;http://opensource.org/licenses/MIT&quot;&gt;&lt;img src=&quot;https://img.shields.io/cocoapods/l/MBProgressHUD.svg?style=flat&quot; alt=&quot;License: MIT&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;&lt;code&gt;MBProgressHUD&lt;/code&gt; is an iOS drop-in class that displays a translucent HUD with an indicator and/or labels while work is being done in a background thread. The HUD is meant as a replacement for the undocumented, private &lt;code&gt;UIKit&lt;/code&gt; &lt;code&gt;UIProgressHUD&lt;/code&gt; with some additional features.&lt;/p&gt; 
+&lt;p&gt;&lt;a href=&quot;https://raw.githubusercontent.com/wiki/matej/MBProgressHUD/Screenshots/1.png&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/wiki/matej/MBProgressHUD/Screenshots/1-small.png&quot; alt=&quot;&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://raw.githubusercontent.com/wiki/matej/MBProgressHUD/Screenshots/2.png&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/wiki/matej/MBProgressHUD/Screenshots/2-small.png&quot; alt=&quot;&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://raw.githubusercontent.com/wiki/matej/MBProgressHUD/Screenshots/3.png&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/wiki/matej/MBProgressHUD/Screenshots/3-small.png&quot; alt=&quot;&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://raw.githubusercontent.com/wiki/matej/MBProgressHUD/Screenshots/4.png&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/wiki/matej/MBProgressHUD/Screenshots/4-small.png&quot; alt=&quot;&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://raw.githubusercontent.com/wiki/matej/MBProgressHUD/Screenshots/5.png&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/wiki/matej/MBProgressHUD/Screenshots/5-small.png&quot; alt=&quot;&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://raw.githubusercontent.com/wiki/matej/MBProgressHUD/Screenshots/6.png&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/wiki/matej/MBProgressHUD/Screenshots/6-small.png&quot; alt=&quot;&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://raw.githubusercontent.com/wiki/matej/MBProgressHUD/Screenshots/7.png&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/wiki/matej/MBProgressHUD/Screenshots/7-small.png&quot; alt=&quot;&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;h2&gt;Requirements&lt;/h2&gt; 
+&lt;p&gt;&lt;code&gt;MBProgressHUD&lt;/code&gt; works on iOS 13.0+ and tvOS 13.0+ when built with Xcode 26, and on iOS 15.0+ and tvOS 15.0+ when built with Xcode 27 or later, which no longer supports older deployment targets. Builds with Xcode versions older than 26 also use iOS 15.0 and tvOS 15.0. The CocoaPods podspec requires iOS 15.0+ and tvOS 15.0+. For older deployment targets, use version 1.2.1. It depends on the following Apple frameworks, which should already be included with most Xcode templates:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Foundation.framework&lt;/li&gt; 
+ &lt;li&gt;UIKit.framework&lt;/li&gt; 
+ &lt;li&gt;CoreGraphics.framework&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;You will need the latest developer tools in order to build &lt;code&gt;MBProgressHUD&lt;/code&gt;. Old Xcode versions might work, but compatibility will not be explicitly maintained.&lt;/p&gt; 
+&lt;h2&gt;Adding MBProgressHUD to your project&lt;/h2&gt; 
+&lt;h3&gt;Swift Package Manager&lt;/h3&gt; 
+&lt;p&gt;Swift Package Manager is the recommended way to add MBProgressHUD to your project.&lt;/p&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;In Xcode, select File &amp;gt; Add Package Dependencies… and enter &lt;code&gt;https://github.com/jdg/MBProgressHUD.git&lt;/code&gt;, or add the following to your &lt;code&gt;Package.swift&lt;/code&gt;:&lt;pre&gt;&lt;code class=&quot;language-swift&quot;&gt;.package(url: &quot;https://github.com/jdg/MBProgressHUD.git&quot;, .upToNextMajor(from: &quot;1.3.0&quot;)),
+&lt;/code&gt;&lt;/pre&gt; &lt;/li&gt; 
+ &lt;li&gt;Add &lt;code&gt;MBProgressHUD&lt;/code&gt; to your app target&#39;s dependencies, for example:&lt;pre&gt;&lt;code class=&quot;language-swift&quot;&gt;.target(name: &quot;App&quot;, dependencies: [&quot;MBProgressHUD&quot;]),
+&lt;/code&gt;&lt;/pre&gt; &lt;/li&gt; 
+ &lt;li&gt;Include MBProgressHUD wherever you need it with &lt;code&gt;#import &amp;lt;MBProgressHUD/MBProgressHUD.h&amp;gt;&lt;/code&gt; (Objective-C) or &lt;code&gt;import MBProgressHUD&lt;/code&gt; (Swift).&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;h3&gt;CocoaPods&lt;/h3&gt; 
+&lt;blockquote&gt; 
+ &lt;p&gt;&lt;strong&gt;Note:&lt;/strong&gt; &lt;a href=&quot;https://blog.cocoapods.org/CocoaPods-Specs-Repo/&quot;&gt;CocoaPods trunk became read-only in December 2026&lt;/a&gt;. MBProgressHUD 1.2.1 is the last version on trunk. Later versions are only available from this repository&#39;s release tags, so consider moving to Swift Package Manager.&lt;/p&gt; 
+&lt;/blockquote&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;Add a pod entry for MBProgressHUD to your Podfile. To get the current version, point CocoaPods at a release tag:&lt;pre&gt;&lt;code class=&quot;language-ruby&quot;&gt;pod &#39;MBProgressHUD&#39;, :git =&amp;gt; &#39;https://github.com/jdg/MBProgressHUD.git&#39;, :tag =&amp;gt; &#39;1.3.0&#39;
+&lt;/code&gt;&lt;/pre&gt; Version 1.2.1 is still available from trunk, and supports older deployment targets:&lt;pre&gt;&lt;code class=&quot;language-ruby&quot;&gt;pod &#39;MBProgressHUD&#39;, &#39;~&amp;gt; 1.2.1&#39;
+&lt;/code&gt;&lt;/pre&gt; &lt;/li&gt; 
+ &lt;li&gt;Install the pod(s) by running &lt;code&gt;pod install&lt;/code&gt;, or &lt;code&gt;pod update MBProgressHUD&lt;/code&gt; if you already use an older version.&lt;/li&gt; 
+ &lt;li&gt;Include MBProgressHUD wherever you need it with &lt;code&gt;#import &quot;MBProgressHUD.h&quot;&lt;/code&gt;.&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;h3&gt;Carthage&lt;/h3&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;Add MBProgressHUD to your Cartfile. e.g., &lt;code&gt;github &quot;jdg/MBProgressHUD&quot; ~&amp;gt; 1.3&lt;/code&gt;&lt;/li&gt; 
+ &lt;li&gt;Run &lt;code&gt;carthage update&lt;/code&gt;&lt;/li&gt; 
+ &lt;li&gt;Follow the rest of the &lt;a href=&quot;https://github.com/Carthage/Carthage#adding-frameworks-to-an-application&quot;&gt;standard Carthage installation instructions&lt;/a&gt; to add MBProgressHUD to your project.&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;h3&gt;Source files&lt;/h3&gt; 
+&lt;p&gt;Alternatively you can directly add the &lt;code&gt;MBProgressHUD.h&lt;/code&gt; and &lt;code&gt;MBProgressHUD.m&lt;/code&gt; source files to your project.&lt;/p&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;Download the &lt;a href=&quot;https://github.com/matej/MBProgressHUD/archive/master.zip&quot;&gt;latest code version&lt;/a&gt; or add the repository as a git submodule to your git-tracked project.&lt;/li&gt; 
+ &lt;li&gt;Open your project in Xcode, then drag and drop &lt;code&gt;MBProgressHUD.h&lt;/code&gt; and &lt;code&gt;MBProgressHUD.m&lt;/code&gt; onto your project (use the &quot;Product Navigator view&quot;). Make sure to select Copy items when asked if you extracted the code archive outside of your project.&lt;/li&gt; 
+ &lt;li&gt;Include MBProgressHUD wherever you need it with &lt;code&gt;#import &quot;MBProgressHUD.h&quot;&lt;/code&gt;.&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;h3&gt;Static library&lt;/h3&gt; 
+&lt;p&gt;You can also add MBProgressHUD as a static library to your project or workspace.&lt;/p&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;Download the &lt;a href=&quot;https://github.com/matej/MBProgressHUD/downloads&quot;&gt;latest code version&lt;/a&gt; or add the repository as a git submodule to your git-tracked project.&lt;/li&gt; 
+ &lt;li&gt;Open your project in Xcode, then drag and drop &lt;code&gt;MBProgressHUD.xcodeproj&lt;/code&gt; onto your project or workspace (use the &quot;Product Navigator view&quot;).&lt;/li&gt; 
+ &lt;li&gt;Select your target and go to the Build phases tab. In the Link Binary With Libraries section select the add button. On the sheet find and add &lt;code&gt;libMBProgressHUD.a&lt;/code&gt;. You might also need to add &lt;code&gt;MBProgressHUD&lt;/code&gt; to the Target Dependencies list.&lt;/li&gt; 
+ &lt;li&gt;Include MBProgressHUD wherever you need it with &lt;code&gt;#import &amp;lt;MBProgressHUD/MBProgressHUD.h&amp;gt;&lt;/code&gt;.&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;h2&gt;Usage&lt;/h2&gt; 
+&lt;p&gt;The main guideline you need to follow when dealing with MBProgressHUD while running long-running tasks is keeping the main thread work-free, so the UI can be updated promptly. The recommended way of using MBProgressHUD is therefore to set it up on the main thread and then spinning the task, that you want to perform, off onto a new thread.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-objective-c&quot;&gt;[MBProgressHUD showHUDAddedTo:self.view animated:YES];
+dispatch_async(dispatch_get_global_queue( DISPATCH_QUEUE_PRIORITY_LOW, 0), ^{
+	// Do something...
+	dispatch_async(dispatch_get_main_queue(), ^{
+		[MBProgressHUD hideHUDForView:self.view animated:YES];
+	});
+});
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;You can add the HUD on any view or window. It is however a good idea to avoid adding the HUD to certain &lt;code&gt;UIKit&lt;/code&gt; views with complex view hierarchies - like &lt;code&gt;UITableView&lt;/code&gt; or &lt;code&gt;UICollectionView&lt;/code&gt;. Those can mutate their subviews in unexpected ways and thereby break HUD display.&lt;/p&gt; 
+&lt;p&gt;If you need to configure the HUD you can do this by using the MBProgressHUD reference that showHUDAddedTo:animated: returns.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-objective-c&quot;&gt;MBProgressHUD *hud = [MBProgressHUD showHUDAddedTo:self.view animated:YES];
+hud.mode = MBProgressHUDModeAnnularDeterminate;
+hud.label.text = @&quot;Loading&quot;;
+[self doSomethingInBackgroundWithProgressCallback:^(float progress) {
+	hud.progress = progress;
+} completionCallback:^{
+	[hud hideAnimated:YES];
+}];
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;You can also use a &lt;code&gt;NSProgress&lt;/code&gt; object and MBProgressHUD will update itself when there is progress reported through that object.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-objective-c&quot;&gt;MBProgressHUD *hud = [MBProgressHUD showHUDAddedTo:self.view animated:YES];
+hud.mode = MBProgressHUDModeAnnularDeterminate;
+hud.label.text = @&quot;Loading&quot;;
+NSProgress *progress = [self doSomethingInBackgroundCompletion:^{
+	[hud hideAnimated:YES];
+}];
+hud.progressObject = progress;
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Keep in mind that UI updates, including calls to MBProgressHUD should always be done on the main thread.&lt;/p&gt; 
+&lt;p&gt;If you need to run your long-running task in the main thread, you should perform it with a slight delay, so UIKit will have enough time to update the UI (i.e., draw the HUD) before you block the main thread with your task.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-objective-c&quot;&gt;[MBProgressHUD showHUDAddedTo:self.view animated:YES];
+dispatch_time_t popTime = dispatch_time(DISPATCH_TIME_NOW, 0.01 * NSEC_PER_SEC);
+dispatch_after(popTime, dispatch_get_main_queue(), ^(void){
+	// Do something...
+	[MBProgressHUD hideHUDForView:self.view animated:YES];
+});
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;You should be aware that any HUD updates issued inside the above block won&#39;t be displayed until the block completes.&lt;/p&gt; 
+&lt;p&gt;For more examples, including how to use MBProgressHUD with asynchronous operations such as NSURLConnection, take a look at the bundled demo project. Extensive API documentation is provided in the header file (MBProgressHUD.h).&lt;/p&gt; 
+&lt;h2&gt;Customizing the appearance&lt;/h2&gt; 
+&lt;p&gt;&lt;strong&gt;Why doesn&#39;t setting a background color on the bezel work?&lt;/strong&gt; By default, the bezel uses a system blur material that adapts to light and dark mode. The blur draws on top of the bezel&#39;s own color, and the HUD resets &lt;code&gt;bezelView.backgroundColor&lt;/code&gt; whenever the style or color changes, so use &lt;code&gt;bezelView.color&lt;/code&gt; instead. For a fixed color, switch the bezel to a solid color first:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-objective-c&quot;&gt;hud.bezelView.style = MBProgressHUDBackgroundStyleSolidColor;
+hud.bezelView.color = [UIColor colorWithWhite:0.f alpha:0.8f];
+hud.contentColor = UIColor.whiteColor;
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;To keep the blur but change its look, set &lt;code&gt;hud.bezelView.blurEffectStyle&lt;/code&gt;, for example to &lt;code&gt;UIBlurEffectStyleSystemMaterialDark&lt;/code&gt; (on tvOS, use one of the styles available there, such as &lt;code&gt;UIBlurEffectStyleDark&lt;/code&gt;). The same properties are available on &lt;code&gt;hud.backgroundView&lt;/code&gt;, which covers the area behind the bezel and is clear by default.&lt;/p&gt; 
+&lt;p&gt;&lt;strong&gt;How do I dim the screen behind the HUD?&lt;/strong&gt; Give the background view a color:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-objective-c&quot;&gt;hud.backgroundView.style = MBProgressHUDBackgroundStyleSolidColor;
+hud.backgroundView.color = [UIColor colorWithWhite:0.f alpha:0.1f];
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;&lt;strong&gt;Why is my &lt;code&gt;animationType&lt;/code&gt; only used when hiding?&lt;/strong&gt; &lt;code&gt;showHUDAddedTo:animated:&lt;/code&gt; shows the HUD right away, before you can set any properties. To use a different animation when the HUD appears, create it yourself and show it after configuring it:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-objective-c&quot;&gt;MBProgressHUD *hud = [[MBProgressHUD alloc] initWithView:self.view];
+hud.removeFromSuperViewOnHide = YES;
+hud.animationType = MBProgressHUDAnimationZoom;
+[self.view addSubview:hud];
+[hud showAnimated:YES];
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;The same applies to &lt;code&gt;graceTime&lt;/code&gt;.&lt;/p&gt; 
+&lt;h2&gt;License&lt;/h2&gt; 
+&lt;p&gt;This code is distributed under the terms and conditions of the &lt;a href=&quot;https://raw.githubusercontent.com/jdg/MBProgressHUD/master/LICENSE&quot;&gt;MIT license&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Change-log&lt;/h2&gt; 
+&lt;p&gt;A brief summary of each MBProgressHUD release can be found in the &lt;a href=&quot;https://raw.githubusercontent.com/jdg/MBProgressHUD/master/CHANGELOG.mdown&quot;&gt;CHANGELOG&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Privacy&lt;/h2&gt; 
+&lt;p&gt;MBProgressHUD does not collect any data. See &lt;a href=&quot;https://bukovinski.com/sdk-privacy/mbprogresshud/&quot;&gt;SDK Privacy Practices&lt;/a&gt; for more information.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/cb7c04194b3a0e199be32f5c5b362db119a0655ebc9bbeb0feb4ce18edd48529/jdg/MBProgressHUD" medium="image" />
+      
+    </item>
+    
+  </channel>
+</rss>
