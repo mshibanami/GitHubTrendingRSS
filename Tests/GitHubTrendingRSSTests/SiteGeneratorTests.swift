@@ -1,6 +1,6 @@
 // Copyright (c) 2018 Manabu Nakazawa. Licensed under the MIT license. See LICENSE in the project root for license information.
 
-import GitHubTrendingRSSKit
+@testable import GitHubTrendingRSSKit
 import PathKit
 import Stencil
 import XCTest
@@ -52,6 +52,13 @@ final class SiteGeneratorTests: XCTestCase {
                 "<media:content url=\"https://example.com/hello-world.png\" medium=\"image\" />"
             )
         )
+    }
+
+    func testPubDateUsesCalendarYearInLastWeekOfDecember() {
+        // December 28, 2026 belongs to the first week of 2027 in the US
+        let date = Date(timeIntervalSince1970: 1_798_459_200)
+
+        XCTAssertEqual(SiteSourceMaker.makePubDate(from: date), "Mon, 28 Dec 2026 12:00:00 GMT")
     }
 
     func testGenerateRSSForAllLanguagesOmitsAllLanguagesInTitle() async throws {
