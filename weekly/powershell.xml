@@ -1,0 +1,2039 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    
+    <title>GitHub PowerShell Weekly Trending Repositories</title>
+    <description>Weekly Trending Repositories of PowerShell on GitHub</description>
+    
+    <pubDate>Sat, 26 Dec 2026 07:08:08 GMT</pubDate>
+    <link>https://mshibanami.github.io/GitHubTrendingRSS</link>
+    
+    <item>
+      <title>ChrisTitusTech/winutil</title>
+      <link>https://github.com/ChrisTitusTech/winutil</link>
+      <description>&lt;p&gt;Chris Titus Tech&#39;s Windows Utility - Install Programs, Tweaks, Fixes, and Updates&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://winutil.christitus.com/&quot;&gt;https://winutil.christitus.com/&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;Chris Titus Tech&#39;s Windows Utility&lt;/h1&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/ChrisTitusTech/winutil/releases/latest&quot;&gt;&lt;img src=&quot;https://img.shields.io/github/v/release/ChrisTitusTech/winutil?color=%230567ff&amp;amp;label=Latest%20Release&amp;amp;style=for-the-badge&quot; alt=&quot;Version&quot; /&gt;&lt;/a&gt; &lt;img src=&quot;https://img.shields.io/github/downloads/ChrisTitusTech/winutil/winutil.ps1?label=Total%20Downloads&amp;amp;style=for-the-badge&quot; alt=&quot;Downloads&quot; /&gt; &lt;a href=&quot;https://discord.gg/RUbZUZyByQ&quot;&gt;&lt;img src=&quot;https://dcbadge.limes.pink/api/server/https://discord.gg/RUbZUZyByQ?theme=default-inverted&amp;amp;style=for-the-badge&quot; alt=&quot;Discord&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;A curated compilation of Windows system tasks to streamline &lt;strong&gt;installs&lt;/strong&gt;, debloat with &lt;strong&gt;tweaks&lt;/strong&gt;, troubleshoot with &lt;strong&gt;config&lt;/strong&gt;, and configure &lt;strong&gt;Windows updates&lt;/strong&gt;. Run it fresh on every new Windows install.&lt;/p&gt; 
+&lt;p&gt;&lt;img src=&quot;https://raw.githubusercontent.com/ChrisTitusTech/winutil/main/docs/src/assets/branding/title-screen.png&quot; alt=&quot;Title Screen&quot; /&gt;&lt;/p&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;Quick Start&lt;/h2&gt; 
+&lt;blockquote&gt; 
+ &lt;p&gt;&lt;strong&gt;WinUtil must be run as Administrator&lt;/strong&gt; because it performs system-wide changes.&lt;/p&gt; 
+&lt;/blockquote&gt; 
+&lt;p&gt;Open PowerShell or Terminal as admin, then run:&lt;/p&gt; 
+&lt;p&gt;&lt;strong&gt;Stable Branch (recommended)&lt;/strong&gt;&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-ps1&quot;&gt;irm https://christitus.com/win | iex
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;&lt;strong&gt;Development Branch&lt;/strong&gt;&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-ps1&quot;&gt;irm https://christitus.com/windev | iex
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;How to open an admin terminal&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;strong&gt;Start menu:&lt;/strong&gt; Right-click Start → &lt;em&gt;Windows PowerShell (Admin)&lt;/em&gt; or &lt;em&gt;Terminal (Admin)&lt;/em&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;Search:&lt;/strong&gt; Press the &lt;code&gt;Windows key&lt;/code&gt;, and type &lt;code&gt;PowerShell&lt;/code&gt; or &lt;code&gt;Terminal&lt;/code&gt;, then &lt;code&gt;Ctrl + Shift + Enter&lt;/code&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;Automation / Presets&lt;/h2&gt; 
+&lt;p&gt;Apply a predefined configuration without manual selection:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;&amp;amp; ([ScriptBlock]::Create((irm https://christitus.com/win))) -Preset Standard
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Preset&lt;/th&gt; 
+   &lt;th&gt;Description&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;code&gt;Standard&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;Balanced defaults for most users&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;code&gt;Minimal&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;Minimal changes to suit every user&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;code&gt;Advanced&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;Deep tweaks for power users&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;p&gt;To view exactly what each preset does, see: &lt;a href=&quot;https://github.com/ChrisTitusTech/winutil/raw/main/config/preset.json&quot;&gt;https://github.com/ChrisTitusTech/winutil/blob/main/config/preset.json&lt;/a&gt;&lt;/p&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;Build &amp;amp; Develop&lt;/h2&gt; 
+&lt;p&gt;See &lt;a href=&quot;https://github.com/ChrisTitusTech/winutil/raw/main/.github/CONTRIBUTING.md&quot;&gt;https://github.com/ChrisTitusTech/winutil/blob/main/.github/CONTRIBUTING.md&lt;/a&gt;&lt;/p&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;Resources&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://winutil.christitus.com/&quot;&gt;Official Documentation&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://www.youtube.com/watch?v=6UQZ5oQg8XA&quot;&gt;YouTube Tutorial&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://christitus.com/windows-tool/&quot;&gt;ChrisTitus.com Article&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://winutil.christitus.com/knownissues/&quot;&gt;Known Issues&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/ChrisTitusTech/winutil/issues&quot;&gt;Report an Issue&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;Support&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Leave a ⭐ to show support! 😊&lt;/li&gt; 
+ &lt;li&gt;Faster Dotnet Implementation for sale here: &lt;a href=&quot;https://www.cttstore.com/windows-toolbox&quot;&gt;https://www.cttstore.com/windows-toolbox&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Sponsors&lt;/h2&gt; 
+&lt;p&gt;These are the sponsors that help keep this project alive with monthly contributions.&lt;/p&gt; 
+&lt;!-- sponsors --&gt;
+&lt;a href=&quot;https://github.com/ysaito8015&quot;&gt;&lt;img src=&quot;https://github.com/ysaito8015.png&quot; width=&quot;60px&quot; alt=&quot;User avatar: Yusuke Saito&quot; /&gt;&lt;/a&gt;
+&lt;a href=&quot;https://github.com/jdiegmueller&quot;&gt;&lt;img src=&quot;https://github.com/jdiegmueller.png&quot; width=&quot;60px&quot; alt=&quot;User avatar: Jason A. Diegmueller&quot; /&gt;&lt;/a&gt;
+&lt;a href=&quot;https://github.com/robertsandrock&quot;&gt;&lt;img src=&quot;https://github.com/robertsandrock.png&quot; width=&quot;60px&quot; alt=&quot;User avatar: RMS&quot; /&gt;&lt;/a&gt;
+&lt;a href=&quot;https://github.com/paulsheets&quot;&gt;&lt;img src=&quot;https://github.com/paulsheets.png&quot; width=&quot;60px&quot; alt=&quot;User avatar: Paul&quot; /&gt;&lt;/a&gt;
+&lt;a href=&quot;https://github.com/djones369&quot;&gt;&lt;img src=&quot;https://github.com/djones369.png&quot; width=&quot;60px&quot; alt=&quot;User avatar: Dave J  (WhamGeek)&quot; /&gt;&lt;/a&gt;
+&lt;a href=&quot;https://github.com/anthonymendez&quot;&gt;&lt;img src=&quot;https://github.com/anthonymendez.png&quot; width=&quot;60px&quot; alt=&quot;User avatar: Anthony Mendez&quot; /&gt;&lt;/a&gt;
+&lt;a href=&quot;https://github.com/FatBastard0&quot;&gt;&lt;img src=&quot;https://github.com/FatBastard0.png&quot; width=&quot;60px&quot; alt=&quot;User avatar: &quot; /&gt;&lt;/a&gt;
+&lt;a href=&quot;https://github.com/DursleyGuy&quot;&gt;&lt;img src=&quot;https://github.com/DursleyGuy.png&quot; width=&quot;60px&quot; alt=&quot;User avatar: DursleyGuy&quot; /&gt;&lt;/a&gt;
+&lt;a href=&quot;https://github.com/DwayneTheRockLobster1&quot;&gt;&lt;img src=&quot;https://github.com/DwayneTheRockLobster1.png&quot; width=&quot;60px&quot; alt=&quot;User avatar: &quot; /&gt;&lt;/a&gt;
+&lt;a href=&quot;https://github.com/KieraKujisawa&quot;&gt;&lt;img src=&quot;https://github.com/KieraKujisawa.png&quot; width=&quot;60px&quot; alt=&quot;User avatar: Kiera Meredith&quot; /&gt;&lt;/a&gt;
+&lt;a href=&quot;https://github.com/seanh1995&quot;&gt;&lt;img src=&quot;https://github.com/seanh1995.png&quot; width=&quot;60px&quot; alt=&quot;User avatar: Sean (ANGRYxScotsman)&quot; /&gt;&lt;/a&gt;
+&lt;a href=&quot;https://github.com/josencarnacao&quot;&gt;&lt;img src=&quot;https://github.com/josencarnacao.png&quot; width=&quot;60px&quot; alt=&quot;User avatar: José Encarnação&quot; /&gt;&lt;/a&gt;
+&lt;!-- sponsors --&gt; 
+&lt;p&gt;*&lt;sub&gt;Sponsors with a recurring subscription also get access to the .NET alternative.&lt;/sub&gt;&lt;/p&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;Contributors&lt;/h2&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/ChrisTitusTech/winutil/graphs/contributors&quot;&gt;&lt;img src=&quot;https://contrib.rocks/image?repo=ChrisTitusTech/winutil&quot; alt=&quot;Contributors&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;Thanks to everyone who has contributed time and effort to this project. Keep rocking 🍻&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/8dbc84c01d5c67450a10544625b4351dc0d11a95ce9122ac9e8ce77b8a9a701a/ChrisTitusTech/winutil" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>Raphire/Win11Debloat</title>
+      <link>https://github.com/Raphire/Win11Debloat</link>
+      <description>&lt;p&gt;A lightweight, easy-to-use PowerShell script that helps you declutter and customize Windows 10 and 11. Remove preinstalled apps, disable telemetry, get rid of ads and suggestions, and much more.&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://win11debloat.raphi.re&quot;&gt;https://win11debloat.raphi.re&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;Win11Debloat&lt;/h1&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/Raphire/Win11Debloat/releases/latest&quot;&gt;&lt;img src=&quot;https://img.shields.io/github/v/release/Raphire/Win11Debloat?style=for-the-badge&amp;amp;label=Latest%20release&quot; alt=&quot;GitHub Release&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/Raphire/Win11Debloat/discussions&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Join-the%20Discussion-2D9F2D?style=for-the-badge&amp;amp;logo=github&amp;amp;logoColor=white&quot; alt=&quot;Join the Discussion&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/Raphire/Win11Debloat/wiki/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Documentation-_?style=for-the-badge&amp;amp;logo=bookstack&amp;amp;color=grey&quot; alt=&quot;Documentation&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;Win11Debloat is a lightweight, easy-to-use PowerShell script that helps you declutter and customize Windows 10 and 11. Remove preinstalled apps, disable telemetry, get rid of ads and suggestions, and much more. Quickly apply the recommended settings in &lt;strong&gt;Default Mode&lt;/strong&gt; or choose exactly which changes to make in &lt;strong&gt;Custom Mode&lt;/strong&gt;. You can review your selection before applying any changes. No installation required!&lt;/p&gt; 
+&lt;p&gt;For power users and system administrators, Win11Debloat offers a command-line interface, support for Windows Audit Mode and the ability to apply changes to other user accounts. You can also export and import your settings to easily apply the same configuration across multiple PCs. See our &lt;a href=&quot;https://github.com/Raphire/Win11Debloat/wiki&quot;&gt;wiki&lt;/a&gt; for more information.&lt;/p&gt; 
+&lt;p&gt;&lt;img src=&quot;https://raw.githubusercontent.com/Raphire/Win11Debloat/master/Assets/Images/menu.png&quot; alt=&quot;Win11Debloat Menu&quot; /&gt;&lt;/p&gt; 
+&lt;h2&gt;Getting Started&lt;/h2&gt; 
+&lt;div class=&quot;markdown-alert markdown-alert-warning&quot;&gt;
+ &lt;p class=&quot;markdown-alert-title&quot;&gt;
+  &lt;svg class=&quot;octicon octicon-alert mr-2&quot; viewbox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;
+   &lt;path d=&quot;M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z&quot;&gt;&lt;/path&gt;
+  &lt;/svg&gt;Warning&lt;/p&gt;
+ &lt;p&gt;While Win11Debloat is designed to be safe and reliable, some changes may affect Windows functionality. Always review your selected changes and use the script at your own risk.&lt;/p&gt; 
+&lt;/div&gt; 
+&lt;h3&gt;Quick Start&lt;/h3&gt; 
+&lt;p&gt;Open PowerShell or a PowerShell tab in Windows Terminal and run the following command:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-PowerShell&quot;&gt;irm &quot;https://debloat.raphi.re&quot; | iex
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Once Win11Debloat opens, follow the on-screen instructions.&lt;/p&gt; 
+&lt;div class=&quot;markdown-alert markdown-alert-tip&quot;&gt;
+ &lt;p class=&quot;markdown-alert-title&quot;&gt;
+  &lt;svg class=&quot;octicon octicon-light-bulb mr-2&quot; viewbox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;
+   &lt;path d=&quot;M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z&quot;&gt;&lt;/path&gt;
+  &lt;/svg&gt;Tip&lt;/p&gt;
+ &lt;p&gt;Win11Debloat supports &lt;a href=&quot;https://github.com/Raphire/Win11Debloat/wiki/Command%E2%80%90line-Interface&quot;&gt;command-line parameters&lt;/a&gt; to customize how the script runs.&lt;/p&gt; 
+&lt;/div&gt; 
+&lt;h3&gt;Alternative Methods&lt;/h3&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;Download and run Win11Debloat manually&lt;/summary&gt; 
+ &lt;ol&gt; 
+  &lt;li&gt; &lt;p&gt;Download &lt;code&gt;Win11Debloat.zip&lt;/code&gt; from the &lt;a href=&quot;https://github.com/Raphire/Win11Debloat/releases/latest&quot;&gt;latest release&lt;/a&gt; and extract its contents.&lt;/p&gt; &lt;/li&gt; 
+  &lt;li&gt; &lt;p&gt;Open the extracted folder and double-click &lt;code&gt;Run.bat&lt;/code&gt;.&lt;/p&gt; &lt;/li&gt; 
+  &lt;li&gt; &lt;p&gt;Accept the Windows prompt to run as administrator and follow the on-screen instructions.&lt;/p&gt; &lt;/li&gt; 
+ &lt;/ol&gt; 
+ &lt;p&gt;If the console closes immediately, try the advanced method below.&lt;/p&gt; 
+&lt;/details&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;Run the downloaded script in PowerShell (Advanced)&lt;/summary&gt; 
+ &lt;ol&gt; 
+  &lt;li&gt; &lt;p&gt;Download &lt;code&gt;Win11Debloat.zip&lt;/code&gt; from the &lt;a href=&quot;https://github.com/Raphire/Win11Debloat/releases/latest&quot;&gt;latest release&lt;/a&gt; and extract its contents.&lt;/p&gt; &lt;/li&gt; 
+  &lt;li&gt; &lt;p&gt;Open Windows PowerShell 5.1 as an administrator.&lt;/p&gt; &lt;/li&gt; 
+  &lt;li&gt; &lt;p&gt;Allow scripts to run for the current PowerShell session:&lt;/p&gt; &lt;pre&gt;&lt;code class=&quot;language-PowerShell&quot;&gt;Set-ExecutionPolicy Bypass -Scope Process -Force
+&lt;/code&gt;&lt;/pre&gt; &lt;/li&gt; 
+  &lt;li&gt; &lt;p&gt;Navigate to the extracted folder, for example &lt;code&gt;cd C:\Win11Debloat&lt;/code&gt;.&lt;/p&gt; &lt;/li&gt; 
+  &lt;li&gt; &lt;p&gt;Run the script and follow the on-screen instructions:&lt;/p&gt; &lt;pre&gt;&lt;code class=&quot;language-PowerShell&quot;&gt;.\Win11Debloat.ps1
+&lt;/code&gt;&lt;/pre&gt; &lt;/li&gt; 
+ &lt;/ol&gt; 
+&lt;/details&gt; 
+&lt;h2&gt;Features&lt;/h2&gt; 
+&lt;div class=&quot;markdown-alert markdown-alert-note&quot;&gt;
+ &lt;p class=&quot;markdown-alert-title&quot;&gt;
+  &lt;svg class=&quot;octicon octicon-info mr-2&quot; viewbox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;
+   &lt;path d=&quot;M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z&quot;&gt;&lt;/path&gt;
+  &lt;/svg&gt;Note&lt;/p&gt;
+ &lt;p&gt;You can undo most changes in Win11Debloat and reinstall most removed apps through the Microsoft Store. Automatic registry backups and optional system restore points offer additional protection. See &lt;a href=&quot;https://github.com/Raphire/Win11Debloat/wiki/Reverting-Changes&quot;&gt;Reverting Changes&lt;/a&gt; for details.&lt;/p&gt; 
+&lt;/div&gt; 
+&lt;h3&gt;App Removal&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Remove &lt;a href=&quot;https://github.com/Raphire/Win11Debloat/wiki/App-Removal&quot;&gt;preinstalled apps&lt;/a&gt; from Microsoft and third parties.&lt;/li&gt; 
+ &lt;li&gt;Remove bloatware preinstalled by PC manufacturers.&lt;/li&gt; 
+ &lt;li&gt;Choose individual apps or use a preset.&lt;/li&gt; 
+ &lt;li&gt;Remove apps for the current user or all users.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h3&gt;Windows Tweaks&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Disable telemetry, tracking and targeted advertising.&lt;/li&gt; 
+ &lt;li&gt;Remove ads, suggestions and promotional content throughout Windows.&lt;/li&gt; 
+ &lt;li&gt;Disable Copilot, Recall and other AI features in Windows and supported applications.&lt;/li&gt; 
+ &lt;li&gt;Disable unwanted features in Edge, Chrome and Brave.&lt;/li&gt; 
+ &lt;li&gt;Configure Windows Update and automatic restarts.&lt;/li&gt; 
+ &lt;li&gt;Prevent Windows from automatically installing manufacturer and device companion apps.&lt;/li&gt; 
+ &lt;li&gt;Adjust Windows notifications, startup behavior and more.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h3&gt;Personalization&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Customize the Start menu, taskbar and Windows Search.&lt;/li&gt; 
+ &lt;li&gt;Customize how File Explorer looks and works.&lt;/li&gt; 
+ &lt;li&gt;Change the Windows theme and visual effects.&lt;/li&gt; 
+ &lt;li&gt;Customize how Windows handles multitasking and window snapping.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h3&gt;Automation &amp;amp; Deployment&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Export your settings and import them on another PC.&lt;/li&gt; 
+ &lt;li&gt;Automate setup with the &lt;a href=&quot;https://github.com/Raphire/Win11Debloat/wiki/Command%E2%80%90line-Interface&quot;&gt;command-line interface&lt;/a&gt;.&lt;/li&gt; 
+ &lt;li&gt;Apply changes to &lt;a href=&quot;https://github.com/Raphire/Win11Debloat/wiki/Advanced-Features#running-as-another-user&quot;&gt;another user&lt;/a&gt; or set defaults for new users with &lt;a href=&quot;https://github.com/Raphire/Win11Debloat/wiki/Advanced-Features#sysprep-mode&quot;&gt;Sysprep mode&lt;/a&gt; on Windows 11.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;See the &lt;a href=&quot;https://github.com/Raphire/Win11Debloat/wiki/Features&quot;&gt;feature guide&lt;/a&gt; for more options and details.&lt;/p&gt; 
+&lt;h2&gt;Support the Project&lt;/h2&gt; 
+&lt;p&gt;If Win11Debloat helped you, please consider buying me a cup of coffee to support my work.&lt;/p&gt; 
+&lt;p&gt;&lt;a href=&quot;https://ko-fi.com/M4M5C6UPC&quot;&gt;&lt;img src=&quot;https://ko-fi.com/img/githubbutton_sm.svg?sanitize=true&quot; alt=&quot;ko-fi&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;h2&gt;Community &amp;amp; Contributions&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;strong&gt;Need help?&lt;/strong&gt; Take a look at our &lt;a href=&quot;https://github.com/Raphire/Win11Debloat/wiki#frequently-asked-questions&quot;&gt;FAQ&lt;/a&gt; or ask a question in &lt;a href=&quot;https://github.com/Raphire/Win11Debloat/discussions&quot;&gt;Discussions&lt;/a&gt;.&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;Found a bug?&lt;/strong&gt; Help us improve Win11Debloat by &lt;a href=&quot;https://github.com/Raphire/Win11Debloat/issues&quot;&gt;opening an issue&lt;/a&gt;.&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;Want to contribute?&lt;/strong&gt; We welcome contributions of all kinds! See our &lt;a href=&quot;https://github.com/Raphire/Win11Debloat/raw/master/.github/CONTRIBUTING.md&quot;&gt;Contributing Guidelines&lt;/a&gt; to get started.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;License&lt;/h2&gt; 
+&lt;p&gt;Win11Debloat is licensed under the MIT license. See the &lt;a href=&quot;https://raw.githubusercontent.com/Raphire/Win11Debloat/master/LICENSE&quot;&gt;LICENSE&lt;/a&gt; file for more information.&lt;/p&gt;</description>
+      
+      <media:content url="https://repository-images.githubusercontent.com/307843105/73d2a8af-40d3-4fce-b9a3-3cfd1a24112a" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>ScoopInstaller/Extras</title>
+      <link>https://github.com/ScoopInstaller/Extras</link>
+      <description>&lt;p&gt;📦 The Extras bucket for Scoop.&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://scoop.sh&quot;&gt;https://scoop.sh&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;Scoop Extras &lt;a href=&quot;https://github.com/ScoopInstaller/Extras/actions/workflows/ci.yml&quot;&gt;&lt;img src=&quot;https://github.com/ScoopInstaller/Extras/actions/workflows/ci.yml/badge.svg?sanitize=true&quot; alt=&quot;Tests&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/ScoopInstaller/Extras/actions/workflows/excavator.yml&quot;&gt;&lt;img src=&quot;https://github.com/ScoopInstaller/Extras/actions/workflows/excavator.yml/badge.svg?sanitize=true&quot; alt=&quot;Excavator&quot; /&gt;&lt;/a&gt;&lt;/h1&gt; 
+&lt;p&gt;Extra manifests for &lt;a href=&quot;https://scoop.sh&quot;&gt;Scoop&lt;/a&gt;, the Windows command-line installer. For manifests that don&#39;t fit the &lt;a href=&quot;https://github.com/ScoopInstaller/Scoop/wiki/Criteria-for-including-apps-in-the-main-bucket&quot;&gt;Main criteria&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;How do I install these manifests?&lt;/h2&gt; 
+&lt;p&gt;To add this bucket, run &lt;code&gt;scoop bucket add extras&lt;/code&gt;. To install, do &lt;code&gt;scoop install &amp;lt;manifest&amp;gt;&lt;/code&gt;.&lt;/p&gt; 
+&lt;h2&gt;How do I contribute new manifests?&lt;/h2&gt; 
+&lt;p&gt;To make a new manifest contribution, please read the &lt;a href=&quot;https://github.com/ScoopInstaller/.github/raw/main/.github/CONTRIBUTING.md&quot;&gt;Contributing Guide&lt;/a&gt;.&lt;/p&gt;</description>
+      
+      <media:content url="https://repository-images.githubusercontent.com/11914939/fcccb3a5-0410-4239-bc62-0ed6a1880fbc" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>ScoopInstaller/Main</title>
+      <link>https://github.com/ScoopInstaller/Main</link>
+      <description>&lt;p&gt;📦 The default bucket for Scoop.&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://scoop.sh&quot;&gt;https://scoop.sh&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;Scoop Main &lt;a href=&quot;https://github.com/ScoopInstaller/Main/actions/workflows/ci.yml&quot;&gt;&lt;img src=&quot;https://github.com/ScoopInstaller/Main/actions/workflows/ci.yml/badge.svg?sanitize=true&quot; alt=&quot;Tests&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/ScoopInstaller/Main/actions/workflows/excavator.yml&quot;&gt;&lt;img src=&quot;https://github.com/ScoopInstaller/Main/actions/workflows/excavator.yml/badge.svg?sanitize=true&quot; alt=&quot;Excavator&quot; /&gt;&lt;/a&gt;&lt;/h1&gt; 
+&lt;p&gt;Core manifests for &lt;a href=&quot;https://scoop.sh&quot;&gt;Scoop&lt;/a&gt;, the Windows command-line installer. For manifests that fit the &lt;a href=&quot;https://github.com/ScoopInstaller/Scoop/wiki/Criteria-for-including-apps-in-the-main-bucket&quot;&gt;Main criteria&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Main criteria&lt;/h2&gt; 
+&lt;p&gt;For a manifest to be included in the Main bucket, the application must meet &lt;strong&gt;all&lt;/strong&gt; of the following essential criteria:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;a reasonably well-known and widely used developer tool (e.g. if it&#39;s a GitHub project, it should have at least 500 stars or 150 forks)&lt;/li&gt; 
+ &lt;li&gt;the latest stable version of the program&lt;/li&gt; 
+ &lt;li&gt;the full version, i.e. not a trial version&lt;/li&gt; 
+ &lt;li&gt;a fairly standard install (e.g. uses a version-specific download URL, no elaborate pre/post-install scripts)&lt;/li&gt; 
+ &lt;li&gt;a non-GUI tool&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;How do I install these manifests?&lt;/h2&gt; 
+&lt;p&gt;Just do &lt;code&gt;scoop install &amp;lt;manifest&amp;gt;&lt;/code&gt;. This is the default bucket for Scoop and is added by default.&lt;/p&gt; 
+&lt;h2&gt;How do I contribute new manifests?&lt;/h2&gt; 
+&lt;p&gt;To make a new manifest contribution, please read the &lt;a href=&quot;https://github.com/ScoopInstaller/.github/raw/main/.github/CONTRIBUTING.md&quot;&gt;Contributing Guide&lt;/a&gt;.&lt;/p&gt;</description>
+      
+      <media:content url="https://repository-images.githubusercontent.com/168479288/ce63219d-b7d6-4a1f-9b28-61deca23c757" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>ScoopInstaller/Scoop</title>
+      <link>https://github.com/ScoopInstaller/Scoop</link>
+      <description>&lt;p&gt;A command-line installer for Windows.&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://scoop.sh&quot;&gt;https://scoop.sh&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;h1 align=&quot;center&quot;&gt;Scoop&lt;/h1&gt; 
+&lt;!--&lt;img src=&quot;scoop.png&quot; alt=&quot;Long live Scoop!&quot;/&gt;--&gt; 
+&lt;p align=&quot;center&quot;&gt; &lt;a href=&quot;https://github.com/ScoopInstaller/Scoop#what-does-scoop-do&quot;&gt;Features&lt;/a&gt; | &lt;a href=&quot;https://github.com/ScoopInstaller/Scoop#installation&quot;&gt;Installation&lt;/a&gt; | &lt;a href=&quot;https://github.com/ScoopInstaller/Scoop/wiki&quot;&gt;Documentation&lt;/a&gt; &lt;/p&gt; 
+&lt;hr /&gt; 
+&lt;p align=&quot;center&quot;&gt; &lt;a href=&quot;https://github.com/ScoopInstaller/Scoop&quot;&gt; &lt;img src=&quot;https://img.shields.io/github/languages/code-size/ScoopInstaller/Scoop.svg?sanitize=true&quot; alt=&quot;Code Size&quot; /&gt; &lt;/a&gt; &lt;a href=&quot;https://github.com/ScoopInstaller/Scoop&quot;&gt; &lt;img src=&quot;https://img.shields.io/github/repo-size/ScoopInstaller/Scoop.svg?sanitize=true&quot; alt=&quot;Repository size&quot; /&gt; &lt;/a&gt; &lt;a href=&quot;https://github.com/ScoopInstaller/Scoop/actions/workflows/ci.yml&quot;&gt; &lt;img src=&quot;https://github.com/ScoopInstaller/Scoop/actions/workflows/ci.yml/badge.svg?sanitize=true&quot; alt=&quot;Scoop Core CI Tests&quot; /&gt; &lt;/a&gt; &lt;a href=&quot;https://discord.gg/s9yRQHt&quot;&gt; &lt;img src=&quot;https://img.shields.io/badge/chat-on%20discord-7289DA.svg?sanitize=true&quot; alt=&quot;Discord Chat&quot; /&gt; &lt;/a&gt; &lt;a href=&quot;https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/LICENSE&quot;&gt; &lt;img src=&quot;https://img.shields.io/badge/license-UNLICENSE%20or%20MIT-blue&quot; alt=&quot;License&quot; /&gt; &lt;/a&gt; &lt;/p&gt; 
+&lt;p&gt;Scoop is a command-line installer for Windows.&lt;/p&gt; 
+&lt;h2&gt;What does Scoop do?&lt;/h2&gt; 
+&lt;p&gt;Scoop installs apps from the command line with a minimal amount of friction. It:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Eliminates &lt;a href=&quot;https://learn.microsoft.com/windows/security/application-security/application-control/user-account-control/&quot;&gt;User Account Control&lt;/a&gt; (UAC) prompt notifications.&lt;/li&gt; 
+ &lt;li&gt;Hides the graphical user interface (GUI) of wizard-style installers.&lt;/li&gt; 
+ &lt;li&gt;Prevents polluting the &lt;code&gt;PATH&lt;/code&gt; environment variable. Normally, this variable gets cluttered as different apps are installed on the device.&lt;/li&gt; 
+ &lt;li&gt;Avoids unexpected side effects from installing and uninstalling apps.&lt;/li&gt; 
+ &lt;li&gt;Resolves and installs dependencies automatically.&lt;/li&gt; 
+ &lt;li&gt;Performs all the necessary steps to get an app to a working state.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;Scoop is quite script-friendly. Your environment can become the way you like by using repeatable setups. For example:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;scoop install sudo
+sudo scoop install 7zip git openssh --global
+scoop install aria2 curl grep sed less touch
+scoop install python ruby go perl
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;If you have built software that you would like others to use, Scoop is an alternative to building an installer (like MSI or InnoSetup). You just need to compress your app to a &lt;code&gt;.zip&lt;/code&gt; file and provide a JSON manifest that describes how to install it.&lt;/p&gt; 
+&lt;h2&gt;Installation&lt;/h2&gt; 
+&lt;p&gt;Run the following commands from a regular (non-admin) PowerShell terminal to install Scoop:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;&lt;strong&gt;Note&lt;/strong&gt;: The first command makes your device allow running the installation and management scripts. This is necessary because Windows 10 client devices restrict execution of any PowerShell scripts by default.&lt;/p&gt; 
+&lt;p&gt;It will install Scoop to its default location:&lt;/p&gt; 
+&lt;p&gt;&lt;code&gt;C:\Users\&amp;lt;YOUR USERNAME&amp;gt;\scoop&lt;/code&gt;&lt;/p&gt; 
+&lt;p&gt;You can find the complete documentation about the installer, including advanced installation configurations, in &lt;a href=&quot;https://github.com/ScoopInstaller/Install&quot;&gt;ScoopInstaller/Install&lt;/a&gt;. Please create new issues there if you have questions about the installation.&lt;/p&gt; 
+&lt;h2&gt;Multi-connection downloads with &lt;code&gt;aria2&lt;/code&gt;&lt;/h2&gt; 
+&lt;p&gt;Scoop can utilize &lt;a href=&quot;https://github.com/aria2/aria2&quot;&gt;&lt;code&gt;aria2&lt;/code&gt;&lt;/a&gt; to use multi-connection downloads. Simply install &lt;code&gt;aria2&lt;/code&gt; through Scoop and it will be used for all downloads afterward.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;scoop install aria2
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;By default, &lt;code&gt;scoop&lt;/code&gt; displays a warning when running &lt;code&gt;scoop install&lt;/code&gt; or &lt;code&gt;scoop update&lt;/code&gt; while &lt;code&gt;aria2&lt;/code&gt; is enabled. This warning can be suppressed by running &lt;code&gt;scoop config aria2-warning-enabled false&lt;/code&gt;.&lt;/p&gt; 
+&lt;p&gt;You can tweak the following &lt;code&gt;aria2&lt;/code&gt; settings with the &lt;code&gt;scoop config&lt;/code&gt; command:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;aria2-enabled (default: true)&lt;/li&gt; 
+ &lt;li&gt;aria2-warning-enabled (default: true)&lt;/li&gt; 
+ &lt;li&gt;aria2-fallback-enabled (default: true)&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://aria2.github.io/manual/en/html/aria2c.html#cmdoption-retry-wait&quot;&gt;aria2-retry-wait&lt;/a&gt; (default: 2)&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://aria2.github.io/manual/en/html/aria2c.html#cmdoption-s&quot;&gt;aria2-split&lt;/a&gt; (default: 5)&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://aria2.github.io/manual/en/html/aria2c.html#cmdoption-x&quot;&gt;aria2-max-connection-per-server&lt;/a&gt; (default: 5)&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://aria2.github.io/manual/en/html/aria2c.html#cmdoption-k&quot;&gt;aria2-min-split-size&lt;/a&gt; (default: 5M)&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://aria2.github.io/manual/en/html/aria2c.html#options&quot;&gt;aria2-options&lt;/a&gt; (default: )&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Inspiration&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://brew.sh/&quot;&gt;Homebrew&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://signalvnoise.com/posts/3264-automating-with-convention-introducing-sub&quot;&gt;Sub&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;What sort of apps can Scoop install?&lt;/h2&gt; 
+&lt;p&gt;The apps that are most likely to get installed fine with Scoop are those referred to as &quot;portable&quot; apps. These apps are compressed files which can run standalone after being extracted. This type of app does not produce side effects like changing the Windows Registry or placing files outside the app directory.&lt;/p&gt; 
+&lt;p&gt;Scoop also supports installer files and their uninstallation methods. Likewise, it can handle single-file apps and PowerShell scripts. These do not even need to be compressed. See the &lt;a href=&quot;https://github.com/ScoopInstaller/Main/raw/master/bucket/runat.json&quot;&gt;runat&lt;/a&gt; package for an example: it is simply a GitHub gist.&lt;/p&gt; 
+&lt;h3&gt;Contribute to this project&lt;/h3&gt; 
+&lt;p&gt;If you would like to improve Scoop by adding features or fixing bugs, please read our &lt;a href=&quot;https://github.com/ScoopInstaller/.github/raw/main/.github/CONTRIBUTING.md&quot;&gt;Contributing Guide&lt;/a&gt;.&lt;/p&gt; 
+&lt;h3&gt;Support this project&lt;/h3&gt; 
+&lt;p&gt;If you find Scoop useful and would like to support the ongoing development and maintenance of this project, you can donate here:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;amp;hosted_button_id=DM2SUH9EUXSKJ&quot;&gt;PayPal&lt;/a&gt; (one-time donations)&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Known application buckets&lt;/h2&gt; 
+&lt;p&gt;The following buckets are known to Scoop:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/ScoopInstaller/Main&quot;&gt;main&lt;/a&gt; - Default bucket which contains popular non-GUI apps.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/ScoopInstaller/Extras&quot;&gt;extras&lt;/a&gt; - Apps that do not fit the main bucket&#39;s &lt;a href=&quot;https://github.com/ScoopInstaller/Scoop/wiki/Criteria-for-including-apps-in-the-main-bucket&quot;&gt;criteria&lt;/a&gt;.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/ScoopInstaller/Games&quot;&gt;games&lt;/a&gt; - Open-source and freeware video games and game-related tools.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/matthewjberger/scoop-nerd-fonts&quot;&gt;nerd-fonts&lt;/a&gt; - Nerd Fonts.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/ScoopInstaller/Nirsoft&quot;&gt;nirsoft&lt;/a&gt; - A collection of over 250+ apps from &lt;a href=&quot;https://nirsoft.net&quot;&gt;Nirsoft&lt;/a&gt;.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/ScoopInstaller/Sysinternals&quot;&gt;sysinternals&lt;/a&gt; - The Sysinternals suite from &lt;a href=&quot;https://learn.microsoft.com/sysinternals/&quot;&gt;Microsoft&lt;/a&gt;.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/ScoopInstaller/Java&quot;&gt;java&lt;/a&gt; - A collection of Java development kits (JDKs) and Java runtime engines (JREs), Java&#39;s virtual machine debugging tools and Java based runtime engines.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/ScoopInstaller/Nonportable&quot;&gt;nonportable&lt;/a&gt; - Non-portable apps (may trigger UAC prompts).&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/ScoopInstaller/PHP&quot;&gt;php&lt;/a&gt; - Installers for most versions of PHP.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/ScoopInstaller/Versions&quot;&gt;versions&lt;/a&gt; - Alternative versions of apps found in other buckets.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;The &lt;code&gt;main&lt;/code&gt; bucket is installed by default. You can make use of more buckets by typing:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;scoop bucket add &amp;lt;name&amp;gt;
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;For example, to add the &lt;code&gt;extras&lt;/code&gt; bucket, type:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-console&quot;&gt;scoop bucket add extras
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;You would be able to install apps from the &lt;code&gt;extras&lt;/code&gt; bucket now.&lt;/p&gt; 
+&lt;h2&gt;Other application buckets&lt;/h2&gt; 
+&lt;p&gt;Many other application buckets hosted on GitHub can be found on &lt;a href=&quot;https://scoop.sh/&quot;&gt;ScoopSearch&lt;/a&gt; or via &lt;a href=&quot;https://rasa.github.io/scoop-directory/#other-search-engines&quot;&gt;other search engines&lt;/a&gt;.&lt;/p&gt;</description>
+      
+      <media:content url="https://repository-images.githubusercontent.com/9994688/3f8974c5-c939-458e-83af-b2a41a311fce" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>Atlas-OS/Atlas</title>
+      <link>https://github.com/Atlas-OS/Atlas</link>
+      <description>&lt;p&gt;An open and lightweight modification to Windows, designed to optimise performance, privacy and usability.&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://atlasos.net&quot;&gt;https://atlasos.net&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;h1 align=&quot;center&quot;&gt; &lt;a href=&quot;https://atlasos.net&quot;&gt;&lt;img src=&quot;https://gcore.jsdelivr.net/gh/Atlas-OS/branding@main/banners/banner-v3.png&quot; alt=&quot;Atlas&quot; width=&quot;800&quot; /&gt;&lt;/a&gt; &lt;/h1&gt; 
+&lt;p align=&quot;center&quot;&gt; &lt;a href=&quot;https://github.com/Atlas-OS/Atlas/raw/main/LICENSE&quot;&gt;&lt;img alt=&quot;Licence&quot; src=&quot;https://img.shields.io/github/license/atlas-os/atlas?style=for-the-badge&amp;amp;logo=github&amp;amp;color=1A91FF&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/Atlas-OS/Atlas/graphs/contributors&quot;&gt;&lt;img alt=&quot;Contributors&quot; src=&quot;https://img.shields.io/github/contributors/atlas-os/atlas?style=for-the-badge&amp;amp;color=1A91FF&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/Atlas-OS/Atlas/releases/latest&quot;&gt;&lt;img alt=&quot;Release&quot; src=&quot;https://img.shields.io/github/release/atlas-os/atlas?style=for-the-badge&amp;amp;color=1A91FF&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/Atlas-OS/Atlas/actions/workflows/build.yml&quot;&gt;&lt;img alt=&quot;Build Atlas package workflow status&quot; src=&quot;https://img.shields.io/github/actions/workflow/status/atlas-os/atlas/build.yml?branch=main&amp;amp;style=for-the-badge&amp;amp;logo=github&amp;amp;label=Build&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/Atlas-OS/.github/raw/0507d2243681b7e1f5689ec1662f3bec8b4e994a/profile/CODE_OF_CONDUCT.md&quot;&gt;&lt;img alt=&quot;Code of Conduct&quot; src=&quot;https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg?style=for-the-badge&amp;amp;color=1A91FF&quot; /&gt;&lt;/a&gt; &lt;/p&gt; 
+&lt;p align=&quot;center&quot;&gt;An open and lightweight modification to Windows, designed to optimise performance, privacy and usability.&lt;/p&gt; 
+&lt;p align=&quot;center&quot;&gt; &lt;a href=&quot;https://atlasos.net&quot;&gt;🌐 Website&lt;/a&gt; • &lt;a href=&quot;https://atlasos.net/docs/&quot;&gt;📚 Documentation&lt;/a&gt; • &lt;a href=&quot;https://atlasos.net/discord&quot;&gt;☎️ Discord&lt;/a&gt; • &lt;a href=&quot;https://github.com/Atlas-OS/Atlas/discussions&quot;&gt;💬 Discussions&lt;/a&gt; &lt;/p&gt; 
+&lt;p align=&quot;center&quot;&gt; 
+ &lt;picture&gt; 
+  &lt;source media=&quot;(prefers-color-scheme: dark)&quot; srcset=&quot;docs/images/atlas-manager-get-ready-dark.png&quot; /&gt; 
+  &lt;img src=&quot;https://raw.githubusercontent.com/Atlas-OS/Atlas/main/docs/images/atlas-manager-get-ready-light.png&quot; alt=&quot;Atlas Manager&#39;s Get ready step, with the PC checks passed, the Atlas package ready and Windows up to date&quot; width=&quot;720&quot; /&gt; 
+ &lt;/picture&gt; &lt;/p&gt; 
+&lt;h2&gt;Install Atlas&lt;/h2&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;Download &lt;code&gt;AtlasManager.exe&lt;/code&gt; from the &lt;a href=&quot;https://github.com/Atlas-OS/Atlas/releases/latest&quot;&gt;latest release&lt;/a&gt;.&lt;/li&gt; 
+ &lt;li&gt;For a first install, choose &lt;strong&gt;Create an Atlas ISO&lt;/strong&gt;. Atlas Manager downloads Windows 11 from Microsoft, or uses an original Windows 11 ISO you already have.&lt;/li&gt; 
+ &lt;li&gt;Back up your files and reinstall Windows using the media you created. After sign-in, Atlas Manager updates Windows, asks a few questions and installs Atlas.&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;p&gt;Atlas needs a supported edition and release of Windows 11. Check the &lt;a href=&quot;https://atlasos.net/docs/install/requirements/&quot;&gt;requirements&lt;/a&gt; and the &lt;a href=&quot;https://raw.githubusercontent.com/Atlas-OS/Atlas/main/docs/windows-release-policy.md#supported-releases&quot;&gt;supported Windows releases&lt;/a&gt; before you start. Follow the &lt;a href=&quot;https://atlasos.net/docs/install/iso/&quot;&gt;ISO and USB guide&lt;/a&gt; for each step. If you already have fresh Windows, follow &lt;a href=&quot;https://atlasos.net/docs/install/manager/&quot;&gt;Install with Atlas Manager&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;What Atlas changes&lt;/h2&gt; 
+&lt;p&gt;Atlas changes Windows settings in four areas.&lt;/p&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Area&lt;/th&gt; 
+   &lt;th&gt;What Atlas does&lt;/th&gt; 
+   &lt;th&gt;Read more&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Privacy&lt;/td&gt; 
+   &lt;td&gt;Turns off selected Windows telemetry and sets policies that reduce data collection.&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://raw.githubusercontent.com/Atlas-OS/Atlas/main/docs/catalog/tweaks.md#privacy&quot;&gt;Privacy tweaks&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Performance&lt;/td&gt; 
+   &lt;td&gt;Reduces background activity and adjusts services and power settings.&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://raw.githubusercontent.com/Atlas-OS/Atlas/main/docs/power-saving-policy.md&quot;&gt;Power-saving policy&lt;/a&gt;, &lt;a href=&quot;https://raw.githubusercontent.com/Atlas-OS/Atlas/main/docs/services-startup-policy.md&quot;&gt;service startup policy&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Security&lt;/td&gt; 
+   &lt;td&gt;Lets you choose how Microsoft Defender and SmartScreen, Windows Update, CPU mitigations and core isolation are set.&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://atlasos.net/docs/atlas-configuration/security/&quot;&gt;Security choices and their consequences&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Usability&lt;/td&gt; 
+   &lt;td&gt;Changes interface defaults, and removes Windows ads and selected apps.&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://atlasos.net/docs/atlas-configuration/settings/&quot;&gt;Atlas settings&lt;/a&gt;, &lt;a href=&quot;https://atlasos.net/docs/faq/installation/#what-was-removed-from-windows&quot;&gt;what was removed from Windows&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;p&gt;Privacy settings in your browser and other apps stay as you set them. Performance results depend on your hardware and workload.&lt;/p&gt; 
+&lt;p&gt;After installing, the AtlasDesktop folder has controls for changing individual choices, including putting some settings back to the Windows defaults. Controls that restore removed features may need an internet connection.&lt;/p&gt; 
+&lt;h2&gt;Check what Atlas does&lt;/h2&gt; 
+&lt;p&gt;You can inspect Atlas before you install it and check its changes afterwards.&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;The Atlas package (&lt;code&gt;.atlaspkg&lt;/code&gt;) is a password-protected ZIP file that you can open with the password &lt;code&gt;atlasos&lt;/code&gt;. Most of it is PowerShell and data, and the &lt;a href=&quot;https://raw.githubusercontent.com/Atlas-OS/Atlas/main/docs/package-format.md&quot;&gt;package format&lt;/a&gt; describes its layout.&lt;/li&gt; 
+ &lt;li&gt;The &lt;a href=&quot;https://raw.githubusercontent.com/Atlas-OS/Atlas/main/package/Executables/AtlasModules/README.md&quot;&gt;binary inventory&lt;/a&gt; lists every executable in the Atlas package, with its source and licence.&lt;/li&gt; 
+ &lt;li&gt;After installing, &lt;code&gt;AtlasDesktop\9. Troubleshooting\Check Atlas Health.cmd&lt;/code&gt; reports what Atlas installed and what has changed since, without changing anything.&lt;/li&gt; 
+ &lt;li&gt;The &lt;a href=&quot;https://raw.githubusercontent.com/Atlas-OS/Atlas/main/docs/catalog/toggles.md&quot;&gt;toggle catalog&lt;/a&gt; and &lt;a href=&quot;https://raw.githubusercontent.com/Atlas-OS/Atlas/main/docs/catalog/tweaks.md&quot;&gt;install tweak catalog&lt;/a&gt; list every AtlasDesktop toggle and install tweak.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/Atlas-OS/Atlas/main/app/&quot;&gt;Atlas Manager&#39;s source code&lt;/a&gt; is in this repository.&lt;/li&gt; 
+ &lt;li&gt;Atlas Toolbox isn&#39;t part of the Atlas package. If you choose to install it, Atlas downloads the latest stable Toolbox release at install time.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Get help&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Read the &lt;a href=&quot;https://atlasos.net/docs/&quot;&gt;Atlas documentation&lt;/a&gt; and the &lt;a href=&quot;https://atlasos.net/docs/faq/&quot;&gt;FAQ&lt;/a&gt;.&lt;/li&gt; 
+ &lt;li&gt;Ask questions on &lt;a href=&quot;https://atlasos.net/discord&quot;&gt;Discord&lt;/a&gt; or in &lt;a href=&quot;https://github.com/Atlas-OS/Atlas/discussions&quot;&gt;GitHub Discussions&lt;/a&gt;.&lt;/li&gt; 
+ &lt;li&gt;Report a bug or request a feature with the &lt;a href=&quot;https://github.com/Atlas-OS/Atlas/issues/new/choose&quot;&gt;issue forms&lt;/a&gt;.&lt;/li&gt; 
+ &lt;li&gt;To send a report privately from Atlas Manager, open &lt;strong&gt;Settings&lt;/strong&gt; and choose &lt;strong&gt;Send a report&lt;/strong&gt;.&lt;/li&gt; 
+ &lt;li&gt;Report a security vulnerability as the &lt;a href=&quot;https://raw.githubusercontent.com/Atlas-OS/Atlas/main/.github/SECURITY.md&quot;&gt;security policy&lt;/a&gt; describes.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Contribute&lt;/h2&gt; 
+&lt;p&gt;Start with the &lt;a href=&quot;https://raw.githubusercontent.com/Atlas-OS/Atlas/main/.github/CONTRIBUTING.md&quot;&gt;contributing guide&lt;/a&gt;, which covers the build and test quick start, commit messages and pull requests. The &lt;a href=&quot;https://raw.githubusercontent.com/Atlas-OS/Atlas/main/docs/README.md&quot;&gt;developer documentation&lt;/a&gt; explains how Atlas works, and the &lt;a href=&quot;https://raw.githubusercontent.com/Atlas-OS/Atlas/main/app/README.md&quot;&gt;Atlas Manager guide&lt;/a&gt; covers the app. &lt;a href=&quot;https://raw.githubusercontent.com/Atlas-OS/Atlas/main/docs/front-door.md&quot;&gt;The front door&lt;/a&gt; describes the install script that Atlas Manager runs, and how to run it when testing. All documentation follows the &lt;a href=&quot;https://raw.githubusercontent.com/Atlas-OS/Atlas/main/docs/style.md&quot;&gt;writing style guide&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Licence&lt;/h2&gt; 
+&lt;p&gt;The Atlas package and Atlas Manager are free software under the &lt;a href=&quot;https://raw.githubusercontent.com/Atlas-OS/Atlas/main/LICENSE&quot;&gt;GNU General Public License v3.0&lt;/a&gt;. Atlas Manager&#39;s &lt;a href=&quot;https://raw.githubusercontent.com/Atlas-OS/Atlas/main/app/licenses/README.md&quot;&gt;third-party notices&lt;/a&gt; list the licences of the code it includes.&lt;/p&gt; 
+&lt;p&gt;Atlas doesn&#39;t include Windows and doesn&#39;t change Windows activation. You need your own copy of Windows and a Windows licence.&lt;/p&gt; 
+&lt;h2&gt;Brand kit&lt;/h2&gt; 
+&lt;p&gt;Use the &lt;a href=&quot;https://atlasos.net/docs/branding/&quot;&gt;Atlas brand kit&lt;/a&gt; to create your own wallpapers and artwork. Share what you make in &lt;a href=&quot;https://github.com/Atlas-OS/Atlas/discussions/categories/community-artwork&quot;&gt;Community Artwork&lt;/a&gt; on GitHub Discussions.&lt;/p&gt; 
+&lt;h2&gt;Contributors&lt;/h2&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/Atlas-OS/Atlas/graphs/contributors&quot;&gt;&lt;img src=&quot;https://contrib.rocks/image?repo=Atlas-OS/Atlas&amp;amp;columns=18&quot; alt=&quot;Avatars of all contributors&quot; /&gt;&lt;/a&gt;&lt;/p&gt;</description>
+      
+      <media:content url="https://repository-images.githubusercontent.com/336920522/bc626da4-3fdb-477b-b069-7bc9920eb983" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>zoicware/RemoveWindowsAI</title>
+      <link>https://github.com/zoicware/RemoveWindowsAI</link>
+      <description>&lt;p&gt;Force Remove Copilot, Recall and More in Windows 11&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;Remove Windows AI&lt;/h1&gt; 
+&lt;h2&gt;Why?&lt;/h2&gt; 
+&lt;p&gt;In Windows 11 22H2 Microsoft began adding AI features like Copilot and Recall. Since then, additional AI driven components have been added, many of which have never been publicly documented. This script aims to remove ALL of these features to improve user experience, privacy and security.&lt;/p&gt; 
+&lt;img width=&quot;150&quot; alt=&quot;AI-Explorer-icon&quot; src=&quot;https://github.com/zoicware/RemoveWindowsAI/assets/118035521/33efb033-c935-416c-977d-777bb69a3737&quot; /&gt; 
+&lt;hr /&gt; 
+&lt;h3&gt;Script Features&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;strong&gt;Disable Registry Keys&lt;/strong&gt;&lt;/p&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;Disable Copilot&lt;/li&gt; 
+   &lt;li&gt;Disable Recall&lt;/li&gt; 
+   &lt;li&gt;Disable Input Insights and typing data harvesting&lt;/li&gt; 
+   &lt;li&gt;Copilot in Edge&lt;/li&gt; 
+   &lt;li&gt;Disable AI Experiments Program in Paint&lt;/li&gt; 
+   &lt;li&gt;Remove AI Fabric Service&lt;/li&gt; 
+   &lt;li&gt;Disable AI Actions&lt;/li&gt; 
+   &lt;li&gt;Disable Voice Access&lt;/li&gt; 
+   &lt;li&gt;Disable AI Voice Effects&lt;/li&gt; 
+   &lt;li&gt;Disable AI in Settings Search&lt;/li&gt; 
+   &lt;li&gt;Disable Gaming Copilot&lt;/li&gt; 
+   &lt;li&gt;Disable Copilot in All Office Apps&lt;/li&gt; 
+   &lt;li&gt;Disable AI Features in Photos App&lt;/li&gt; 
+   &lt;li&gt;Disable Click to Do in Snipping Tool&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;strong&gt;Prevent Reinstall of AI Packages&lt;/strong&gt;&lt;/p&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;Installs custom Windows Update package to prevent reinstall of AI packages in the CBS (Component-Based Servicing) store&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;strong&gt;Disable Copilot policies&lt;/strong&gt;&lt;/p&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;Disables policies related to Copilot and Recall in IntegratedServicesRegionPolicySet.json&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;strong&gt;Remove AI Appx Packages&lt;/strong&gt;&lt;/p&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;Removes all AI appx packages including &lt;code&gt;Nonremovable&lt;/code&gt; packages and WindowsWorkload&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;strong&gt;Remove Recall Optional Feature&lt;/strong&gt;&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;strong&gt;Remove AI Packages in CBS&lt;/strong&gt;&lt;/p&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;This will remove hidden and locked AI packages in the CBS (Component-Based Servicing) store&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;strong&gt;Remove AI Files&lt;/strong&gt;&lt;/p&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;This will do a full system cleanup removing all remaining AI installers, registry keys, and package files&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;strong&gt;Hide AI Components&lt;/strong&gt;&lt;/p&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;This will hide the settings page &lt;code&gt;AI Components&lt;/code&gt;&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;strong&gt;Disable Rewrite AI Feature in Notepad&lt;/strong&gt;&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;strong&gt;Remove Windows AI Tasks&lt;/strong&gt;&lt;/p&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;Forcibly removes all instances of Windows AI scheduled tasks&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;strong&gt;Update Cleanup Check&lt;/strong&gt;&lt;/p&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;Creates scheduled task to check if Windows has been updated and if it has, newly installed AI features will be removed&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;strong&gt;Disable Defender AI&lt;/strong&gt;&lt;/p&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;Disables the Defender AI Platform host process and settings&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;strong&gt;Disable NPU Device&lt;/strong&gt;&lt;/p&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;Disables the NPU (Neural Processing Unit) on relevant hardware.&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;h4&gt;Install Classic Apps&lt;/h4&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;These options will allow you to replace the modern AI infested apps with their classic version&lt;/li&gt; 
+   &lt;li&gt;&lt;strong&gt;Options:&lt;/strong&gt; Replace Notepad, Paint, Snipping Tool, Photo Viewer, and Install Photos Legacy&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h4&gt;Manual AI Disabling&lt;/h4&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Unfortunately, not all features and settings can be disabled via a script. This guide will show additional AI features to disable.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;blockquote&gt; 
+ &lt;p&gt;&lt;strong&gt;&lt;a href=&quot;https://github.com/zoicware/RemoveWindowsAI/raw/main/OtherAIFeatures.md&quot;&gt;Disable Other AI Features&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt; 
+&lt;/blockquote&gt; 
+&lt;h3&gt;Read the Script Docs Here&lt;/h3&gt; 
+&lt;blockquote&gt; 
+ &lt;p&gt;&lt;strong&gt;&lt;a href=&quot;https://github.com/zoicware/RemoveWindowsAI/raw/main/Documentation.md&quot;&gt;Documentation&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt; 
+&lt;/blockquote&gt; 
+&lt;div class=&quot;markdown-alert markdown-alert-warning&quot;&gt;
+ &lt;p class=&quot;markdown-alert-title&quot;&gt;
+  &lt;svg class=&quot;octicon octicon-alert mr-2&quot; viewbox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;
+   &lt;path d=&quot;M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z&quot;&gt;&lt;/path&gt;
+  &lt;/svg&gt;Warning&lt;/p&gt;
+ &lt;p&gt;Some third party anti-viruses will falsely detect the script as malicious, obviously this is a false positive and the anti-virus will need to be temporarily disabled or set the script as an exclusion.&lt;/p&gt; 
+ &lt;p&gt;Due to the nature of making advanced changes to the system many debloat tools/scripts will be falsely detected as malware... if you are unsure about the script I always recommend testing any software in a virtual machine first&lt;/p&gt; 
+&lt;/div&gt; 
+&lt;hr /&gt; 
+&lt;h3&gt;How to Use&lt;/h3&gt; 
+&lt;h4&gt;Run From Powershell Console as Administrator&lt;/h4&gt; 
+&lt;hr /&gt; 
+&lt;div class=&quot;markdown-alert markdown-alert-warning&quot;&gt;
+ &lt;p class=&quot;markdown-alert-title&quot;&gt;
+  &lt;svg class=&quot;octicon octicon-alert mr-2&quot; viewbox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;
+   &lt;path d=&quot;M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z&quot;&gt;&lt;/path&gt;
+  &lt;/svg&gt;Warning&lt;/p&gt;
+ &lt;p&gt;Running the script with PowerShell 7 is no longer supported and it WILL cause issues, to avoid this ensure you are running Windows PowerShell (5.1)&lt;/p&gt; 
+&lt;/div&gt; 
+&lt;h3&gt;Launch with UI&lt;/h3&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-PowerShell&quot;&gt;&amp;amp; ([scriptblock]::Create((irm &quot;https://raw.githubusercontent.com/zoicware/RemoveWindowsAI/main/RemoveWindowsAi.ps1&quot;)))
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;Compact Command:&lt;/h3&gt; 
+&lt;h5&gt;Link shortened using open source link shortener: &lt;a href=&quot;https://kutt.to/&quot;&gt;https://kutt.to/&lt;/a&gt;&lt;/h5&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-PowerShell&quot;&gt;&amp;amp; ([scriptblock]::Create((irm &#39;https://kutt.to/RWAI&#39;)))
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;Click to View UI&lt;/summary&gt; 
+ &lt;img width=&quot;586&quot; height=&quot;693&quot; alt=&quot;Capture2&quot; src=&quot;https://github.com/user-attachments/assets/a2a4f371-23fa-4549-9b4d-25e91a5aa71e&quot; /&gt; 
+ &lt;img width=&quot;556&quot; height=&quot;253&quot; alt=&quot;Capture2&quot; src=&quot;https://github.com/user-attachments/assets/8a446a23-7c47-468e-856b-1e783205c511&quot; /&gt; 
+&lt;/details&gt; 
+&lt;p&gt;&amp;nbsp;&lt;/p&gt; 
+&lt;h3&gt;Command Line Options&lt;/h3&gt; 
+&lt;p&gt;&lt;strong&gt;Run in Non-Interactive Mode with All Options&lt;/strong&gt;&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-PowerShell&quot;&gt;&amp;amp; ([scriptblock]::Create((irm &quot;https://raw.githubusercontent.com/zoicware/RemoveWindowsAI/main/RemoveWindowsAi.ps1&quot;))) -nonInteractive -AllOptions
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;hr /&gt; 
+&lt;p&gt;&lt;strong&gt;Run with Specific Options Example&lt;/strong&gt;&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-PowerShell&quot;&gt;&amp;amp; ([scriptblock]::Create((irm &quot;https://raw.githubusercontent.com/zoicware/RemoveWindowsAI/main/RemoveWindowsAi.ps1&quot;))) -nonInteractive -Options DisableRegKeys,RemoveAppxPackages,DisableCopilotPolicies 
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;&lt;strong&gt;Run with Specific Options Excluded Example&lt;/strong&gt;&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-PowerShell&quot;&gt;&amp;amp; ([scriptblock]::Create((irm &quot;https://raw.githubusercontent.com/zoicware/RemoveWindowsAI/main/RemoveWindowsAi.ps1&quot;))) -nonInteractive -ExcludeOptions -Options DisableRegKeys,RemoveAppxPackages,DisableCopilotPolicies 
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;&lt;strong&gt;All Possible Options:&lt;/strong&gt;&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;DisableRegKeys          
+PreventAIPackageReinstall     
+DisableCopilotPolicies       
+RemoveAppxPackages        
+RemoveRecallFeature 
+RemoveCBSPackages         
+RemoveAIFiles               
+HideAIComponents            
+DisableRewrite      
+RemoveWindowsAITasks
+UpdateCleanupCheck
+DisableDefenderAI
+DisableNPUDevice
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;&lt;strong&gt;Run Install Classic Apps&lt;/strong&gt;&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-PowerShell&quot;&gt;&amp;amp; ([scriptblock]::Create((irm &quot;https://raw.githubusercontent.com/zoicware/RemoveWindowsAI/main/RemoveWindowsAi.ps1&quot;))) -nonInteractive -InstallClassicApps photoviewer,mspaint,snippingtool,notepad  
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;&lt;strong&gt;All Possible Options:&lt;/strong&gt;&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;photoviewer          
+mspaint     
+snippingtool       
+notepad        
+photoslegacy
+newpaintnoai
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;&lt;strong&gt;Run with Backup Mode Enabled&lt;/strong&gt;&lt;/p&gt; 
+&lt;div class=&quot;markdown-alert markdown-alert-note&quot;&gt;
+ &lt;p class=&quot;markdown-alert-title&quot;&gt;
+  &lt;svg class=&quot;octicon octicon-info mr-2&quot; viewbox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;
+   &lt;path d=&quot;M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z&quot;&gt;&lt;/path&gt;
+  &lt;/svg&gt;Note&lt;/p&gt;
+ &lt;p&gt;Backup Mode needs to be enabled to be able to fully revert&lt;/p&gt; 
+ &lt;p&gt;&lt;strong&gt;This creates a restore point for you&lt;/strong&gt;&lt;/p&gt; 
+&lt;/div&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-PowerShell&quot;&gt;&amp;amp; ([scriptblock]::Create((irm &quot;https://raw.githubusercontent.com/zoicware/RemoveWindowsAI/main/RemoveWindowsAi.ps1&quot;))) -nonInteractive -backupMode -AllOptions
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;hr /&gt; 
+&lt;p&gt;&lt;strong&gt;Revert Changes&lt;/strong&gt;&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-PowerShell&quot;&gt;&amp;amp; ([scriptblock]::Create((irm &quot;https://raw.githubusercontent.com/zoicware/RemoveWindowsAI/main/RemoveWindowsAi.ps1&quot;))) -nonInteractive -revertMode -AllOptions
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;hr /&gt; 
+&lt;h3&gt;Updates&lt;/h3&gt; 
+&lt;p&gt;Given that Microsoft are continually updating and adding new AI features this script will attempt to stay updated for the newest stable build.&lt;/p&gt; 
+&lt;p&gt;You can view the newest updates to the script here: &lt;a href=&quot;https://github.com/zoicware/RemoveWindowsAI/commits/main/&quot;&gt;https://github.com/zoicware/RemoveWindowsAI/commits/main/&lt;/a&gt;&lt;/p&gt; 
+&lt;div class=&quot;markdown-alert markdown-alert-note&quot;&gt;
+ &lt;p class=&quot;markdown-alert-title&quot;&gt;
+  &lt;svg class=&quot;octicon octicon-info mr-2&quot; viewbox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;
+   &lt;path d=&quot;M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z&quot;&gt;&lt;/path&gt;
+  &lt;/svg&gt;Note&lt;/p&gt;
+ &lt;p&gt;Any feature added to an Insider build will not be added to this script till it&#39;s added to the latest stable release&lt;/p&gt; 
+&lt;/div&gt; 
+&lt;div class=&quot;markdown-alert markdown-alert-tip&quot;&gt;
+ &lt;p class=&quot;markdown-alert-title&quot;&gt;
+  &lt;svg class=&quot;octicon octicon-light-bulb mr-2&quot; viewbox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;
+   &lt;path d=&quot;M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z&quot;&gt;&lt;/path&gt;
+  &lt;/svg&gt;Tip&lt;/p&gt;
+ &lt;p&gt;&lt;strong&gt;Submitting an AI Feature&lt;/strong&gt;&lt;/p&gt; 
+ &lt;p&gt;If you find an AI feature or registry key that is not currently removed or disabled by the script submit an issue with as much information as possible and I will add it to the script.&lt;/p&gt; 
+&lt;/div&gt; 
+&lt;h3&gt;Donation&lt;/h3&gt; 
+&lt;p&gt;If you would like to support my work consider donating 😃&lt;/p&gt; 
+&lt;p&gt;&lt;a href=&quot;https://www.buymeacoffee.com/zoicware&quot;&gt;&lt;img src=&quot;https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png&quot; alt=&quot;&amp;quot;Buy Me A Coffee&amp;quot;&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;h3&gt;Join The Discord&lt;/h3&gt; 
+&lt;p&gt;&lt;a href=&quot;https://discord.gg/VsC7XS5vgA&quot;&gt;&lt;img src=&quot;https://discordapp.com/api/guilds/1173717737017716777/widget.png?style=banner1&quot; alt=&quot;Discord&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;h3&gt;YT Guide&lt;/h3&gt; 
+&lt;h4&gt;&lt;a href=&quot;https://youtu.be/j5_eEBWGHFw&quot;&gt;How to Remove ALL Windows AI Features&lt;/a&gt;&lt;/h4&gt; 
+&lt;h3&gt;Trophies&lt;/h3&gt; 
+&lt;p align=&quot;left&quot;&gt; &lt;a href=&quot;https://www.star-history.com/zoicware/removewindowsai&quot;&gt; 
+  &lt;picture&gt;
+   &lt;source media=&quot;(prefers-color-scheme: dark)&quot; srcset=&quot;https://api.star-history.com/badge?repo=zoicware/RemoveWindowsAI&amp;amp;type=rank&amp;amp;theme=dark&quot; /&gt;
+   &lt;source media=&quot;(prefers-color-scheme: light)&quot; srcset=&quot;https://api.star-history.com/badge?repo=zoicware/RemoveWindowsAI&amp;amp;type=rank&quot; /&gt;
+   &lt;img alt=&quot;Star History Rank&quot; src=&quot;https://api.star-history.com/badge?repo=zoicware/RemoveWindowsAI&amp;amp;type=rank&quot; /&gt;
+  &lt;/picture&gt; 
+  &lt;picture&gt;
+   &lt;source media=&quot;(prefers-color-scheme: dark)&quot; srcset=&quot;https://api.star-history.com/badge?repo=zoicware/RemoveWindowsAI&amp;amp;type=trending&amp;amp;theme=dark&quot; /&gt;
+   &lt;source media=&quot;(prefers-color-scheme: light)&quot; srcset=&quot;https://api.star-history.com/badge?repo=zoicware/RemoveWindowsAI&amp;amp;type=trending&quot; /&gt;
+   &lt;img alt=&quot;GitHub Trending Repository of the Day&quot; src=&quot;https://api.star-history.com/badge?repo=zoicware/RemoveWindowsAI&amp;amp;type=trending&quot; /&gt;
+  &lt;/picture&gt; &lt;/a&gt; &lt;/p&gt; 
+&lt;p&gt;&lt;a href=&quot;https://trendshift.io/repositories/17852?utm_source=trendshift-badge&amp;amp;utm_medium=badge&amp;amp;utm_campaign=badge-trendshift-17852&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;&lt;img src=&quot;https://trendshift.io/api/badge/trendshift/repositories/17852/yearly?language=PowerShell&quot; alt=&quot;zoicware%2FRemoveWindowsAI | Trendshift&quot; width=&quot;250&quot; height=&quot;55&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;img src=&quot;https://img.shields.io/badge/%23_11-Top%20100%20PowerShell%20Repos-gold?style=for-the-badge&amp;amp;logo=powershell&amp;amp;logoColor=white&quot; alt=&quot;Top 100 PowerShell Repos - #11&quot; /&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/ed1fe3fec0e8c7f1c7ccd6a09b95aefbf28846ce1b9d4ad910fe5a5387312a96/zoicware/RemoveWindowsAI" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>microsoft/CSS-Exchange</title>
+      <link>https://github.com/microsoft/CSS-Exchange</link>
+      <description>&lt;p&gt;Exchange Server support tools and scripts&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;Exchange Server Support Scripts&lt;/h1&gt; 
+&lt;p&gt;&lt;a href=&quot;https://dev.azure.com/CSS-Exchange-Tools/CSS%20Exchange%20Scripts/_build/latest?definitionId=7&amp;amp;branchName=release&quot;&gt;&lt;img src=&quot;https://dev.azure.com/CSS-Exchange-Tools/CSS%20Exchange%20Scripts/_apis/build/status/microsoft.CSS-Exchange?branchName=release&quot; alt=&quot;Build Status&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/microsoft/CSS-Exchange/releases/latest&quot;&gt;&lt;img src=&quot;https://img.shields.io/github/downloads/microsoft/css-exchange/total.svg?label=Downloads&amp;amp;maxAge=9999&quot; alt=&quot;Download Statistics&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;h2&gt;The Repository&lt;/h2&gt; 
+&lt;p&gt;This repository is the home of several scripts for Microsoft Exchange Server and Exchange Online. The scripts are intended for identifying and resolving a wide range of issues that impact on-premise or hybrid deployments and migrations.&lt;/p&gt; 
+&lt;p&gt;For more information, see the documentation for individual scripts:&lt;/p&gt; 
+&lt;p&gt;&lt;a href=&quot;https://microsoft.github.io/CSS-Exchange&quot;&gt;https://microsoft.github.io/CSS-Exchange&lt;/a&gt;&lt;/p&gt; 
+&lt;h2&gt;Contributing&lt;/h2&gt; 
+&lt;p&gt;This project welcomes contributions and suggestions. Most contributions require you to agree to a Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us the rights to use your contribution. For details, visit &lt;a href=&quot;https://cla.opensource.microsoft.com&quot;&gt;https://cla.opensource.microsoft.com&lt;/a&gt;.&lt;/p&gt; 
+&lt;p&gt;When you submit a pull request, a CLA bot will automatically determine whether you need to provide a CLA and decorate the PR appropriately (e.g., status check, comment). Simply follow the instructions provided by the bot. You will only need to do this once across all repos using our CLA.&lt;/p&gt; 
+&lt;p&gt;This project has adopted the &lt;a href=&quot;https://opensource.microsoft.com/codeofconduct/&quot;&gt;Microsoft Open Source Code of Conduct&lt;/a&gt;. For more information see the &lt;a href=&quot;https://opensource.microsoft.com/codeofconduct/faq/&quot;&gt;Code of Conduct FAQ&lt;/a&gt; or contact &lt;a href=&quot;mailto:opencode@microsoft.com&quot;&gt;opencode@microsoft.com&lt;/a&gt; with any additional questions or comments.&lt;/p&gt; 
+&lt;p&gt;For more details on contributing, please see &lt;a href=&quot;https://raw.githubusercontent.com/microsoft/CSS-Exchange/main/CONTRIBUTING.md&quot;&gt;CONTRIBUTING&lt;/a&gt;.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/a0f8b5383feec3c1d80f59f87e3ce91947f0a0579d2018e3d22990cbd60e5ae6/microsoft/CSS-Exchange" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>actions/runner-images</title>
+      <link>https://github.com/actions/runner-images</link>
+      <description>&lt;p&gt;GitHub Actions runner images&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;GitHub Actions Runner Images&lt;/h1&gt; 
+&lt;p&gt;&lt;strong&gt;Table of Contents&lt;/strong&gt;&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/actions/runner-images/main/#about&quot;&gt;About&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/actions/runner-images/main/#available-images&quot;&gt;Available Images&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/actions/runner-images/main/#announcements&quot;&gt;Announcements&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/actions/runner-images/main/#image-definitions&quot;&gt;Image Definitions&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/actions/runner-images/main/#image-releases&quot;&gt;Image Releases&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/actions/runner-images/main/#software-and-image-support&quot;&gt;Software and Image Support&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/actions/runner-images/main/#how-to-interact-with-the-repo&quot;&gt;How to Interact with the Repo&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/actions/runner-images/main/#faqs&quot;&gt;FAQs&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;About&lt;/h2&gt; 
+&lt;p&gt;This repository contains the source code used to create the VM images for &lt;a href=&quot;https://docs.github.com/en/actions/using-github-hosted-runners/about-github-hosted-runners&quot;&gt;GitHub-hosted runners&lt;/a&gt; used for Actions, as well as for &lt;a href=&quot;https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/hosted?view=azure-devops#use-a-microsoft-hosted-agent&quot;&gt;Microsoft-hosted agents&lt;/a&gt; used for Azure Pipelines. To build a VM machine from this repo&#39;s source, see the &lt;a href=&quot;https://raw.githubusercontent.com/actions/runner-images/main/docs/create-image-and-azure-resources.md&quot;&gt;instructions&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Available Images&lt;/h2&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Image&lt;/th&gt; 
+   &lt;th&gt;Architecture&lt;/th&gt; 
+   &lt;th&gt;YAML Label&lt;/th&gt; 
+   &lt;th&gt;Included Software&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Ubuntu 26.04&lt;br /&gt;&lt;img src=&quot;https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fhosted-runners-images-bot%2F79267492faab096d04cdd25ce7014cec%2Fraw%2Fubuntu26.json&quot; alt=&quot;Endpoint Badge&quot; /&gt;&lt;/td&gt; 
+   &lt;td&gt;x64&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;ubuntu-latest&lt;/code&gt; or &lt;code&gt;ubuntu-26.04&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/actions/runner-images/raw/main/images/ubuntu/Ubuntu2604-Readme.md&quot;&gt;ubuntu-26.04&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Ubuntu 26.04 Arm64&lt;br /&gt;&lt;img src=&quot;https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fhosted-runners-images-bot%2F79267492faab096d04cdd25ce7014cec%2Fraw%2Fubuntu26-arm64.json&quot; alt=&quot;Endpoint Badge&quot; /&gt;&lt;/td&gt; 
+   &lt;td&gt;arm64&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;ubuntu-26.04-arm&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/actions/runner-images/raw/main/images/ubuntu/Ubuntu2604-Arm64-Readme.md&quot;&gt;ubuntu-26.04-arm64&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Ubuntu 24.04&lt;br /&gt;&lt;img src=&quot;https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fhosted-runners-images-bot%2F79267492faab096d04cdd25ce7014cec%2Fraw%2Fubuntu24.json&quot; alt=&quot;Endpoint Badge&quot; /&gt;&lt;/td&gt; 
+   &lt;td&gt;x64&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;ubuntu-24.04&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/actions/runner-images/raw/main/images/ubuntu/Ubuntu2404-Readme.md&quot;&gt;ubuntu-24.04&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Ubuntu 24.04 Arm64&lt;br /&gt;&lt;img src=&quot;https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fhosted-runners-images-bot%2F79267492faab096d04cdd25ce7014cec%2Fraw%2Fubuntu24-arm64.json&quot; alt=&quot;Endpoint Badge&quot; /&gt;&lt;/td&gt; 
+   &lt;td&gt;arm64&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;ubuntu-24.04-arm&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/actions/runner-images/raw/main/images/ubuntu/Ubuntu2404-Arm64-Readme.md&quot;&gt;ubuntu-24.04-arm64&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Ubuntu 22.04&lt;br /&gt;&lt;img src=&quot;https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fhosted-runners-images-bot%2F79267492faab096d04cdd25ce7014cec%2Fraw%2Fubuntu22.json&quot; alt=&quot;Endpoint Badge&quot; /&gt;&lt;/td&gt; 
+   &lt;td&gt;x64&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;ubuntu-22.04&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/actions/runner-images/raw/main/images/ubuntu/Ubuntu2204-Readme.md&quot;&gt;ubuntu-22.04&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Ubuntu 22.04 Arm64&lt;br /&gt;&lt;img src=&quot;https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fhosted-runners-images-bot%2F79267492faab096d04cdd25ce7014cec%2Fraw%2Fubuntu22-arm64.json&quot; alt=&quot;Endpoint Badge&quot; /&gt;&lt;/td&gt; 
+   &lt;td&gt;arm64&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;ubuntu-22.04-arm&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/actions/runner-images/raw/main/images/ubuntu/Ubuntu2204-Arm64-Readme.md&quot;&gt;ubuntu-22.04-arm64&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Ubuntu Slim&lt;br /&gt;&lt;img src=&quot;https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fhosted-runners-images-bot%2F79267492faab096d04cdd25ce7014cec%2Fraw%2Fubuntu-slim.json&quot; alt=&quot;Endpoint Badge&quot; /&gt;&lt;/td&gt; 
+   &lt;td&gt;x64&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;ubuntu-slim&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/actions/runner-images/raw/main/images/ubuntu-slim/ubuntu-slim-Readme.md&quot;&gt;ubuntu-slim&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Xcode 27&lt;br /&gt;&lt;img src=&quot;https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fhosted-runners-images-bot%2F79267492faab096d04cdd25ce7014cec%2Fraw%2Fxcode-27-arm64.json&quot; alt=&quot;Endpoint Badge&quot; /&gt;&lt;/td&gt; 
+   &lt;td&gt;arm64&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;xcode-27&lt;/code&gt; or &lt;code&gt;xcode-27-xlarge&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/actions/runner-images/raw/main/images/macos/xcode-27-arm64-Readme.md&quot;&gt;xcode-27&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;macOS 26&lt;br /&gt;&lt;img src=&quot;https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fhosted-runners-images-bot%2F79267492faab096d04cdd25ce7014cec%2Fraw%2Fmacos-26.json&quot; alt=&quot;Endpoint Badge&quot; /&gt;&lt;/td&gt; 
+   &lt;td&gt;x64&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;macos-latest-large&lt;/code&gt;, &lt;code&gt;macos-26-intel&lt;/code&gt;, &lt;code&gt;macos-26-large&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/actions/runner-images/raw/main/images/macos/macos-26-Readme.md&quot;&gt;macOS-26&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;macOS 26 Arm64&lt;br /&gt;&lt;img src=&quot;https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fhosted-runners-images-bot%2F79267492faab096d04cdd25ce7014cec%2Fraw%2Fmacos-26-arm64.json&quot; alt=&quot;Endpoint Badge&quot; /&gt;&lt;/td&gt; 
+   &lt;td&gt;arm64&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;macos-latest&lt;/code&gt;, &lt;code&gt;macos-26&lt;/code&gt; or &lt;code&gt;macos-26-xlarge&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/actions/runner-images/raw/main/images/macos/macos-26-arm64-Readme.md&quot;&gt;macOS-26-arm64&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;macOS 15&lt;br /&gt;&lt;img src=&quot;https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fhosted-runners-images-bot%2F79267492faab096d04cdd25ce7014cec%2Fraw%2Fmacos-15.json&quot; alt=&quot;Endpoint Badge&quot; /&gt;&lt;/td&gt; 
+   &lt;td&gt;x64&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;macos-15-large&lt;/code&gt;, or &lt;code&gt;macos-15-intel&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/actions/runner-images/raw/main/images/macos/macos-15-Readme.md&quot;&gt;macOS-15&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;macOS 15 Arm64&lt;br /&gt;&lt;img src=&quot;https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fhosted-runners-images-bot%2F79267492faab096d04cdd25ce7014cec%2Fraw%2Fmacos-15-arm64.json&quot; alt=&quot;Endpoint Badge&quot; /&gt;&lt;/td&gt; 
+   &lt;td&gt;arm64&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;macos-15&lt;/code&gt;, or &lt;code&gt;macos-15-xlarge&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/actions/runner-images/raw/main/images/macos/macos-15-arm64-Readme.md&quot;&gt;macOS-15-arm64&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Windows Server 2025&lt;br /&gt;&lt;img src=&quot;https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fhosted-runners-images-bot%2F79267492faab096d04cdd25ce7014cec%2Fraw%2Fwin25-vs2026.json&quot; alt=&quot;Endpoint Badge&quot; /&gt;&lt;/td&gt; 
+   &lt;td&gt;x64&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;windows-latest&lt;/code&gt;, &lt;code&gt;windows-2025&lt;/code&gt;, or &lt;code&gt;windows-2025-vs2026&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/actions/runner-images/raw/main/images/windows/Windows2025-VS2026-Readme.md&quot;&gt;windows-2025-vs2026&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Windows Server 2022&lt;br /&gt;&lt;img src=&quot;https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fhosted-runners-images-bot%2F79267492faab096d04cdd25ce7014cec%2Fraw%2Fwin22.json&quot; alt=&quot;Endpoint Badge&quot; /&gt;&lt;/td&gt; 
+   &lt;td&gt;x64&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;windows-2022&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/actions/runner-images/raw/main/images/windows/Windows2022-Readme.md&quot;&gt;windows-2022&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Windows 11 Arm64 with Visual Studio 2026&lt;br /&gt;&lt;img src=&quot;https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fhosted-runners-images-bot%2F79267492faab096d04cdd25ce7014cec%2Fraw%2Fwin11-vs2026-arm64.json&quot; alt=&quot;Endpoint Badge&quot; /&gt;&lt;/td&gt; 
+   &lt;td&gt;arm64&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;windows-11-arm&lt;/code&gt; or &lt;code&gt;windows-11-vs2026-arm&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://github.com/actions/runner-images/raw/main/images/windows/Windows11-VS2026-Arm64-Readme.md&quot;&gt;windows-11-vs2026-arm64&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;h3&gt;Label scheme&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;In general the &lt;code&gt;-latest&lt;/code&gt; label is used for the latest OS image version that is GA.&lt;/li&gt; 
+ &lt;li&gt;Before moving the &lt;code&gt;-latest&lt;/code&gt; label to a new OS version we will announce the change and give sufficient lead time for users to update their workflows.&lt;/li&gt; 
+ &lt;li&gt;The &lt;code&gt;-xlarge&lt;/code&gt; and &lt;code&gt;-large&lt;/code&gt; suffixes are unique to macOS images and are only available for GitHub Actions. Learn more about &lt;a href=&quot;https://docs.github.com/en/actions/reference/runners/larger-runners#available-macos-larger-runners-and-labels&quot;&gt;GitHub Actions larger runners&lt;/a&gt;.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Announcements&lt;/h2&gt; 
+&lt;p&gt;See notable upcoming changes by viewing issues with the &lt;a href=&quot;https://github.com/actions/runner-images/labels/Announcement&quot;&gt;Announcement&lt;/a&gt; label.&lt;/p&gt; 
+&lt;h2&gt;Image Definitions&lt;/h2&gt; 
+&lt;h3&gt;Beta&lt;/h3&gt; 
+&lt;p&gt;The purpose of a Beta is to collect feedback on an image before it is released to GA. The goal of a Beta is to identify and fix any potential issues that exist on that image. Images are updated on a weekly cadence. Any workflows that run on a beta image do not fall under the customer &lt;a href=&quot;https://github.com/customer-terms/github-online-services-sla&quot;&gt;SLA&lt;/a&gt; in place for Actions. Customers choosing to use Beta images are encouraged to provide feedback in the runner-images repo by creating an issue. A Beta may take on different availability, i.e. public vs private.&lt;/p&gt; 
+&lt;h3&gt;GA&lt;/h3&gt; 
+&lt;p&gt;A GA (General Availability) image has been through a Beta period and is deemed ready for general use. Images are updated on a weekly cadence. In order to be moved to GA the image must meet the following criteria:&lt;/p&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;Has been through a Beta period (public or private)&lt;/li&gt; 
+ &lt;li&gt;Most major software we install on the image has a compatible version for the underlying OS and&lt;/li&gt; 
+ &lt;li&gt;All major bugs reported during the Beta period have been addressed.&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;p&gt;This image type falls under the customer &lt;a href=&quot;https://github.com/customer-terms/github-online-services-sla&quot;&gt;SLA&lt;/a&gt; for actions. GA images are eventually deprecated according to our guidelines as we only support the latest 2 versions of an OS.&lt;/p&gt; 
+&lt;h4&gt;Latest Migration Process&lt;/h4&gt; 
+&lt;p&gt;GitHub Actions and Azure DevOps use the &lt;code&gt;-latest&lt;/code&gt; YAML label (ex: &lt;code&gt;ubuntu-latest&lt;/code&gt;, &lt;code&gt;windows-latest&lt;/code&gt;, and &lt;code&gt;macos-latest&lt;/code&gt;). These labels point towards the newest stable OS version available.&lt;/p&gt; 
+&lt;p&gt;The &lt;code&gt;-latest&lt;/code&gt; migration process is gradual and happens over 1-2 months in order to allow customers to adapt their workflows to the newest OS version. During this process, any workflow using the &lt;code&gt;-latest&lt;/code&gt; label, may see changes in the OS version in their workflows or pipelines. To avoid unwanted migration, users can specify a specific OS version in the yaml file (ex: macos-15, windows-2022, ubuntu-22.04).&lt;/p&gt; 
+&lt;h2&gt;Image Releases&lt;/h2&gt; 
+&lt;p&gt;&lt;em&gt;How to best follow along with changes&lt;/em&gt;&lt;/p&gt; 
+&lt;ol&gt; 
+ &lt;li&gt; &lt;p&gt;Find the latest releases for this repository &lt;a href=&quot;https://github.com/actions/runner-images/releases&quot;&gt;here&lt;/a&gt;.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;Subscribe to the releases coming out of this repository, instructions &lt;a href=&quot;https://docs.github.com/en/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/configuring-notifications#configuring-your-watch-settings-for-an-individual-repository&quot;&gt;here&lt;/a&gt;.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;Upcoming changes: A pre-release is created when the deployment of an image has started. As soon as the deployment is finished, the pre-release is converted to a release. If you have subscribed to releases, you will get notified of pre-releases as well.&lt;/p&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;You can also track upcoming changes using the &lt;a href=&quot;https://github.com/actions/runner-images/labels/awaiting-deployment&quot;&gt;awaiting-deployment&lt;/a&gt; label.&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;For high impact changes, we will post these in advance to the GitHub Changelog on our &lt;a href=&quot;https://github.blog/changelog/&quot;&gt;blog&lt;/a&gt; and on &lt;a href=&quot;https://x.com/GHchangelog&quot;&gt;X&lt;/a&gt;.&lt;/p&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;Ex: breaking changes, GA or deprecation of images&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;p&gt;&lt;em&gt;Cadence&lt;/em&gt;&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;We typically deploy weekly updates to the software on the runner images.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Software and Image Support&lt;/h2&gt; 
+&lt;h3&gt;Support Policy&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt; &lt;p&gt;Tools and versions will typically be removed 6 months after they are deprecated or have reached end-of-life&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;We support (at maximum) 2 GA images and 1 beta image at a time. We begin the deprecation process of the oldest image label once the newest OS image label has been released to GA.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;The images generally contain the latest versions of packages installed except for Ubuntu LTS where we mostly rely on the Canonical-provided repositories.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;Popular tools can have several versions installed side-by-side with the following strategy:&lt;/p&gt; &lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Tool name&lt;/th&gt; 
+   &lt;th&gt;Installation strategy&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Docker images&lt;/td&gt; 
+   &lt;td&gt;not more than 3 latest LTS OS\tool versions. New images or new versions of current images are added using the standard tool request process&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Java&lt;/td&gt; 
+   &lt;td&gt;all LTS versions&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Node.js&lt;/td&gt; 
+   &lt;td&gt;3 latest LTS versions&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Go&lt;/td&gt; 
+   &lt;td&gt;3 latest minor versions&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Python &lt;br /&gt; Ruby&lt;/td&gt; 
+   &lt;td&gt;5 most popular &lt;code&gt;major.minor&lt;/code&gt; versions&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;PyPy&lt;/td&gt; 
+   &lt;td&gt;3 most popular &lt;code&gt;major.minor&lt;/code&gt; versions&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;.NET Core&lt;/td&gt; 
+   &lt;td&gt;2 latest LTS versions and 1 latest version. For each feature version only latest patch is installed. Note for &lt;a href=&quot;https://raw.githubusercontent.com/actions/runner-images/main/docs/dotnet-ubuntu.md&quot;&gt;Ubuntu images see details.&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;GCC &lt;br /&gt; GNU Fortran &lt;br /&gt; Clang &lt;br /&gt; GNU C++&lt;/td&gt; 
+   &lt;td&gt;3 latest major versions&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Android NDK&lt;/td&gt; 
+   &lt;td&gt;1 latest non-LTS, 2 latest LTS versions&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Xcode&lt;/td&gt; 
+   &lt;td&gt;- only one major version of Xcode will be supported per macOS version &lt;br /&gt; - all minor versions of the supported major version will be available &lt;br /&gt; - beta and RC versions will be provided &quot;as-is&quot; in the latest available macOS image only no matter of beta/GA status of the image &lt;br /&gt; - when a new patch version is released, the previous patch version will be replaced&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Xcode Platforms&lt;/td&gt; 
+   &lt;td&gt;- only three major.minor versions of platform tools and simulator runtimes will be available for installed Xcode, including beta/RC versions&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;h3&gt;Package managers usage&lt;/h3&gt; 
+&lt;p&gt;We use third-party package managers to install software during the image generation process. The table below lists the package managers and the software installed.&lt;/p&gt; 
+&lt;div class=&quot;markdown-alert markdown-alert-note&quot;&gt;
+ &lt;p class=&quot;markdown-alert-title&quot;&gt;
+  &lt;svg class=&quot;octicon octicon-info mr-2&quot; viewbox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;
+   &lt;path d=&quot;M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z&quot;&gt;&lt;/path&gt;
+  &lt;/svg&gt;Note&lt;/p&gt;
+ &lt;p&gt;Third-party repositories are re-evaluated every year to identify if they are still useful and secure.&lt;/p&gt; 
+&lt;/div&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th style=&quot;text-align:left&quot;&gt;Operating system&lt;/th&gt; 
+   &lt;th style=&quot;text-align:center&quot;&gt;Package manager&lt;/th&gt; 
+   &lt;th style=&quot;text-align:right&quot;&gt;Third-party repos and packages&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td style=&quot;text-align:left&quot;&gt;Ubuntu&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;a href=&quot;https://wiki.debian.org/Apt&quot;&gt;APT&lt;/a&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:right&quot;&gt;&lt;a href=&quot;https://download.docker.com/linux/ubuntu&quot;&gt;docker&lt;/a&gt; &lt;br /&gt; &lt;a href=&quot;https://packages.adoptium.net/artifactory/deb/&quot;&gt;Eclipse-Temurin (Adoptium)&lt;/a&gt; &lt;br /&gt; &lt;a href=&quot;https://packages.erlang-solutions.com/ubuntu&quot;&gt;Erlang&lt;/a&gt; &lt;br /&gt; &lt;a href=&quot;https://ppa.launchpad.net/mozillateam/ppa/ubuntu&quot;&gt;Firefox&lt;/a&gt; &lt;br /&gt; &lt;a href=&quot;https://packagecloud.io/install/repositories/github/git-lfs&quot;&gt;git-lfs&lt;/a&gt; &lt;br /&gt; &lt;a href=&quot;https://launchpad.net/~git-core/+archive/ubuntu/ppa&quot;&gt;git&lt;/a&gt; &lt;br /&gt; &lt;a href=&quot;https://packages.cloud.google.com/apt&quot;&gt;Google Cloud CLI&lt;/a&gt; &lt;br /&gt; &lt;a href=&quot;https://cli-assets.heroku.com/channels/stable/apt&quot;&gt;Heroku&lt;/a&gt; &lt;br /&gt; &lt;a href=&quot;https://dl.hhvm.com/ubuntu&quot;&gt;HHvm&lt;/a&gt; &lt;br /&gt; &lt;a href=&quot;https://repo.mongodb.org/apt/ubuntu&quot;&gt;MongoDB&lt;/a&gt; &lt;br /&gt; &lt;a href=&quot;https://download.mono-project.com/repo/ubuntu&quot;&gt;Mono&lt;/a&gt; &lt;br /&gt; &lt;a href=&quot;https://packages.microsoft.com/repos/edge&quot;&gt;MS Edge&lt;/a&gt; &lt;br /&gt; &lt;a href=&quot;https://apt.postgresql.org/pub/repos/apt/&quot;&gt;PostgreSQL&lt;/a&gt; &lt;br /&gt; &lt;a href=&quot;https://cloud.r-project.org/bin/linux/ubuntu&quot;&gt;R&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td style=&quot;text-align:left&quot;&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;a href=&quot;https://pypa.github.io/pipx&quot;&gt;pipx&lt;/a&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:right&quot;&gt;ansible-core &lt;br /&gt;yamllint&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td style=&quot;text-align:left&quot;&gt;Windows&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;a href=&quot;https://chocolatey.org&quot;&gt;Chocolatey&lt;/a&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:right&quot;&gt;No third-party repos installed&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td style=&quot;text-align:left&quot;&gt;macOS&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;a href=&quot;https://brew.sh&quot;&gt;Homebrew&lt;/a&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:right&quot;&gt;&lt;a href=&quot;https://github.com/aws/homebrew-tap&quot;&gt;aws-cli v2&lt;/a&gt; &lt;br /&gt; &lt;a href=&quot;https://github.com/Azure/homebrew-bicep&quot;&gt;azure/bicep&lt;/a&gt; &lt;br /&gt; &lt;a href=&quot;https://github.com/mongodb/homebrew-brew&quot;&gt;mongodb/brew&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td style=&quot;text-align:left&quot;&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:center&quot;&gt;&lt;a href=&quot;https://pypa.github.io/pipx/&quot;&gt;pipx&lt;/a&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:right&quot;&gt;yamllint&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;h3&gt;Image Deprecation Policy&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Images begin the deprecation process of the oldest image label once a new GA OS version has been released.&lt;/li&gt; 
+ &lt;li&gt;Deprecation process begins with an announcement that sets a date for deprecation.&lt;/li&gt; 
+ &lt;li&gt;As it gets closer to the date, GitHub begins doing scheduled brownouts of the image.&lt;/li&gt; 
+ &lt;li&gt;During this time there will be an Announcement pinned in the repo to remind users of the deprecation.&lt;/li&gt; 
+ &lt;li&gt;Finally, GitHub will deprecate the image and it will no longer be available.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h3&gt;Preinstallation Policy&lt;/h3&gt; 
+&lt;p&gt;In general, these are the guidelines we follow when deciding what to pre-install on our images:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Popularity: widely-used tools and ecosystems will be given priority.&lt;/li&gt; 
+ &lt;li&gt;Latest Technology: recent versions of tools will be given priority.&lt;/li&gt; 
+ &lt;li&gt;Deprecation: end-of-life tools and versions will not be added.&lt;/li&gt; 
+ &lt;li&gt;Licensing: MIT, Apache, or GNU licenses are allowed.&lt;/li&gt; 
+ &lt;li&gt;Time &amp;amp; Space on the Image: we will evaluate how much time is saved and how much space is used by having the tool pre-installed.&lt;/li&gt; 
+ &lt;li&gt;Support: If a tool requires the support of more than one version, we will consider the cost of this maintenance.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h3&gt;Default Version Update Policy&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;In general, once a new version is installed on the image, we announce the default version update 2 weeks prior to deploying it.&lt;/li&gt; 
+ &lt;li&gt;For potentially dangerous updates, we may extend the timeline up to 1 month between the announcement and deployment.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;How to Interact with the Repo&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;strong&gt;Issues&lt;/strong&gt;: To file a bug report, or request tools to be added/updated, please &lt;a href=&quot;https://github.com/actions/runner-images/issues/new/choose&quot;&gt;open an issue using the appropriate template&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;Discussions&lt;/strong&gt;: If you want to share your thoughts about image configuration, installed software, or bring a new idea, please create a &lt;a href=&quot;https://github.com/orgs/community/discussions/new?category=actions&quot;&gt;new discussion&lt;/a&gt;. Before making a new discussion, please make sure no similar topics were created earlier in the &lt;a href=&quot;https://github.com/orgs/community/discussions/categories/actions&quot;&gt;actions category&lt;/a&gt;.&lt;/li&gt; 
+ &lt;li&gt;For general questions about using the runner images or writing your Actions workflow, please open requests in the &lt;a href=&quot;https://github.com/orgs/community/discussions/categories/actions&quot;&gt;GitHub Community discussion Actions category&lt;/a&gt;.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;FAQs&lt;/h2&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;&lt;b&gt;&lt;i&gt;What images are available for GitHub Actions and Azure DevOps?&lt;/i&gt;&lt;/b&gt;&lt;/summary&gt; 
+ &lt;p&gt;The availability of images for GitHub Actions and Azure DevOps is the same. However, deprecation policies may differ. See documentation for more details:&lt;/p&gt; 
+ &lt;ul&gt; 
+  &lt;li&gt;&lt;a href=&quot;https://docs.github.com/en/free-pro-team@latest/actions/reference/specifications-for-github-hosted-runners#supported-runners-and-hardware-resources&quot;&gt;GitHub Actions&lt;/a&gt;&lt;/li&gt; 
+  &lt;li&gt;&lt;a href=&quot;https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/hosted?view=azure-devops&amp;amp;tabs=yaml#software&quot;&gt;Azure DevOps&lt;/a&gt;&lt;/li&gt; 
+ &lt;/ul&gt; 
+&lt;/details&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;&lt;b&gt;&lt;i&gt;What image version is used in my build?&lt;/i&gt;&lt;/b&gt;&lt;/summary&gt; 
+ &lt;p&gt;Usually, image deployment takes 2-3 days, and documentation in the &lt;code&gt;main&lt;/code&gt; branch is only updated when deployment is finished. To find out which image version and what software versions are used in a specific build, see &lt;code&gt;Set up job&lt;/code&gt; (GitHub Actions) or &lt;code&gt;Initialize job&lt;/code&gt; (Azure DevOps) step log. &lt;img width=&quot;1440&quot; alt=&quot;actions-runner-image&quot; src=&quot;https://github.com/actions/runner-images/assets/88318005/922a8bf5-3e4d-4265-9527-b3b51e6bf9c8&quot; /&gt;&lt;/p&gt; 
+&lt;/details&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;&lt;b&gt;&lt;i&gt;Looking for other Linux distributions?&lt;/i&gt;&lt;/b&gt;&lt;/summary&gt; 
+ &lt;p&gt;We do not plan to offer other Linux distributions. We recommend using Docker if you&#39;d like to build using other distributions with the hosted runner images. Alternatively, you can leverage &lt;a href=&quot;https://help.github.com/en/actions/hosting-your-own-runners&quot;&gt;self-hosted runners&lt;/a&gt; and fully customize your VM image to your needs.&lt;/p&gt; 
+&lt;/details&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;&lt;b&gt;&lt;i&gt;How do I contribute to the macOS source?&lt;/i&gt;&lt;/b&gt;&lt;/summary&gt; 
+ &lt;p&gt;macOS source lives in this repository and is available for everyone. However, macOS image-generation CI doesn&#39;t support external contributions yet so we are not able to accept pull-requests for now.&lt;/p&gt; 
+ &lt;p&gt;We are in the process of preparing macOS CI to accept contributions. Until then, we appreciate your patience and ask you to continue to make tool requests by filing issues.&lt;/p&gt; 
+&lt;/details&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;&lt;b&gt;&lt;i&gt;How does GitHub determine what tools are installed on the images?&lt;/i&gt;&lt;/b&gt;&lt;/summary&gt; 
+ &lt;p&gt;For some tools, we always install the latest at the time of the deployment; for others, we pin the tool to specific version(s). For more details please see the &lt;a href=&quot;https://raw.githubusercontent.com/actions/runner-images/main/#preinstallation-policy&quot;&gt;Preinstallation Policy&lt;/a&gt;&lt;/p&gt; 
+&lt;/details&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;&lt;b&gt;&lt;i&gt;How do I request that a new tool be pre-installed on the image?&lt;/i&gt;&lt;/b&gt;&lt;/summary&gt; Please create an issue and get an approval from us to add this tool to the image before creating the pull request. 
+&lt;/details&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;&lt;b&gt;&lt;i&gt;What branch should I use to build custom image?&lt;/i&gt;&lt;/b&gt;&lt;/summary&gt; We strongly encourage customers to build their own images using the main branch. This repository contains multiple branches and releases that serve as document milestones to reflect what software is installed in the images at certain point of time. Current builds are not idempotent and if one tries to build a runner image using the specific tag it is not guaranteed that the build will succeed. 
+&lt;/details&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/6b2ab116ff7557b16d58a95fa1a073eaf3a1ba7b1f63c7f26d0a9387a49030e6/actions/runner-images" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>KopterBuzz/NOMNOM</title>
+      <link>https://github.com/KopterBuzz/NOMNOM</link>
+      <description>&lt;p&gt;Package Registry for Nuclear Option Mod Manager Applications&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;NOMNOM - Nuclear Option Managed &amp;amp; Neatly Organised Manifest&lt;/h1&gt; 
+&lt;p&gt;NOMNOM is a self-updating package manifest registry that Mod Manager Applications can use to source Nuclear Option Mod Packages.&lt;/p&gt; 
+&lt;p&gt;NOMNOM can also register mod dependencies, incompatibilities, and add-ons to other Mods such as Voice Packs etc.&lt;/p&gt; 
+&lt;h3&gt;DISCLAIMER&lt;/h3&gt; 
+&lt;p&gt;NOMNOM is a Community Project, and is not affiliated with Shockfront Studios, the developer of Nuclear Option.&lt;/p&gt; 
+&lt;h3&gt;Current known Mod Manager Projects that use NOMNOM:&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/Combat787/NuclearOptionModManager/&quot;&gt;NOMM - Nuclear Option Mod Manager&lt;/a&gt; - &lt;a href=&quot;https://github.com/Combat787/NuclearOptionModManager/releases/latest&quot;&gt;DOWNLOAD&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h3&gt;How to Add your Nuclear Option Mod to NOMNOM&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;You must Understand and Comply with the &lt;a href=&quot;https://raw.githubusercontent.com/KopterBuzz/NOMNOM/main/README.md#mod-submission-acceptance-policy&quot;&gt;Mod Submission Acceptance Policy&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;To create a new submission for registering a new Mod on NOMNOM, follow &lt;a href=&quot;https://raw.githubusercontent.com/KopterBuzz/NOMNOM/main/Docs/SCHEMA.md#how-to-contribute-mod-manifests&quot;&gt;these instructions.&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h3&gt;Mod Submission Acceptance Policy:&lt;/h3&gt; 
+&lt;h4&gt;1. Source Code Availability and AI Assistance Declaration Mandate&lt;/h4&gt; 
+&lt;p&gt;1.1 Source Code Availability&lt;/p&gt; 
+&lt;p&gt;If your Mod contains custom DLL or Executable Files, those DLL or Executable Files Must Be Open-Source or Source-Available and the Source Code must not contain any obfuscation. Submission requests that do not comply will be denied.&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Clarifications: 
+  &lt;ul&gt; 
+   &lt;li&gt;If your mod is an AddOn, e.g. a Blueprinter Aircraft Mod, or a Voice Pack, or similar AND Does Not contain any Custom DLL or Executable Files, there is no cause for concern.&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;1.2 AI Assistance Declaration&lt;/p&gt; 
+&lt;p&gt;If your Mod was created with substantial AI Assistance, it must be declared for transparency.&lt;/p&gt; 
+&lt;p&gt;A Mod is considered AI Assisted if any of these apply:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;AI was used to generate assets such as images, models, textures, audio or similar&lt;/li&gt; 
+ &lt;li&gt;Uses agentic AI for assembly, compilation or build 
+  &lt;ul&gt; 
+   &lt;li&gt;Example: if your Mod uses 100% human made and free-to-use assets, but your AI agent sourced them autonomously and assembled them for your project, you must still declare AI Assistance was used.&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt;A significant amount of the Mod&#39;s codebase is created with generative AI.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;To update or declare the AI Assistance status of a Mod, follow &lt;a href=&quot;https://raw.githubusercontent.com/KopterBuzz/NOMNOM/main/Docs/HOWTO_UPDATE_ISAIASSISTED.md&quot;&gt;these instructions&lt;/a&gt;.&lt;/p&gt; 
+&lt;p&gt;Upon failure to self-declare AI Assistance, we uphold the right to mark any Mods AI Assisted should there be significant amount of evidence supporting the case.&lt;/p&gt; 
+&lt;p&gt;Repeated failure to self-declare AI Assistance may result in your Mods being delisted and future submissions declined.&lt;/p&gt; 
+&lt;h4&gt;2. Zero Tolerance Clauses&lt;/h4&gt; 
+&lt;p&gt;2.1&lt;/p&gt; 
+&lt;p&gt;If your Mod is found to be containing any&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Obfuscated Code&lt;/li&gt; 
+ &lt;li&gt;Malicious Code&lt;/li&gt; 
+ &lt;li&gt;Making Unwarranted Changes to the users&#39; computers&lt;/li&gt; 
+ &lt;li&gt;Purposeful Interference with Nuclear Option in any way so that it might not launch or might terminate during runtime, or any other way to degrade the user experience on purpose&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;All your submissions will be delisted and all your future submission requests will be denied. We have Zero Tolerance for any breaches.&lt;/p&gt; 
+&lt;p&gt;2.2&lt;/p&gt; 
+&lt;p&gt;If Custom DLL or Executable Files in your Mod Release(s) are found to be inconsistent with the Source Code (e.g. containing additional code that is not present in the Available Source Code for the Open-Sourced DLLs or Executable Files), and these inconsistencies are found to be breaching Zero Tolerance Clause 2.1, all your submissions will be delisted and all your future submission requests will be denied. We have Zero Tolerance for any breaches.&lt;/p&gt; 
+&lt;h4&gt;3. Licensing, Copyright and License Attribution&lt;/h4&gt; 
+&lt;p&gt;3.1&lt;/p&gt; 
+&lt;p&gt;If your Mod uses, adapts or contains any Third Parties&#39; Work that are under any specific licenses, you must give credit to the Original Creator or Copyright Holder of the Work, and display the Licenses under which this Work was made available. Failure to do so may result in the specific Submission(s) that breach this clause being denied, or the specific Mod(s) found to be breaching this clause to be delisted.&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Example 1: Using a 3d model of an aircraft or a vehicle that was made by someone else and released under e.g. Creative Commons License, but not crediting the author and displaying the License in the project&#39;s repository.&lt;/li&gt; 
+ &lt;li&gt;Example 2: Forking someone else&#39;s Mod project and publishing it as your own.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;3.2&lt;/p&gt; 
+&lt;p&gt;If you have been granted permission by Shockfront Studios to use in-game assets in your Mod project, you must also display proof of permission. Failure to do so may result in your submission being automatically denied.&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Example: having Assets in your Mod project that are Ripped straight from the game, for any purpose.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h4&gt;4. Other Requirements&lt;/h4&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Any Mod that would give the user an unfair advantage over other players, e.g. Manipulating aircraft spawn, flight model and physics, player funds, inventory, ammunition, fuel, automatically engaging weapons, countermeasures, automatically locking targets, making targets visible that are not in the player&#39;s Faction&#39;s database, or similar features are only passable if they only work if the HOST also runs the Mod and the HOST has enabled such features of the Mod.&lt;/li&gt; 
+ &lt;li&gt;In order for NOMNOM to automatically discover new Mod Releases for Registered Mods, they must be available as GitHub Repository Release Package. 
+  &lt;ul&gt; 
+   &lt;li&gt;If you use a different delivery method, you must submit a Pull Request to get New Releases registered. Follow &lt;a href=&quot;https://raw.githubusercontent.com/KopterBuzz/NOMNOM/main/Docs/SCHEMA.md#how-to-contribute-mod-manifests&quot;&gt;these instructions.&lt;/a&gt;&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt;By default, GitHub Repositories for your Mods must contain releases for ONLY ONE mod per Repository. Multiple mods may share a release repository when each mod&#39;s manifest configures a distinct &lt;code&gt;releaseTagPrefix&lt;/code&gt; and an exact &lt;code&gt;releaseAssetName&lt;/code&gt;. See the &lt;a href=&quot;https://raw.githubusercontent.com/KopterBuzz/NOMNOM/main/Docs/SCHEMA.md#shared-release-repository-example&quot;&gt;shared release repository example&lt;/a&gt;.&lt;/li&gt; 
+ &lt;li&gt;If Your Mod Release(s) contain multiple Release Assets, the first Release Asset on the top of the list must be the one intended for NOMNOM, unless the manifest configures &lt;code&gt;releaseAssetName&lt;/code&gt; to select the intended file explicitly. 
+  &lt;ul&gt; 
+   &lt;li&gt;The Release Asset must contain all the content for the Mod to function, with exception of dependency or extension relationships, aka other Mod(s) that Your Mod(s) rely on to function. See &lt;a href=&quot;https://raw.githubusercontent.com/KopterBuzz/NOMNOM/main/Docs/SCHEMA.md#how-to-contribute-mod-manifests&quot;&gt;Schema Documentation&lt;/a&gt; for additional details on this.&lt;/li&gt; 
+   &lt;li&gt;If your Mod consists of Multiple Files, upload the Release Asset as a Compressed Archive (e.g. zip,rar,7z)&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt;Your Mod Release(s) must have a valid tagName that follows some acceptable versioning practice that is easy to parse (e.g. 1.2.3.4 or v1.2.3.4 or v2.0 or 2.0 etc). When &lt;code&gt;releaseTagPrefix&lt;/code&gt; is configured, the part after the prefix must be a valid numeric version (e.g. &lt;code&gt;NuclearUnits-v1.2.2&lt;/code&gt; with prefix &lt;code&gt;NuclearUnits-v&lt;/code&gt;). &lt;a href=&quot;https://learn.microsoft.com/en-us/dotnet/api/system.version?view=net-10.0#remarks&quot;&gt;See this for reference.&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;Your Mod(s) must work with BepInEx 5.&lt;/li&gt; 
+&lt;/ul&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/933ec875c5a490acefd62a8b189d06fcbb3592131a1188f9773b8bb80e7a48b9/KopterBuzz/NOMNOM" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>dataplat/dbatools</title>
+      <link>https://github.com/dataplat/dbatools</link>
+      <description>&lt;p&gt;🚀 SQL Server automation and instance migrations have never been safer, faster or freer&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://dbatools.io&quot;&gt;https://dbatools.io&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;dbatools&lt;/h1&gt; 
+&lt;p&gt;&lt;a href=&quot;https://www.powershellgallery.com/packages/dbatools&quot;&gt;&lt;img src=&quot;https://img.shields.io/powershellgallery/v/dbatools&quot; alt=&quot;PowerShell Gallery&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://www.powershellgallery.com/packages/dbatools&quot;&gt;&lt;img src=&quot;https://img.shields.io/powershellgallery/dt/dbatools&quot; alt=&quot;Downloads&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/dataplat/dbatools/actions&quot;&gt;&lt;img src=&quot;https://img.shields.io/github/actions/workflow/status/dataplat/dbatools/integration-tests.yml?branch=development&quot; alt=&quot;Build Status&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/dataplat/dbatools&quot;&gt;&lt;img src=&quot;https://img.shields.io/github/stars/dataplat/dbatools?style=social&quot; alt=&quot;GitHub Stars&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;img align=&quot;left&quot; src=&quot;https://raw.githubusercontent.com/dataplat/dbatools/development/bin/dbatools.png&quot; alt=&quot;dbatools logo&quot; /&gt; 
+&lt;p&gt;&lt;strong&gt;Migrate SQL Server instances in minutes instead of days.&lt;/strong&gt; Test hundreds of backups automatically. Find that one database across 50 servers. dbatools is a PowerShell module with nearly 700 commands that replace manual SQL Server administration with powerful and fun automation.&lt;/p&gt; 
+&lt;p&gt;&lt;strong&gt;Performance at Scale:&lt;/strong&gt; Migrate terabyte databases in under an hour. Test 1000+ backups per hour. Manage 100+ SQL instances from a single console.&lt;/p&gt; 
+&lt;h2&gt;Table of Contents&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/dataplat/dbatools/development/#why-dbatools&quot;&gt;Why dbatools?&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/dataplat/dbatools/development/#quick-start&quot;&gt;Quick Start&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/dataplat/dbatools/development/#system-requirements&quot;&gt;System Requirements&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/dataplat/dbatools/development/#common-use-cases&quot;&gt;Common Use Cases&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/dataplat/dbatools/development/#installation&quot;&gt;Installation&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/dataplat/dbatools/development/#getting-help&quot;&gt;Getting Help&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/dataplat/dbatools/development/#advanced-usage&quot;&gt;Advanced Usage&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/dataplat/dbatools/development/#troubleshooting&quot;&gt;Troubleshooting&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/dataplat/dbatools/development/#community--support&quot;&gt;Community &amp;amp; Support&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/dataplat/dbatools/development/#contributing&quot;&gt;Contributing&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Why dbatools?&lt;/h2&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Traditional Methods&lt;/th&gt; 
+   &lt;th&gt;dbatools&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;SSMS:&lt;/strong&gt; Click through 50 servers manually&lt;/td&gt; 
+   &lt;td&gt;&lt;strong&gt;PowerShell:&lt;/strong&gt; Query all 50 servers in one command&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;Migration:&lt;/strong&gt; Days of planning and execution&lt;/td&gt; 
+   &lt;td&gt;&lt;strong&gt;Migration:&lt;/strong&gt; Minutes with automated best practices&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;Backup Testing:&lt;/strong&gt; Manual restores, hope for the best&lt;/td&gt; 
+   &lt;td&gt;&lt;strong&gt;Backup Testing:&lt;/strong&gt; Automated verification of all backups&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;Documentation:&lt;/strong&gt; Hours of manual collection&lt;/td&gt; 
+   &lt;td&gt;&lt;strong&gt;Documentation:&lt;/strong&gt; Instant HTML/Excel reports&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;Scripting:&lt;/strong&gt; Complex T-SQL across versions&lt;/td&gt; 
+   &lt;td&gt;&lt;strong&gt;Scripting:&lt;/strong&gt; Consistent commands for SQL 2000-2022&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;h2&gt;Quick Start&lt;/h2&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;# Check your PowerShell version (v3+ required for Windows, Core 7.4+ for Linux/macOS)
+$PSVersionTable.PSVersion
+
+# Install (Windows/Linux/macOS)
+Install-Module dbatools -Scope CurrentUser
+
+# See your databases
+Get-DbaDatabase -SqlInstance localhost
+
+# Check your backups
+Get-DbaLastBackup -SqlInstance localhost | Format-Table
+
+# Test your last backup (yes, really!)
+Test-DbaLastBackup -SqlInstance localhost
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;System Requirements&lt;/h2&gt; 
+&lt;h3&gt;SQL Server Support&lt;/h3&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Version&lt;/th&gt; 
+   &lt;th&gt;Commands Supported&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;SQL Server 2000&lt;/td&gt; 
+   &lt;td&gt;Not supported since 2.8.3, see below&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;SQL Server 2005&lt;/td&gt; 
+   &lt;td&gt;Not supported since 2.8.3, see below&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;SQL Server 2008/R2&lt;/td&gt; 
+   &lt;td&gt;93%&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;SQL Server 2012+&lt;/td&gt; 
+   &lt;td&gt;100%&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Azure SQL VM&lt;/td&gt; 
+   &lt;td&gt;As per version above&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Azure SQL Database&lt;/td&gt; 
+   &lt;td&gt;40%&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Azure SQL Managed Instance&lt;/td&gt; 
+   &lt;td&gt;60%&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Containers/Kubernetes&lt;/td&gt; 
+   &lt;td&gt;75%&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;h3&gt;SQL Server 2000 and 2005&lt;/h3&gt; 
+&lt;p&gt;dbatools 2.8.3 and later use SMO 181, which requires SQL Server 2008 or later, so &lt;code&gt;Connect-DbaInstance&lt;/code&gt; refuses older instances. &lt;strong&gt;dbatools 2.8.2 with dbatools.library 2025.12.28 is the last release that supports SQL Server 2000 and 2005.&lt;/strong&gt; For SQL Server 2000, run it from Windows PowerShell 5.1, because PowerShell 7 cannot log in to SQL Server 2000.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;Install-Module dbatools.library -RequiredVersion 2025.12.28 -Scope CurrentUser
+Install-Module dbatools -RequiredVersion 2.8.2 -Scope CurrentUser
+Import-Module dbatools.library -RequiredVersion 2025.12.28
+Import-Module dbatools -RequiredVersion 2.8.2
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Import dbatools.library first, so a newer one that is also installed does not load in its place.&lt;/p&gt; 
+&lt;h3&gt;Operating System Support&lt;/h3&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;OS&lt;/th&gt; 
+   &lt;th&gt;Commands Supported&lt;/th&gt; 
+   &lt;th&gt;PowerShell Required&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Windows 7/8/10/11&lt;/td&gt; 
+   &lt;td&gt;100%&lt;/td&gt; 
+   &lt;td&gt;v3+&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Windows Server 2008 R2+&lt;/td&gt; 
+   &lt;td&gt;100%&lt;/td&gt; 
+   &lt;td&gt;v3+&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Linux (Intel/ARM64)&lt;/td&gt; 
+   &lt;td&gt;78%&lt;/td&gt; 
+   &lt;td&gt;Core 7.4.0+&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;macOS (Intel/M1)&lt;/td&gt; 
+   &lt;td&gt;78%&lt;/td&gt; 
+   &lt;td&gt;Core 7.4.0+&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;p&gt;💡 &lt;strong&gt;Note:&lt;/strong&gt; Commands requiring SQL WMI or &lt;code&gt;-ComputerName&lt;/code&gt; parameter typically don&#39;t work on Linux/macOS.&lt;/p&gt; 
+&lt;h3&gt;Network Requirements&lt;/h3&gt; 
+&lt;p&gt;For remote SQL Server management, ensure these ports are accessible:&lt;/p&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Protocol&lt;/th&gt; 
+   &lt;th&gt;Default Port&lt;/th&gt; 
+   &lt;th&gt;Used By&lt;/th&gt; 
+   &lt;th&gt;Required For&lt;/th&gt; 
+   &lt;th&gt;Firewall Note&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;SQL Database Engine&lt;/td&gt; 
+   &lt;td&gt;1433&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;Get-DbaDatabase&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;62% of commands&lt;/td&gt; 
+   &lt;td&gt;Allow inbound on SQL Server&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;WS-Management&lt;/td&gt; 
+   &lt;td&gt;5985/5986&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;New-DbaClientAlias&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;25% of commands&lt;/td&gt; 
+   &lt;td&gt;Windows Remote Management&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;SQL WMI&lt;/td&gt; 
+   &lt;td&gt;135&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;Enable-DbaAgHadr&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;4% of commands&lt;/td&gt; 
+   &lt;td&gt;DCOM/RPC endpoint mapper&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;SMB&lt;/td&gt; 
+   &lt;td&gt;445&lt;/td&gt; 
+   &lt;td&gt;&lt;code&gt;Backup-DbaDatabase&lt;/code&gt;&lt;/td&gt; 
+   &lt;td&gt;4% of commands&lt;/td&gt; 
+   &lt;td&gt;File sharing for backups&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;p&gt;&lt;strong&gt;Firewall Tip:&lt;/strong&gt; Create a dedicated Windows Firewall rule group for dbatools management traffic.&lt;/p&gt; 
+&lt;h2&gt;Common Use Cases&lt;/h2&gt; 
+&lt;h3&gt;Backups &amp;amp; Restores&lt;/h3&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;# Backup all databases
+Get-DbaDatabase -SqlInstance sql01 | Backup-DbaDatabase
+
+# Simple restore
+Restore-DbaDatabase -SqlInstance sql01 -Path &quot;C:\temp\mydb.bak&quot;
+
+# Test ALL your backups on a different server
+Test-DbaLastBackup -SqlInstance sql01 -Destination sql02 | Out-GridView
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;Migrations&lt;/h3&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;# Migrate entire SQL instance with one command
+$params = @{
+    Source = &#39;sql01&#39;
+    Destination = &#39;sql02&#39;
+    BackupRestore = $true
+    SharedPath = &#39;\\nas\temp&#39;
+}
+Start-DbaMigration @params -Force
+
+# Copy jobs between servers
+Copy-DbaAgentJob -Source sql01 -Destination sql02
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;Monitoring &amp;amp; Health&lt;/h3&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;# Find databases without recent backups
+Get-DbaLastBackup -SqlInstance sql01 |
+    Where-Object LastFullBackup -lt (Get-Date).AddDays(-7)
+
+# Check for corruption
+Get-DbaLastGoodCheckDb -SqlInstance sql01 | Out-GridView
+
+# Monitor currently running queries
+Install-DbaWhoIsActive -SqlInstance sql01 -Database master
+Invoke-DbaWhoIsActive -SqlInstance sql01
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;Finding &amp;amp; Discovery&lt;/h3&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;# Find databases across multiple servers
+Find-DbaDatabase -SqlInstance sql01, sql02, sql03 -Pattern &quot;Production&quot;
+
+# Find stored procedures containing specific text
+Find-DbaStoredProcedure -SqlInstance sql01 -Pattern &quot;INSERT INTO Audit&quot;
+
+# Discover SQL instances on network
+Find-DbaInstance -ComputerName server01, server02
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;Installation&lt;/h2&gt; 
+&lt;h3&gt;Prerequisites&lt;/h3&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;# Check your PowerShell version
+$PSVersionTable.PSVersion
+
+# Set execution policy (one-time setup)
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+# Trust PowerShell Gallery (one-time setup)
+Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;Install Methods&lt;/h3&gt; 
+&lt;h4&gt;For Current User (Recommended)&lt;/h4&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;Install-Module dbatools -Scope CurrentUser
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h4&gt;For All Users (Requires Admin)&lt;/h4&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;Install-Module dbatools
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h4&gt;Offline Installation&lt;/h4&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;# On internet-connected machine:
+Save-Module -Name dbatools -Path C:\temp
+
+# Copy to target machine and place in:
+# - All users: C:\Program Files\WindowsPowerShell\Modules
+# - Current user: $HOME\Documents\WindowsPowerShell\Modules
+
+# Import the module after copying
+Import-Module dbatools
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;⚠️ Certificate Change Notice (v2.5.5+)&lt;/h3&gt; 
+&lt;p&gt;Starting with v2.5.5, dbatools uses Microsoft Azure Trusted Signing. When upgrading from older versions:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;Install-Module dbatools -Force -SkipPublisherCheck
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;&lt;a href=&quot;https://blog.netnerds.net/2025/08/dbatools-azure-trusted-signing/&quot;&gt;Full migration guide →&lt;/a&gt;&lt;/p&gt; 
+&lt;h2&gt;Getting Help&lt;/h2&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;# Detailed help for any command
+Get-Help Test-DbaLastBackup -Full
+
+# Find commands
+Get-Command -Module dbatools *backup*
+Find-DbaCommand -Tag Migration
+
+# Online help
+Get-Help Test-DbaLastBackup -Online
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;&lt;strong&gt;Resources:&lt;/strong&gt;&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;📚 &lt;a href=&quot;https://docs.dbatools.io&quot;&gt;Documentation&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;🔍 &lt;a href=&quot;https://dbatools.io/commands&quot;&gt;Command Reference&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;📰 &lt;a href=&quot;https://dbatools.io/blog&quot;&gt;Blog&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;💬 &lt;a href=&quot;https://dbatools.io/slack&quot;&gt;Slack Community&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Advanced Usage&lt;/h2&gt; 
+&lt;h3&gt;Authentication&lt;/h3&gt; 
+&lt;h4&gt;SQL Authentication&lt;/h4&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;$cred = Get-Credential sqladmin
+Get-DbaDatabase -SqlInstance sql01 -SqlCredential $cred
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h4&gt;Alternative Windows Credentials&lt;/h4&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;$cred = Get-Credential ad\winadmin
+Get-DbaDiskSpace -ComputerName sql01 -Credential $cred
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h4&gt;Storing Credentials Securely&lt;/h4&gt; 
+&lt;p&gt;PowerShell&#39;s &lt;code&gt;Export-CliXml&lt;/code&gt; provides a fast and secure way to store credentials to disk. The credentials are encrypted using Windows Data Protection API (DPAPI) and can only be decrypted by the same user on the same machine.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;# Save credentials to disk (one-time setup)
+Get-Credential | Export-CliXml -Path &quot;$HOME\sql-credentials.xml&quot;
+
+# Reuse saved credentials in scripts
+$cred = Import-CliXml -Path &quot;$HOME\sql-credentials.xml&quot;
+Get-DbaDatabase -SqlInstance sql01 -SqlCredential $cred
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;For more advanced credential management approaches including the Secrets Management module, see &lt;a href=&quot;https://blog.robsewell.com/blog/good-bye-import-clixml-use-the-secrets-management-module-for-your-labs-and-demos/&quot;&gt;Rob Sewell&#39;s guide&lt;/a&gt;.&lt;/p&gt; 
+&lt;h3&gt;Custom Ports&lt;/h3&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;# Using colon or comma for non-default ports
+Get-DbaDatabase -SqlInstance &#39;sql01:55559&#39;
+Get-DbaDatabase -SqlInstance &#39;sql01,55559&#39;  # Note: quotes required
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;PowerShell Transcript&lt;/h3&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;# Import module before starting transcript (PS 5.1 requirement)
+Import-Module dbatools
+Start-Transcript
+Get-DbaDatabase -SqlInstance sql01
+Stop-Transcript
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;Troubleshooting&lt;/h2&gt; 
+&lt;h3&gt;Using with Azure PowerShell (Az) or SqlServer Modules&lt;/h3&gt; 
+&lt;p&gt;If you use dbatools alongside the Az PowerShell module or Microsoft&#39;s SqlServer module in the same session, import them in this order to avoid assembly version conflicts:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;# 1. Import Az or SqlServer modules first
+Import-Module Az.Accounts
+Import-Module SqlServer
+
+# 2. Then import dbatools
+Import-Module dbatools
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;If you still experience conflicts or need to use dbatools with other modules that have assembly conflicts, use the &lt;code&gt;-ArgumentList $true&lt;/code&gt; parameter to enable conflict avoidance mode:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;Import-Module dbatools -ArgumentList $true
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;This skips loading conflicting Azure assemblies when incompatible versions are already loaded.&lt;/p&gt; 
+&lt;h3&gt;Common Issues&lt;/h3&gt; 
+&lt;p&gt;&lt;strong&gt;Issue: &quot;Could not connect to SqlInstance&quot;&lt;/strong&gt;&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;# Test connectivity
+Test-DbaConnection -SqlInstance sql01
+
+# Check if SQL Browser service is running for named instances
+Get-DbaService -ComputerName sql01 -Type Browser
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;&lt;strong&gt;Issue: &quot;Access denied&quot; errors&lt;/strong&gt;&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;# Ensure you have proper SQL permissions
+Get-DbaLogin -SqlInstance sql01 -Login $env:USERNAME
+
+# For Windows authentication issues, verify domain connectivity
+Test-ComputerSecureChannel
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;&lt;strong&gt;Issue: Module won&#39;t import&lt;/strong&gt;&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-powershell&quot;&gt;# Check execution policy
+Get-ExecutionPolicy
+
+# Force reimport if needed
+Remove-Module dbatools -Force -ErrorAction SilentlyContinue
+Import-Module dbatools -Force
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;For more troubleshooting help, visit our &lt;a href=&quot;https://dbatools.io/troubleshooting/&quot;&gt;troubleshooting guide&lt;/a&gt; or ask in &lt;a href=&quot;https://dbatools.io/slack&quot;&gt;Slack&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Community &amp;amp; Support&lt;/h2&gt; 
+&lt;p&gt;&lt;strong&gt;Get Involved:&lt;/strong&gt;&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;⭐ Star this repository&lt;/li&gt; 
+ &lt;li&gt;🐛 &lt;a href=&quot;https://github.com/dataplat/dbatools/issues&quot;&gt;Report issues&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;💡 &lt;a href=&quot;https://github.com/dataplat/dbatools/issues&quot;&gt;Request features&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;🤝 &lt;a href=&quot;https://raw.githubusercontent.com/dataplat/dbatools/development/CONTRIBUTING.md&quot;&gt;Contribute code&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;&lt;strong&gt;Community Channels:&lt;/strong&gt;&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://sqlcommunity.slack.com/messages/C1M2WEASG/&quot;&gt;#dbatools on SQL Community Slack&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://sqlcommunity.slack.com/messages/C3EJ852JD/&quot;&gt;#dbatools-dev for contributors&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://twitter.com/psdbatools&quot;&gt;Twitter/X&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;&lt;strong&gt;Stats:&lt;/strong&gt;&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;📦 7+ million downloads on &lt;a href=&quot;https://www.powershellgallery.com/packages/dbatools&quot;&gt;PowerShell Gallery&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;👥 250+ contributors&lt;/li&gt; 
+ &lt;li&gt;🎯 700+ commands&lt;/li&gt; 
+ &lt;li&gt;🚀 10+ years of active development&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Contributing&lt;/h2&gt; 
+&lt;p&gt;We&#39;d love to have you join us! Check out our &lt;a href=&quot;https://raw.githubusercontent.com/dataplat/dbatools/development/CONTRIBUTING.md&quot;&gt;Contributing Guide&lt;/a&gt; and the &lt;a href=&quot;https://sqlcommunity.slack.com/messages/C3EJ852JD/&quot;&gt;dbatools-dev Slack channel&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;License&lt;/h2&gt; 
+&lt;p&gt;dbatools is licensed under the &lt;a href=&quot;https://raw.githubusercontent.com/dataplat/dbatools/development/LICENSE&quot;&gt;MIT License&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Special Thanks&lt;/h2&gt; 
+&lt;p&gt;Thank you to all our &lt;a href=&quot;https://github.com/dataplat/dbatools/graphs/contributors&quot;&gt;contributors&lt;/a&gt; and the SQL Server community for making this project possible.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/22abc3c5a6c64dfb470c2dcd413b428f950e56a76ee8a03bfd9d784b09bcc3ac/dataplat/dbatools" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>MicrosoftDocs/PowerShell-Docs</title>
+      <link>https://github.com/MicrosoftDocs/PowerShell-Docs</link>
+      <description>&lt;p&gt;The official PowerShell documentation sources&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://learn.microsoft.com/powershell&quot;&gt;https://learn.microsoft.com/powershell&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;hr /&gt; 
+&lt;h2&gt;ms.date: 05/13/2026&lt;/h2&gt; 
+&lt;h1&gt;PowerShell Documentation&lt;/h1&gt; 
+&lt;p&gt;Welcome to the PowerShell-Docs repository, the home of the official PowerShell documentation.&lt;/p&gt; 
+&lt;h2&gt;Microsoft Open Source Code of Conduct&lt;/h2&gt; 
+&lt;p&gt;This project has adopted the &lt;a href=&quot;https://raw.githubusercontent.com/MicrosoftDocs/PowerShell-Docs/main/CODE_OF_CONDUCT.md&quot;&gt;Microsoft Open Source Code of Conduct&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;PowerShell Updatable Help (CabGen) CI Build Status&lt;/h2&gt; 
+&lt;p&gt;&lt;a href=&quot;https://apidrop.visualstudio.com/Content%20CI/_build/latest?definitionId=5076&amp;amp;repoName=MicrosoftDocs%2FPowerShell-Docs&amp;amp;branchName=live&quot;&gt;&lt;img src=&quot;https://apidrop.visualstudio.com/Content%20CI/_apis/build/status/PROD/CabGen(PowerShell_Updatable_Help)/GitHub_MicrosoftDocs_PowerShell-Docs/6ff7e8c3-dfc6-3ebd-da5a-d5e2ff43de8f_cabgen_Publish-Updatable-Help?repoName=MicrosoftDocs%2FPowerShell-Docs&amp;amp;branchName=live&quot; alt=&quot;Build Status&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;h2&gt;Repository Structure&lt;/h2&gt; 
+&lt;p&gt;The following list describes the main folders in this repository.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-mermaid&quot;&gt;---
+config:
+    treeView:
+        rowIndent: 20
+        lineThickness: 2
+    themeVariables:
+        treeView:
+            labelFontSize: &#39;14px&#39;
+            labelColor: &#39;#3498DB&#39;
+            lineColor: &#39;#3498DB&#39;
+---
+treeView-beta
+    &quot;📁 PowerShell-Docs&quot;
+        &quot;📁 .devcontainer - VS Code Remote Containers configuration&quot;
+        &quot;⚙️ .github - GitHub repository configuration and workflows&quot;
+        &quot;💻 .vscode - VS Code settings and recommended extensions&quot;
+        &quot;📁 assets - Downloadable files linked in documentation&quot;
+        &quot;🔀 redir - URL redirection mapping files&quot;
+        &quot;📚 reference - Published documentation content&quot;
+            &quot;📘 5.1 - PowerShell 5.1 cmdlet reference&quot;
+            &quot;📘 7.4 - PowerShell 7.4 cmdlet reference&quot;
+            &quot;📘 7.5 - PowerShell 7.5 cmdlet reference&quot;
+            &quot;📘 7.6 - PowerShell 7.6 cmdlet reference&quot;
+            &quot;📘 7.7 - PowerShell 7.7 cmdlet reference&quot;
+            &quot;🍞 bread - Breadcrumb navigation TOC&quot;
+            &quot;📖 docs-conceptual - Conceptual articles published to learn.ms&quot;
+            &quot;📄 includes - Markdown include files&quot;
+            &quot;🗺️ mapping - Version mapping configuration&quot;
+            &quot;🖼️ media - Images used in documentation&quot;
+            &quot;📦 module - Module Browser page source&quot;
+        &quot;🧪 tests - Pester tests for build validation&quot;
+        &quot;🔧 tools - Build system tools and scripts&quot;
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;div class=&quot;markdown-alert markdown-alert-note&quot;&gt;
+ &lt;p class=&quot;markdown-alert-title&quot;&gt;
+  &lt;svg class=&quot;octicon octicon-info mr-2&quot; viewbox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;
+   &lt;path d=&quot;M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z&quot;&gt;&lt;/path&gt;
+  &lt;/svg&gt;Note&lt;/p&gt;
+ &lt;p&gt;The reference content (in the numbered folders) is used to create the webpages on the Docs site as well as the updateable help used by PowerShell. The articles in the &lt;code&gt;docs-conceptual&lt;/code&gt; folder are only published to the Docs website.&lt;/p&gt; 
+&lt;/div&gt; 
+&lt;h2&gt;Contributing&lt;/h2&gt; 
+&lt;p&gt;We welcome public contributions into this repository via pull requests into the &lt;em&gt;main&lt;/em&gt; branch. Please note that before we can accept your pull request you must sign our &lt;a href=&quot;https://cla.microsoft.com/&quot;&gt;Contribution License Agreement&lt;/a&gt;. This is a one-time requirement.&lt;/p&gt; 
+&lt;p&gt;For more information on contributing, read our &lt;a href=&quot;https://aka.ms/PSDocsContributor&quot;&gt;contributor&#39;s guide&lt;/a&gt;. The contributor&#39;s guide contains detailed information about how to contribute documentation, suggested tools, and style and formatting requirements. Please use the Issue and Pull Request templates to help keep documentation consistent across versions.&lt;/p&gt; 
+&lt;h2&gt;Licenses&lt;/h2&gt; 
+&lt;p&gt;There are two license files for this project. The &lt;a href=&quot;https://raw.githubusercontent.com/MicrosoftDocs/PowerShell-Docs/main/LICENSE-CODE.md&quot;&gt;MIT License&lt;/a&gt; applies to the code contained in this repo. The &lt;a href=&quot;https://raw.githubusercontent.com/MicrosoftDocs/PowerShell-Docs/main/LICENSE.md&quot;&gt;Creative Commons license&lt;/a&gt; applies to the documentation.&lt;/p&gt; 
+&lt;!-- link references --&gt;</description>
+      
+      <media:content url="https://repository-images.githubusercontent.com/44411511/850abe80-7ca6-11e9-886f-a1b13b275ae0" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>Tavris1/ComfyUI-Easy-Install</title>
+      <link>https://github.com/Tavris1/ComfyUI-Easy-Install</link>
+      <description>&lt;p&gt;One-click Portable ComfyUI with EZi Desktop - install, manage and customize ComfyUI in one place. 🔹 Nvidia GPU support 🔹 Pixaroma Community Edition&lt;/p&gt;&lt;hr&gt;&lt;p align=&quot;center&quot;&gt; 🌍 &lt;strong&gt;English&lt;/strong&gt; | &lt;a href=&quot;https://raw.githubusercontent.com/Tavris1/ComfyUI-Easy-Install/Windows/docs/README.zh-CN.md#zh-cn&quot;&gt;简体中文&lt;/a&gt; | &lt;a href=&quot;https://raw.githubusercontent.com/Tavris1/ComfyUI-Easy-Install/Windows/docs/README.ja.md#ja&quot;&gt;日本語&lt;/a&gt; | &lt;a href=&quot;https://raw.githubusercontent.com/Tavris1/ComfyUI-Easy-Install/Windows/docs/README.ko.md#ko&quot;&gt;한국어&lt;/a&gt; | &lt;a href=&quot;https://raw.githubusercontent.com/Tavris1/ComfyUI-Easy-Install/Windows/docs/README.es.md#es&quot;&gt;Español&lt;/a&gt; | &lt;a href=&quot;https://raw.githubusercontent.com/Tavris1/ComfyUI-Easy-Install/Windows/docs/README.pt-BR.md#pt-br&quot;&gt;Português&lt;/a&gt; | &lt;a href=&quot;https://raw.githubusercontent.com/Tavris1/ComfyUI-Easy-Install/Windows/docs/README.de.md#de&quot;&gt;Deutsch&lt;/a&gt; | &lt;a href=&quot;https://raw.githubusercontent.com/Tavris1/ComfyUI-Easy-Install/Windows/docs/README.fr.md#fr&quot;&gt;Français&lt;/a&gt; | &lt;a href=&quot;https://raw.githubusercontent.com/Tavris1/ComfyUI-Easy-Install/Windows/docs/README.ru.md#ru&quot;&gt;Русский&lt;/a&gt; | &lt;a href=&quot;https://raw.githubusercontent.com/Tavris1/ComfyUI-Easy-Install/Windows/docs/README.tr.md#tr&quot;&gt;Türkçe&lt;/a&gt; | &lt;a href=&quot;https://raw.githubusercontent.com/Tavris1/ComfyUI-Easy-Install/Windows/docs/README.vi.md#vi&quot;&gt;Tiếng Việt&lt;/a&gt; &lt;/p&gt; 
+&lt;hr /&gt; 
+&lt;div align=&quot;center&quot;&gt; 
+ &lt;img src=&quot;https://raw.githubusercontent.com/Tavris1/ComfyUI-Easy-Install/Windows/docs/EZi-Logo.svg?sanitize=true&quot; width=&quot;120&quot; alt=&quot;EZi Logo&quot; /&gt; 
+ &lt;h1&gt;ComfyUI-Easy-Install&lt;/h1&gt; 
+ &lt;p align=&quot;center&quot;&gt; &lt;strong&gt;One-click Portable ComfyUI with EZi Desktop - install, manage and customize ComfyUI in one place.&lt;/strong&gt;&lt;br /&gt; Windows • NVIDIA GPUs • Pixaroma Community Edition &lt;/p&gt; 
+ &lt;p&gt;&lt;a href=&quot;https://github.com/Tavris1/ComfyUI-Easy-Install/releases/latest/download/ComfyUI-Easy-Install.zip&quot;&gt;&lt;img src=&quot;https://img.shields.io/github/v/release/Tavris1/ComfyUI-Easy-Install&quot; alt=&quot;GitHub Release&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/Tavris1/ComfyUI-Easy-Install/releases&quot;&gt;&lt;img src=&quot;https://img.shields.io/github/release-date/Tavris1/ComfyUI-Easy-Install?style=flat&amp;amp;label=date&quot; alt=&quot;GitHub Release Date&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/Tavris1/ComfyUI-Easy-Install/releases&quot;&gt;&lt;img src=&quot;https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/Tavris1/95cfc6f0535930f25591dcfe08f34cc1/raw/downloads.json&quot; alt=&quot;Downloads&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+ &lt;p align=&quot;center&quot;&gt; &lt;a href=&quot;https://raw.githubusercontent.com/Tavris1/ComfyUI-Easy-Install/Windows/#%EF%B8%8F-windows-installation&quot;&gt;📥 &lt;strong&gt;INSTALL&lt;/strong&gt;&lt;/a&gt; &amp;nbsp;·&amp;nbsp; &lt;a href=&quot;https://raw.githubusercontent.com/Tavris1/ComfyUI-Easy-Install/Windows/#-features&quot;&gt;✨ Features&lt;/a&gt; &amp;nbsp;·&amp;nbsp; &lt;a href=&quot;https://raw.githubusercontent.com/Tavris1/ComfyUI-Easy-Install/Windows/#-requirements&quot;&gt;💻 Requirements&lt;/a&gt; &amp;nbsp;·&amp;nbsp; &lt;a href=&quot;https://raw.githubusercontent.com/Tavris1/ComfyUI-Easy-Install/Windows/#-troubleshooting&quot;&gt;🩺 Help&lt;/a&gt; &amp;nbsp;·&amp;nbsp; &lt;a href=&quot;https://github.com/Tavris1/ComfyUI-Easy-Install/tree/MAC-Linux&quot;&gt;🍎 macOS/Linux&lt;/a&gt; &amp;nbsp;·&amp;nbsp; &lt;a href=&quot;https://discord.gg/gggpkVgBf3&quot;&gt;💬 Pixaroma Discord&lt;/a&gt; &amp;nbsp;·&amp;nbsp; &lt;a href=&quot;https://raw.githubusercontent.com/Tavris1/ComfyUI-Easy-Install/Windows/#%EF%B8%8F-support-development&quot;&gt;❤️ Support&lt;/a&gt; &lt;/p&gt; 
+ &lt;br /&gt; 
+ &lt;p&gt;&lt;img src=&quot;https://raw.githubusercontent.com/Tavris1/ComfyUI-Easy-Install/Windows/docs/ComfyUI-ivo.png&quot; alt=&quot;ComfyUI Screenshot&quot; /&gt;&lt;/p&gt; 
+ &lt;p&gt;&lt;strong&gt;New to EZi?&lt;/strong&gt; &lt;a href=&quot;https://raw.githubusercontent.com/Tavris1/ComfyUI-Easy-Install/Windows/#-meet-ezi---the-comic-guide&quot;&gt;Meet EZi - The Comic Guide&lt;/a&gt;&lt;/p&gt; 
+&lt;/div&gt; 
+&lt;h2&gt;✨ Features&lt;/h2&gt; 
+&lt;p&gt;&lt;strong&gt;ComfyUI-Easy-Install&lt;/strong&gt; installs a portable ComfyUI&lt;br /&gt; with its own Python, ready-to-use nodes and &lt;strong&gt;EZi Desktop&lt;/strong&gt;.&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;strong&gt;One click&lt;/strong&gt; - Git, Python, PyTorch, ComfyUI and nodes are set up for you&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;No manual setup&lt;/strong&gt; - Python, ComfyUI and models live in one folder&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;One-click add-ons&lt;/strong&gt; - Nunchaku, SageAttention, FlashAttention, InsightFace and more&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;EZi Desktop&lt;/strong&gt; - ComfyUI in its own window with a smart console and an Easy menu for: 
+  &lt;ul&gt; 
+   &lt;li&gt;Add-ons and PyTorch/CUDA versions (Torch-Pack), with install status&lt;/li&gt; 
+   &lt;li&gt;ComfyUI and frontend versions&lt;/li&gt; 
+   &lt;li&gt;Launch options - VRAM mode, Dynamic VRAM, preview method, network access and port&lt;/li&gt; 
+   &lt;li&gt;Models folders, Input/Output/User folders&lt;/li&gt; 
+   &lt;li&gt;ComfyUI-Manager settings and pinned packages&lt;/li&gt; 
+   &lt;li&gt;UV/PIP cache and GGUF conversion&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;EZi Launcher&lt;/strong&gt; - start, update, open folders and save/restore snapshots&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;EZi Node Connect&lt;/strong&gt; - a mini puzzle game while you install or wait for a render&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;&lt;b&gt;What EZi Desktop can do&lt;/b&gt;&lt;/summary&gt; 
+ &lt;ul&gt; 
+  &lt;li&gt;Runs ComfyUI in its own window, in the browser, or both&lt;/li&gt; 
+  &lt;li&gt;Notifies you about new ComfyUI and EZi versions&lt;/li&gt; 
+  &lt;li&gt;Model downloads from ComfyUI go straight to the right folder&lt;/li&gt; 
+  &lt;li&gt;&lt;strong&gt;Console&lt;/strong&gt; 
+   &lt;ul&gt; 
+    &lt;li&gt;Search (Ctrl+F) and save the log as .txt (Ctrl+S)&lt;/li&gt; 
+    &lt;li&gt;Detach it to a separate window&lt;/li&gt; 
+    &lt;li&gt;Selected text: Copy, Save, Google, Ask Claude, Ask ChatGPT&lt;/li&gt; 
+   &lt;/ul&gt; &lt;/li&gt; 
+  &lt;li&gt;&lt;strong&gt;Capture&lt;/strong&gt; - screenshot or screen recording&lt;/li&gt; 
+  &lt;li&gt;&lt;strong&gt;Models Folders&lt;/strong&gt; - link several existing models folders&lt;/li&gt; 
+  &lt;li&gt;&lt;strong&gt;Custom Input, Output &amp;amp; User folders&lt;/strong&gt;&lt;/li&gt; 
+  &lt;li&gt;&lt;strong&gt;Launch options&lt;/strong&gt; - switches for VRAM mode, Dynamic VRAM, preview and network, plus a startup arguments editor with a list of all options&lt;/li&gt; 
+  &lt;li&gt;&lt;strong&gt;Several installations&lt;/strong&gt; - each one gets its own Desktop shortcut, and if the port is taken, ComfyUI starts on the next free port&lt;/li&gt; 
+  &lt;li&gt;&lt;strong&gt;ComfyUI-Manager&lt;/strong&gt; - New/Legacy UI, security level, pip and Git URL installs&lt;/li&gt; 
+  &lt;li&gt;&lt;strong&gt;Pinned Packages Manager&lt;/strong&gt; - freeze versions such as &lt;code&gt;numpy==1.26.4&lt;/code&gt;&lt;/li&gt; 
+  &lt;li&gt;&lt;strong&gt;Package Cache&lt;/strong&gt; - keep or clean UV/PIP cache&lt;/li&gt; 
+  &lt;li&gt;&lt;strong&gt;Install&lt;/strong&gt; - shows which add-ons are installed and which Torch version each one needs&lt;/li&gt; 
+  &lt;li&gt;&lt;strong&gt;Overview&lt;/strong&gt; - GPU, RAM, Python, Torch, ComfyUI, Long Paths&lt;/li&gt; 
+  &lt;li&gt;Themes, text size, tooltips and console background&lt;/li&gt; 
+  &lt;li&gt;Links to Pixaroma workflows and the ComfyUI course&lt;/li&gt; 
+ &lt;/ul&gt; 
+&lt;/details&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;💻 Requirements&lt;/h2&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;&lt;/th&gt; 
+   &lt;th&gt;&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;OS&lt;/strong&gt;&lt;/td&gt; 
+   &lt;td&gt;Windows 10 / 11, 64-bit&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;GPU&lt;/strong&gt;&lt;/td&gt; 
+   &lt;td&gt;NVIDIA RTX 20 series or newer&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;Driver&lt;/strong&gt;&lt;/td&gt; 
+   &lt;td&gt;NVIDIA 580 or newer (recommended)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;RAM&lt;/strong&gt;&lt;/td&gt; 
+   &lt;td&gt;8 GB minimum, 16 GB or more recommended&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;Disk&lt;/strong&gt;&lt;/td&gt; 
+   &lt;td&gt;at least 15 GB free, plus space for models (SSD recommended)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;Internet&lt;/strong&gt;&lt;/td&gt; 
+   &lt;td&gt;needed during installation&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;div class=&quot;markdown-alert markdown-alert-note&quot;&gt;
+ &lt;p class=&quot;markdown-alert-title&quot;&gt;
+  &lt;svg class=&quot;octicon octicon-info mr-2&quot; viewbox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;
+   &lt;path d=&quot;M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z&quot;&gt;&lt;/path&gt;
+  &lt;/svg&gt;Note&lt;/p&gt;
+ &lt;p&gt;With a driver below &lt;strong&gt;580&lt;/strong&gt;, the installer uses &lt;strong&gt;CUDA 12.8&lt;/strong&gt; and &lt;strong&gt;Torch 2.8.0&lt;/strong&gt;.&lt;br /&gt; Update the driver to get &lt;strong&gt;CUDA 13.0&lt;/strong&gt; and &lt;strong&gt;Torch 2.11.0&lt;/strong&gt;.&lt;/p&gt; 
+&lt;/div&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;🖥️ Windows Installation&lt;/h2&gt; 
+&lt;div class=&quot;markdown-alert markdown-alert-important&quot;&gt;
+ &lt;p class=&quot;markdown-alert-title&quot;&gt;
+  &lt;svg class=&quot;octicon octicon-report mr-2&quot; viewbox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;
+   &lt;path d=&quot;M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z&quot;&gt;&lt;/path&gt;
+  &lt;/svg&gt;Important&lt;/p&gt;
+ &lt;p&gt;&lt;/p&gt; 
+ &lt;ul&gt; 
+  &lt;li&gt;Use a short, English-only path, for example &lt;code&gt;D:\AI\&lt;/code&gt;&lt;/li&gt; 
+ &lt;/ul&gt; 
+&lt;/div&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/Tavris1/ComfyUI-Easy-Install/releases/latest/download/ComfyUI-Easy-Install.zip&quot;&gt;&lt;strong&gt;📥 DOWNLOAD LATEST VERSION&lt;/strong&gt;&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;Extract the ZIP file to a new folder&lt;/li&gt; 
+ &lt;li&gt;Run &lt;strong&gt;&lt;code&gt;ComfyUI-Easy-Install.bat&lt;/code&gt;&lt;/strong&gt;&lt;/li&gt; 
+ &lt;li&gt;Wait for the installer window to finish&lt;/li&gt; 
+ &lt;li&gt;Click &lt;strong&gt;Start ComfyUI&lt;/strong&gt;, or use the &lt;strong&gt;ComfyUI-EZi Launcher&lt;/strong&gt; shortcut on your Desktop&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;&lt;b&gt;What gets installed&lt;/b&gt;&lt;/summary&gt; 
+ &lt;table&gt; 
+  &lt;thead&gt; 
+   &lt;tr&gt; 
+    &lt;th&gt;Component&lt;/th&gt; 
+    &lt;th&gt;Version&lt;/th&gt; 
+   &lt;/tr&gt; 
+  &lt;/thead&gt; 
+  &lt;tbody&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://git-scm.com/&quot;&gt;Git&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;Latest, only if missing&lt;/td&gt; 
+   &lt;/tr&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://www.python.org/downloads/release/python-31210/&quot;&gt;Python&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;3.12.10 embedded, checksum verified&lt;/td&gt; 
+   &lt;/tr&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;PyTorch&lt;/td&gt; 
+    &lt;td&gt;2.11.0 + CUDA 13.0, or 2.8.0 + CUDA 12.8&lt;/td&gt; 
+   &lt;/tr&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/Comfy-Org/ComfyUI&quot;&gt;ComfyUI&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;Latest version&lt;/td&gt; 
+   &lt;/tr&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;ComfyUI-Manager, Triton, ONNX Runtime GPU, llama-cpp-python&lt;/td&gt; 
+    &lt;td&gt;&lt;/td&gt; 
+   &lt;/tr&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://raw.githubusercontent.com/Tavris1/ComfyUI-Easy-Install/Windows/#-included-nodes&quot;&gt;Included nodes&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;Nodes used in Pixaroma tutorials&lt;/td&gt; 
+   &lt;/tr&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;Getting Started workflows&lt;/td&gt; 
+    &lt;td&gt;Juggernaut Reborn, Z-Image Turbo&lt;/td&gt; 
+   &lt;/tr&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;Example media&lt;/td&gt; 
+    &lt;td&gt;In the &lt;code&gt;ComfyUI\input&lt;/code&gt; folder&lt;/td&gt; 
+   &lt;/tr&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;ComfyUI-EZi Launcher&lt;/td&gt; 
+    &lt;td&gt;Shortcut on the Desktop&lt;/td&gt; 
+   &lt;/tr&gt; 
+  &lt;/tbody&gt; 
+ &lt;/table&gt; 
+&lt;/details&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;▶️ Starting ComfyUI&lt;/h2&gt; 
+&lt;p&gt;Open &lt;strong&gt;ComfyUI-EZi Launcher&lt;/strong&gt; and choose a mode:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;strong&gt;Desktop&lt;/strong&gt; - in the EZi Desktop window&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;Browser&lt;/strong&gt; - in your browser, with the classic console&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;Hybrid&lt;/strong&gt; - in your browser, with the EZi console&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;Start with &lt;strong&gt;KitchenAttention&lt;/strong&gt;, &lt;strong&gt;SageAttention&lt;/strong&gt; or &lt;strong&gt;FlashAttention&lt;/strong&gt;&lt;br /&gt; (Sage and Flash after installing the add-on).&lt;/p&gt; 
+&lt;p&gt;The attention mode is chosen only here - EZi removes conflicting attention flags from the startup arguments.&lt;/p&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;🧩 Add-ons&lt;/h2&gt; 
+&lt;p&gt;In the &lt;strong&gt;Add-ons&lt;/strong&gt; folder. Most are also in &lt;strong&gt;EZi Desktop &amp;gt; Easy menu &amp;gt; Install / Maintenance&lt;/strong&gt;.&lt;/p&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Add-on&lt;/th&gt; 
+   &lt;th&gt;What it does&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;Easy-Models-Linker&lt;/strong&gt;&lt;/td&gt; 
+   &lt;td&gt;Uses your existing &lt;strong&gt;models&lt;/strong&gt; folder.&lt;br /&gt;Not for &lt;strong&gt;LLM&lt;/strong&gt; and &lt;strong&gt;llm_gguf&lt;/strong&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;Easy-System-Checker&lt;/strong&gt;&lt;/td&gt; 
+   &lt;td&gt;Shows key hardware and software info&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;Nunchaku&lt;/strong&gt;&lt;/td&gt; 
+   &lt;td&gt;Installs &lt;a href=&quot;https://github.com/nunchaku-ai/nunchaku&quot;&gt;Nunchaku&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;SageAttention-Multi&lt;/strong&gt;&lt;/td&gt; 
+   &lt;td&gt;Installs &lt;a href=&quot;https://github.com/woct0rdho/SageAttention&quot;&gt;SageAttention&lt;/a&gt; v2.2.0 and v3 (v3 only on RTX 50)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;FlashAttention&lt;/strong&gt;&lt;/td&gt; 
+   &lt;td&gt;Installs &lt;a href=&quot;https://github.com/Dao-AILab/flash-attention&quot;&gt;FlashAttention&lt;/a&gt; v2.8.3&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;InsightFace&lt;/strong&gt;&lt;/td&gt; 
+   &lt;td&gt;Installs &lt;a href=&quot;https://github.com/deepinsight/insightface&quot;&gt;InsightFace&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;Trellis2 + Pixal3D&lt;/strong&gt;&lt;/td&gt; 
+   &lt;td&gt;Installs &lt;a href=&quot;https://github.com/visualbruno/ComfyUI-Trellis2&quot;&gt;Trellis 2.0 + Pixal3D @visualbruno&lt;/a&gt; and the model&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;Torch-Pack&lt;/strong&gt;&lt;/td&gt; 
+   &lt;td&gt;Switches PyTorch and CUDA versions&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;Easy-model2GGUF&lt;/strong&gt;&lt;/td&gt; 
+   &lt;td&gt;Converts models to GGUF (Q2_K to Q8_0)&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;Long-Paths-Enabler&lt;/strong&gt;&lt;/td&gt; 
+   &lt;td&gt;Enables Long Paths in Windows&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;strong&gt;Toggle-DynamicVRAM&lt;/strong&gt;&lt;/td&gt; 
+   &lt;td&gt;Toggles &lt;code&gt;--disable-dynamic-vram&lt;/code&gt;&lt;br /&gt;(also a switch in &lt;strong&gt;Easy menu &amp;gt; Launch&lt;/strong&gt;)&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;&lt;b&gt;Torch-Pack versions and add-on support&lt;/b&gt;&lt;/summary&gt; 
+ &lt;table&gt; 
+  &lt;thead&gt; 
+   &lt;tr&gt; 
+    &lt;th&gt;Torch&lt;/th&gt; 
+    &lt;th&gt;CUDA&lt;/th&gt; 
+    &lt;th style=&quot;text-align:center&quot;&gt;Nunchaku&lt;/th&gt; 
+    &lt;th style=&quot;text-align:center&quot;&gt;Sage v2&lt;/th&gt; 
+    &lt;th style=&quot;text-align:center&quot;&gt;Sage v3&lt;/th&gt; 
+    &lt;th style=&quot;text-align:center&quot;&gt;Flash&lt;/th&gt; 
+    &lt;th style=&quot;text-align:center&quot;&gt;Trellis2&lt;/th&gt; 
+   &lt;/tr&gt; 
+  &lt;/thead&gt; 
+  &lt;tbody&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;2.7.1&lt;/td&gt; 
+    &lt;td&gt;12.8&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;&lt;/td&gt; 
+   &lt;/tr&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;2.8.0&lt;/td&gt; 
+    &lt;td&gt;12.8&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+   &lt;/tr&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;2.9.1&lt;/td&gt; 
+    &lt;td&gt;13.0&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;&lt;/td&gt; 
+   &lt;/tr&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;2.10.0&lt;/td&gt; 
+    &lt;td&gt;13.0&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;&lt;/td&gt; 
+   &lt;/tr&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;&lt;strong&gt;2.11.0&lt;/strong&gt; (default)&lt;/td&gt; 
+    &lt;td&gt;13.0&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;&lt;/td&gt; 
+   &lt;/tr&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;2.12.1&lt;/td&gt; 
+    &lt;td&gt;13.0&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;&lt;/td&gt; 
+   &lt;/tr&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;2.13.0&lt;/td&gt; 
+    &lt;td&gt;13.0&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;&lt;/td&gt; 
+   &lt;/tr&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;2.14.1&lt;/td&gt; 
+    &lt;td&gt;13.0&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;✅&lt;/td&gt; 
+    &lt;td style=&quot;text-align:center&quot;&gt;&lt;/td&gt; 
+   &lt;/tr&gt; 
+  &lt;/tbody&gt; 
+ &lt;/table&gt; 
+&lt;/details&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;🔄 Updates&lt;/h2&gt; 
+&lt;p&gt;Update ComfyUI, nodes and EZi from &lt;strong&gt;ComfyUI-EZi Launcher&lt;/strong&gt;.&lt;br /&gt; Save a &lt;strong&gt;snapshot&lt;/strong&gt; before big changes and restore it with one click.&lt;/p&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;🩺 Troubleshooting&lt;/h2&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;&lt;b&gt;The installer stopped or shows errors&lt;/b&gt;&lt;/summary&gt; 
+ &lt;ul&gt; 
+  &lt;li&gt;Click &lt;strong&gt;Show log&lt;/strong&gt; to see what happened&lt;/li&gt; 
+  &lt;li&gt;Click &lt;strong&gt;Copy details&lt;/strong&gt; and paste it in the &lt;a href=&quot;https://discord.gg/gggpkVgBf3&quot;&gt;Pixaroma Discord&lt;/a&gt;&lt;/li&gt; 
+  &lt;li&gt;The full log is in &lt;code&gt;ComfyUI-Easy-Install.log&lt;/code&gt;&lt;/li&gt; 
+  &lt;li&gt;Delete the unfinished &lt;code&gt;ComfyUI-Easy-Install&lt;/code&gt; folder before trying again&lt;/li&gt; 
+ &lt;/ul&gt; 
+&lt;/details&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;&lt;b&gt;Windows 11: &quot;Bad Image&quot; (0xc0e90002)&lt;/b&gt;&lt;/summary&gt; 
+ &lt;ul&gt; 
+  &lt;li&gt;Turn off &lt;strong&gt;Smart App Control&lt;/strong&gt; and restart ComfyUI&lt;/li&gt; 
+  &lt;li&gt;This reduces protection against untrusted apps.&lt;br /&gt; Read the Windows warning before confirming.&lt;/li&gt; 
+ &lt;/ul&gt; 
+&lt;/details&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;&lt;b&gt;Files are missing or blocked&lt;/b&gt;&lt;/summary&gt; 
+ &lt;ul&gt; 
+  &lt;li&gt;Your antivirus may have blocked Python files&lt;/li&gt; 
+  &lt;li&gt;Check &lt;strong&gt;Windows Security &amp;gt; Protection history&lt;/strong&gt;&lt;/li&gt; 
+  &lt;li&gt;Allow the files, delete the folder and install again&lt;/li&gt; 
+ &lt;/ul&gt; 
+&lt;/details&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;&lt;b&gt;NVIDIA driver not detected&lt;/b&gt;&lt;/summary&gt; 
+ &lt;ul&gt; 
+  &lt;li&gt;Install the latest driver from &lt;a href=&quot;https://www.nvidia.com/drivers&quot;&gt;nvidia.com/drivers&lt;/a&gt;&lt;/li&gt; 
+  &lt;li&gt;Check that &lt;code&gt;nvidia-smi&lt;/code&gt; works in a terminal&lt;/li&gt; 
+ &lt;/ul&gt; 
+&lt;/details&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;&lt;b&gt;Path or user name with non-English characters&lt;/b&gt;&lt;/summary&gt; 
+ &lt;ul&gt; 
+  &lt;li&gt;Move the installer to a path like &lt;code&gt;D:\AI\&lt;/code&gt;&lt;/li&gt; 
+  &lt;li&gt;If your Windows user name is not in English, problems are still possible&lt;/li&gt; 
+ &lt;/ul&gt; 
+&lt;/details&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;&lt;b&gt;&quot;ComfyUI is already running&quot;&lt;/b&gt;&lt;/summary&gt; 
+ &lt;ul&gt; 
+  &lt;li&gt;ComfyUI from this folder is already running (on any port)&lt;/li&gt; 
+  &lt;li&gt;Close it and try again&lt;/li&gt; 
+ &lt;/ul&gt; 
+&lt;/details&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;&lt;b&gt;&quot;Port 8188 is used by ...&quot;&lt;/b&gt;&lt;/summary&gt; 
+ &lt;ul&gt; 
+  &lt;li&gt;The port is used by another ComfyUI or another program&lt;/li&gt; 
+  &lt;li&gt;Close it, or turn on &lt;strong&gt;If the port is taken, use the next free port&lt;/strong&gt; in &lt;strong&gt;EZi Desktop &amp;gt; Easy menu &amp;gt; Launch&lt;/strong&gt;&lt;/li&gt; 
+ &lt;/ul&gt; 
+&lt;/details&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;&lt;b&gt;Errors with long file paths&lt;/b&gt;&lt;/summary&gt; 
+ &lt;ul&gt; 
+  &lt;li&gt;Run &lt;strong&gt;Long-Paths-Enabler&lt;/strong&gt; from &lt;strong&gt;Add-ons\Tools&lt;/strong&gt;&lt;/li&gt; 
+ &lt;/ul&gt; 
+&lt;/details&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;🧹 Uninstall&lt;/h2&gt; 
+&lt;p&gt;Delete the &lt;code&gt;ComfyUI-Easy-Install&lt;/code&gt; folder&lt;br /&gt; and its &lt;strong&gt;ComfyUI-EZi Launcher&lt;/strong&gt; shortcut from the Desktop&lt;br /&gt; (with several installations, the shortcut name ends with the folder name).&lt;/p&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;📦 Included Nodes&lt;/h2&gt; 
+&lt;details&gt; 
+ &lt;summary&gt;&lt;b&gt;Nodes Used in Pixaroma Tutorials&lt;/b&gt;&lt;/summary&gt; 
+ &lt;table&gt; 
+  &lt;thead&gt; 
+   &lt;tr&gt; 
+    &lt;th&gt;🖼️ Image&lt;/th&gt; 
+    &lt;th&gt;🎬 Video&lt;/th&gt; 
+    &lt;th&gt;🎵 Audio&lt;/th&gt; 
+    &lt;th&gt;🧩 Utility / WF&lt;/th&gt; 
+    &lt;th&gt;🤖 Models&lt;/th&gt; 
+   &lt;/tr&gt; 
+  &lt;/thead&gt; 
+  &lt;tbody&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/shiimizu/ComfyUI-TiledDiffusion&quot;&gt;Tiled Diffusion &amp;amp; VAE&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite&quot;&gt;VideoHelperSuite&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/kijai/ComfyUI-MelBandRoFormer&quot;&gt;MelBandRoFormer&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/Comfy-Org/ComfyUI-Manager&quot;&gt;ComfyUI Manager&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/1038lab/ComfyUI-QwenVL&quot;&gt;QwenVL&lt;/a&gt;&lt;/td&gt; 
+   &lt;/tr&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/lquesada/ComfyUI-Inpaint-CropAndStitch&quot;&gt;Inpaint CropAndStitch&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/kijai/ComfyUI-WanVideoWrapper&quot;&gt;WanVideoWrapper&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/flybirdxx/ComfyUI-Qwen-TTS&quot;&gt;Qwen3-TTS&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/yolain/ComfyUI-Easy-Use&quot;&gt;Easy-Use&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/city96/ComfyUI-GGUF&quot;&gt;GGUF&lt;/a&gt;&lt;/td&gt; 
+   &lt;/tr&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/Fannovel16/comfyui_controlnet_aux&quot;&gt;ControlNet Aux&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/kijai/ComfyUI-WanAnimatePreprocess&quot;&gt;WanAnimatePreprocess&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/kijai/ComfyUI-KJNodes&quot;&gt;KJNodes&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;/td&gt; 
+   &lt;/tr&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/chflame163/ComfyUI_LayerStyle&quot;&gt;LayerStyle&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/kijai/ComfyUI-SCAIL-Pose&quot;&gt;SCAIL-Pose&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/rgthree/rgthree-comfy&quot;&gt;rgthree&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;/td&gt; 
+   &lt;/tr&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/1038lab/ComfyUI-RMBG&quot;&gt;RMBG&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler&quot;&gt;SeedVR2 VideoUpscaler&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/MohammadAboulEla/ComfyUI-iTools&quot;&gt;iTools&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;/td&gt; 
+   &lt;/tr&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/yolain/ComfyUI-Easy-Sam3&quot;&gt;Easy-Sam3&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/gseth/ControlAltAI-Nodes&quot;&gt;ControlAltAI Nodes&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;/td&gt; 
+   &lt;/tr&gt; 
+   &lt;tr&gt; 
+    &lt;td&gt;&lt;a href=&quot;https://github.com/lbouaraba/comfyui-krea2edit&quot;&gt;Krea2Edit&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;/td&gt; 
+    &lt;td&gt;✨ &lt;a href=&quot;https://gitlab.com/pixaroma/ComfyUI-Pixaroma&quot;&gt;Pixaroma&lt;/a&gt;&lt;/td&gt; 
+    &lt;td&gt;&lt;/td&gt; 
+   &lt;/tr&gt; 
+  &lt;/tbody&gt; 
+ &lt;/table&gt; 
+&lt;/details&gt; 
+&lt;hr /&gt; 
+&lt;h2&gt;🎭 Meet EZi - The Comic Guide&lt;/h2&gt; 
+&lt;p&gt;New to EZi? Explore this illustrated guide.&lt;br /&gt; Click any image to view it full-size.&lt;/p&gt; 
+&lt;table width=&quot;100%&quot;&gt; 
+ &lt;tbody&gt;
+  &lt;tr&gt; 
+   &lt;th width=&quot;16.66%&quot;&gt;Install ComfyUI&lt;/th&gt; 
+   &lt;th width=&quot;16.66%&quot;&gt;EZi Launcher&lt;/th&gt; 
+   &lt;th width=&quot;16.66%&quot;&gt;Reuse Models&lt;/th&gt; 
+   &lt;th width=&quot;16.66%&quot;&gt;Install Add-ons&lt;/th&gt; 
+   &lt;th width=&quot;16.66%&quot;&gt;Update/Restore&lt;/th&gt; 
+   &lt;th width=&quot;16.66%&quot;&gt;Your System&lt;/th&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td align=&quot;center&quot;&gt;&lt;a href=&quot;https://github.com/user-attachments/assets/74c2c772-00ed-453b-aa68-7d6bea6d18b6&quot;&gt;&lt;img src=&quot;https://github.com/user-attachments/assets/74c2c772-00ed-453b-aa68-7d6bea6d18b6&quot; width=&quot;100%&quot; alt=&quot;Install ComfyUI&quot; /&gt;&lt;/a&gt;&lt;/td&gt; 
+   &lt;td align=&quot;center&quot;&gt;&lt;a href=&quot;https://github.com/user-attachments/assets/cd01aba6-a169-4a16-8ba6-a2f4073f42f9&quot;&gt;&lt;img src=&quot;https://github.com/user-attachments/assets/cd01aba6-a169-4a16-8ba6-a2f4073f42f9&quot; width=&quot;100%&quot; alt=&quot;EZi Launcher&quot; /&gt;&lt;/a&gt;&lt;/td&gt; 
+   &lt;td align=&quot;center&quot;&gt;&lt;a href=&quot;https://github.com/user-attachments/assets/71e8a9fa-df5b-442f-b77d-34c1115f3901&quot;&gt;&lt;img src=&quot;https://github.com/user-attachments/assets/71e8a9fa-df5b-442f-b77d-34c1115f3901&quot; width=&quot;100%&quot; alt=&quot;Reuse Models&quot; /&gt;&lt;/a&gt;&lt;/td&gt; 
+   &lt;td align=&quot;center&quot;&gt;&lt;a href=&quot;https://github.com/user-attachments/assets/f340d88c-a947-4b5e-bba9-deba90aabc4b&quot;&gt;&lt;img src=&quot;https://github.com/user-attachments/assets/f340d88c-a947-4b5e-bba9-deba90aabc4b&quot; width=&quot;100%&quot; alt=&quot;Install Add-ons&quot; /&gt;&lt;/a&gt;&lt;/td&gt; 
+   &lt;td align=&quot;center&quot;&gt;&lt;a href=&quot;https://github.com/user-attachments/assets/8a92e883-7af2-4935-a0e9-ae4f50dba5b6&quot;&gt;&lt;img src=&quot;https://github.com/user-attachments/assets/8a92e883-7af2-4935-a0e9-ae4f50dba5b6&quot; width=&quot;100%&quot; alt=&quot;Update/Restore&quot; /&gt;&lt;/a&gt;&lt;/td&gt; 
+   &lt;td align=&quot;center&quot;&gt;&lt;a href=&quot;https://github.com/user-attachments/assets/2fe2fbf4-bd2f-4d12-929d-cf355fd19ad3&quot;&gt;&lt;img src=&quot;https://github.com/user-attachments/assets/2fe2fbf4-bd2f-4d12-929d-cf355fd19ad3&quot; width=&quot;100%&quot; alt=&quot;Your System&quot; /&gt;&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt;
+&lt;/table&gt; 
+&lt;h2&gt;📄 License&lt;/h2&gt; 
+&lt;p&gt;&lt;a href=&quot;https://raw.githubusercontent.com/Tavris1/ComfyUI-Easy-Install/Windows/LICENSE&quot;&gt;MIT&lt;/a&gt;, except &lt;code&gt;EZi_Console_Filter.py&lt;/code&gt;, which runs inside ComfyUI and is licensed under GPL-3.0-or-later.&lt;/p&gt; 
+&lt;div align=&quot;center&quot;&gt; 
+ &lt;h2&gt;❤️ Support Development&lt;/h2&gt; 
+ &lt;p&gt;Enjoy the project? Your support helps keep it going.&lt;/p&gt; 
+ &lt;p&gt;&lt;a href=&quot;https://paypal.me/tavris1&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&amp;amp;logo=paypal&amp;amp;logoColor=white&quot; alt=&quot;PayPal&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://buymeacoffee.com/tavris1&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Buy_Me_A_Coffee-FFDD00?style=for-the-badge&amp;amp;logo=buy-me-a-coffee&amp;amp;logoColor=black&quot; alt=&quot;Buy Me a Coffee&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/sponsors/Tavris1&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Sponsor-30363D?style=for-the-badge&amp;amp;logo=GitHub-Sponsors&amp;amp;logoColor=#white&quot; alt=&quot;GitHub Sponsors&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;/div&gt;</description>
+      
+      <media:content url="https://repository-images.githubusercontent.com/873808804/0683a1c8-5fce-49cb-a3da-5e18ed1a128d" medium="image" />
+      
+    </item>
+    
+  </channel>
+</rss>

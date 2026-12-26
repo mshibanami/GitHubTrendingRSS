@@ -1,0 +1,1216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    
+    <title>GitHub R Daily Trending Repositories</title>
+    <description>Daily Trending Repositories of R on GitHub</description>
+    
+    <pubDate>Sat, 26 Dec 2026 07:09:01 GMT</pubDate>
+    <link>https://mshibanami.github.io/GitHubTrendingRSS</link>
+    
+    <item>
+      <title>plotly/plotly.R</title>
+      <link>https://github.com/plotly/plotly.R</link>
+      <description>&lt;p&gt;An interactive graphing library for R&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://plotly-r.com&quot;&gt;https://plotly-r.com&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;img src=&quot;https://raw.githubusercontent.com/plotly/plotly.R/master/man/figures/plotly.png&quot; width=&quot;200&quot; /&gt; 
+&lt;!-- badges: start --&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/plotly/plotly.R/actions&quot;&gt;&lt;img src=&quot;https://github.com/ropensci/plotly/workflows/R-CMD-check/badge.svg?sanitize=true&quot; alt=&quot;R-CMD-check&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://cran.r-project.org/package=plotly&quot;&gt;&lt;img src=&quot;https://www.r-pkg.org/badges/version/plotly&quot; alt=&quot;CRAN Status&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://cranlogs.r-pkg.org/badges/grand-total/plotly&quot;&gt;&lt;img src=&quot;https://cranlogs.r-pkg.org/badges/grand-total/plotly&quot; alt=&quot;CRAN Downloads&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://cranlogs.r-pkg.org/badges/plotly&quot;&gt;&lt;img src=&quot;https://cranlogs.r-pkg.org/badges/plotly&quot; alt=&quot;monthly&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;!-- badges: end --&gt; 
+&lt;p&gt;An R package for creating interactive web graphics via the open source JavaScript graphing library &lt;a href=&quot;https://github.com/plotly/plotly.js&quot;&gt;plotly.js&lt;/a&gt;.&lt;/p&gt; 
+&lt;div align=&quot;center&quot;&gt; 
+ &lt;a href=&quot;https://dash.plotly.com/project-maintenance&quot;&gt; &lt;img src=&quot;https://dash.plotly.com/assets/images/maintained-by-community.png&quot; width=&quot;400px&quot; alt=&quot;Maintained by the Plotly Community&quot; /&gt; &lt;/a&gt; 
+&lt;/div&gt; 
+&lt;h2&gt;Installation&lt;/h2&gt; 
+&lt;p&gt;Install from CRAN:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;install.packages(&quot;plotly&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Or install the latest development version (on GitHub) via &lt;code&gt;{remotes}&lt;/code&gt;:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;remotes::install_github(&quot;plotly/plotly&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;Getting started&lt;/h2&gt; 
+&lt;h3&gt;Web-based ggplot2 graphics&lt;/h3&gt; 
+&lt;p&gt;If you use &lt;a href=&quot;https://github.com/tidyverse/ggplot2&quot;&gt;ggplot2&lt;/a&gt;, &lt;code&gt;ggplotly()&lt;/code&gt; converts your static plots to an interactive web-based version!&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;library(plotly)
+g &amp;lt;- ggplot(faithful, aes(x = eruptions, y = waiting)) +
+  stat_density_2d(aes(fill = ..level..), geom = &quot;polygon&quot;) + 
+  xlim(1, 6) + ylim(40, 100)
+ggplotly(g)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;&lt;img src=&quot;https://i.imgur.com/G1rSArP.gif&quot; alt=&quot;https://i.imgur.com/G1rSArP.gifv&quot; /&gt;&lt;/p&gt; 
+&lt;p&gt;By default, &lt;code&gt;ggplotly()&lt;/code&gt; tries to replicate the static ggplot2 version exactly (before any interaction occurs), but sometimes you need greater control over the interactive behavior. The &lt;code&gt;ggplotly()&lt;/code&gt; function itself has some convenient “high-level” arguments, such as &lt;code&gt;dynamicTicks&lt;/code&gt;, which tells plotly.js to dynamically recompute axes, when appropriate. The &lt;code&gt;style()&lt;/code&gt; function also comes in handy for &lt;em&gt;modifying&lt;/em&gt; the underlying trace attributes (e.g. &lt;a href=&quot;https://plotly.com/r/reference/#scatter-hoveron&quot;&gt;hoveron&lt;/a&gt;) used to generate the plot:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;gg &amp;lt;- ggplotly(g, dynamicTicks = &quot;y&quot;)
+style(gg, hoveron = &quot;points&quot;, hoverinfo = &quot;x+y+text&quot;, hoverlabel = list(bgcolor = &quot;white&quot;))
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;&lt;img src=&quot;https://imgur.com/qRvLgea.gif&quot; alt=&quot;https://i.imgur.com/qRvLgea.gifv&quot; /&gt;&lt;/p&gt; 
+&lt;p&gt;Moreover, since &lt;code&gt;ggplotly()&lt;/code&gt; returns a plotly object, you can apply essentially any function from the R package on that object. Some useful ones include &lt;code&gt;layout()&lt;/code&gt; (for &lt;a href=&quot;https://plotly-r.com/improving-ggplotly.html#modifying-layout&quot;&gt;customizing the layout&lt;/a&gt;), &lt;code&gt;add_traces()&lt;/code&gt; (and its higher-level &lt;code&gt;add_*()&lt;/code&gt; siblings, for example &lt;code&gt;add_polygons()&lt;/code&gt;, for &lt;a href=&quot;https://plotly-r.com/improving-ggplotly.html#leveraging-statistical-output&quot;&gt;adding new traces/data&lt;/a&gt;), &lt;code&gt;subplot()&lt;/code&gt; (for &lt;a href=&quot;https://plotly-r.com/arranging-views.html#arranging-plotly-objects&quot;&gt;combining multiple plotly objects&lt;/a&gt;), and &lt;code&gt;plotly_json()&lt;/code&gt; (for inspecting the underlying JSON sent to plotly.js).&lt;/p&gt; 
+&lt;p&gt;The &lt;code&gt;ggplotly()&lt;/code&gt; function will also respect some “unofficial” &lt;strong&gt;ggplot2&lt;/strong&gt; aesthetics, namely &lt;code&gt;text&lt;/code&gt; (for &lt;a href=&quot;https://plotly-r.com/controlling-tooltips.html#tooltip-text-ggplotly&quot;&gt;customizing the tooltip&lt;/a&gt;), &lt;code&gt;frame&lt;/code&gt; (for &lt;a href=&quot;https://plotly-r.com/animating-views.html&quot;&gt;creating animations&lt;/a&gt;), and &lt;code&gt;ids&lt;/code&gt; (for ensuring sensible smooth transitions).&lt;/p&gt; 
+&lt;h3&gt;Using plotly without ggplot2&lt;/h3&gt; 
+&lt;p&gt;The &lt;code&gt;plot_ly()&lt;/code&gt; function provides a more direct interface to plotly.js so you can leverage more specialized chart types (e.g., &lt;a href=&quot;https://plotly.com/r/parallel-coordinates-plot/&quot;&gt;parallel coordinates&lt;/a&gt; or &lt;a href=&quot;https://plotly.com/r/maps/&quot;&gt;maps&lt;/a&gt;) or even some visualization that the ggplot2 API won’t ever support (e.g., surface, &lt;a href=&quot;https://plotly.com/r/3d-mesh/&quot;&gt;mesh&lt;/a&gt;, &lt;a href=&quot;https://plotly.com/r/trisurf/&quot;&gt;trisurf&lt;/a&gt;, etc).&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;plot_ly(z = ~volcano, type = &quot;surface&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;img src=&quot;https://raw.githubusercontent.com/plotly/plotly.R/master/man/figures/README-volcano-surface.png&quot; width=&quot;600&quot; /&gt; 
+&lt;h2&gt;Learn more&lt;/h2&gt; 
+&lt;p&gt;To learn more about special features that the plotly R package provides (e.g., &lt;a href=&quot;https://plotly-r.com/client-side-linking.html&quot;&gt;client-side linking&lt;/a&gt;, &lt;a href=&quot;https://plotly-r.com/linking-views-with-shiny.html&quot;&gt;&lt;strong&gt;shiny&lt;/strong&gt; integration&lt;/a&gt;, &lt;a href=&quot;https://plotly-r.com/publish.html&quot;&gt;editing and generating static images&lt;/a&gt;, &lt;a href=&quot;https://plotly-r.com/javascript.html&quot;&gt;custom events in JavaScript&lt;/a&gt;, and more), see &lt;a href=&quot;https://plotly-r.com&quot;&gt;https://plotly-r.com&lt;/a&gt;. You may already be familiar with existing plotly documentation (e.g., &lt;a href=&quot;https://plotly.com/r/&quot;&gt;https://plotly.com/r/&lt;/a&gt;), which is essentially a language-agnostic how-to guide for learning plotly.js, whereas &lt;a href=&quot;https://plotly-r.com&quot;&gt;https://plotly-r.com&lt;/a&gt; is meant to be more wholistic tutorial written by and for the R user. The package itself ships with a number of demos (list them by running &lt;code&gt;demo(package = &quot;plotly&quot;)&lt;/code&gt;) and shiny/rmarkdown examples (list them by running &lt;code&gt;plotly_example(&quot;shiny&quot;)&lt;/code&gt; or &lt;code&gt;plotly_example(&quot;rmd&quot;)&lt;/code&gt;). &lt;a href=&quot;https://cpsievert.me&quot;&gt;Carson&lt;/a&gt; also keeps numerous &lt;a href=&quot;https://talks.cpsievert.me&quot;&gt;slide decks&lt;/a&gt; with useful examples and concepts.&lt;/p&gt; 
+&lt;h2&gt;Contributing&lt;/h2&gt; 
+&lt;p&gt;Please read through our &lt;a href=&quot;https://github.com/plotly/plotly.R/raw/master/CONTRIBUTING.md&quot;&gt;contributing guidelines&lt;/a&gt;. Included are directions for opening issues, asking questions, contributing changes to plotly, and our code of conduct.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/a6bb7c29a2d18427f23dcfc9055938b9b3fa9657d826d206a368a581d5f47814/plotly/plotly.R" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>pharmaverse/admiral</title>
+      <link>https://github.com/pharmaverse/admiral</link>
+      <description>&lt;p&gt;ADaM in R Asset Library&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://pharmaverse.github.io/admiral&quot;&gt;https://pharmaverse.github.io/admiral&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;admiral &lt;img src=&quot;https://raw.githubusercontent.com/pharmaverse/admiral/main/man/figures/logo.png&quot; align=&quot;right&quot; width=&quot;200&quot; style=&quot;margin-left:50px;&quot; /&gt;&lt;/h1&gt; 
+&lt;!-- start badges --&gt; 
+&lt;p&gt;&lt;a href=&quot;https://pharmaverse.org&quot;&gt;&lt;img src=&quot;https://pharmaverse.org/shields/admiral.svg?sanitize=true&quot; alt=&quot;pharmaverse admiral Badge&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://CRAN.R-project.org/package=admiral&quot;&gt;&lt;img src=&quot;https://www.r-pkg.org/badges/version/admiral&quot; alt=&quot;CRAN status&quot; /&gt;&lt;/a&gt; &lt;img src=&quot;https://raw.githubusercontent.com/pharmaverse/admiral/badges/main/test-coverage.svg?sanitize=true&quot; alt=&quot;Test Coverage&quot; /&gt; &lt;a href=&quot;https://cran.r-project.org/package=admiral&quot;&gt;&lt;img src=&quot;https://cranlogs.r-pkg.org/badges/grand-total/admiral?color=green&quot; alt=&quot;Total Downloads&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/pharmaverse/admiral/actions/workflows/common.yml&quot;&gt;&lt;img src=&quot;https://github.com/pharmaverse/admiral/actions/workflows/common.yml/badge.svg?sanitize=true&quot; alt=&quot;admiral CI/CD Workflows&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;!-- end badges --&gt; 
+&lt;p&gt;ADaM in R Asset Library&lt;/p&gt; 
+&lt;p&gt;&lt;em&gt;Explore all the other packages in the &lt;a href=&quot;https://pharmaverse.org/e2eclinical/adam/&quot;&gt;{admiral} ecosystem&lt;/a&gt; to learn more about ADaM programming in R.&lt;/em&gt;&lt;/p&gt; 
+&lt;h2&gt;Purpose&lt;/h2&gt; 
+&lt;p&gt;To provide an open source, modularized toolbox that enables the pharmaceutical programming community to develop ADaM datasets in R.&lt;/p&gt; 
+&lt;h2&gt;Installation&lt;/h2&gt; 
+&lt;p&gt;The package is available from CRAN and can be installed with:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;install.packages(&quot;admiral&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;To install the development version of the package from GitHub run:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;pak::pkg_install(&quot;pharmaverse/admiral&quot;, dependencies = TRUE)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;Cheat Sheet&lt;/h2&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/pharmaverse/admiral/raw/main/inst/cheatsheet/admiral_cheatsheet.pdf&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/pharmaverse/admiral/main/inst/cheatsheet/cheatsheet_image.png&quot; width=&quot;630&quot; height=&quot;252&quot; alt=&quot;Admiral Cheat Sheet Image&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;h2&gt;Release Schedule&lt;/h2&gt; 
+&lt;p&gt;The &lt;code&gt;{admiral}&lt;/code&gt; family has several downstream and upstream dependencies and so releases are done in two Phases:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Phase 1 release is for &lt;a href=&quot;https://pharmaverse.github.io/admiraldev/&quot;&gt;{admiraldev}&lt;/a&gt;, &lt;a href=&quot;https://pharmaverse.github.io/pharmaversesdtm/&quot;&gt;{pharmaversesdtm}&lt;/a&gt;, and &lt;a href=&quot;https://pharmaverse.github.io/admiral/cran-release/&quot;&gt;{admiral}&lt;/a&gt; core&lt;/li&gt; 
+ &lt;li&gt;Phase 2 release is extension packages, e.g. &lt;a href=&quot;https://pharmaverse.github.io/admiralonco/&quot;&gt;{admiralonco}&lt;/a&gt;, &lt;a href=&quot;https://pharmaverse.github.io/admiralophtha/&quot;&gt;{admiralophtha}&lt;/a&gt;, &lt;a href=&quot;https://pharmaverse.github.io/admiralvaccine/&quot;&gt;{admiralvaccine}&lt;/a&gt; and &lt;a href=&quot;https://pharmaverse.github.io/pharmaverseadam/&quot;&gt;{pharmaverseadam}&lt;/a&gt;.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;&lt;strong&gt;NB:&lt;/strong&gt; We strive for a regular 6 month release schedule for &lt;a href=&quot;https://pharmaverse.github.io/admiraldev/&quot;&gt;{admiraldev}&lt;/a&gt;, &lt;a href=&quot;https://pharmaverse.github.io/pharmaversesdtm/&quot;&gt;{pharmaversesdtm}&lt;/a&gt;, and &lt;a href=&quot;https://pharmaverse.github.io/admiral/&quot;&gt;{admiral}&lt;/a&gt;. Extension packages releases are on a content-basis and as such may be more infrequent than the below schedule shows, or there may even be ad-hoc releases.&lt;/p&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th&gt;Release Schedule&lt;/th&gt; 
+   &lt;th&gt;Phase 1- Date and Packages&lt;/th&gt; 
+   &lt;th&gt;Phase 2- Date and Packages&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Q2 2027&lt;/td&gt; 
+   &lt;td&gt;Mid-June 2027&lt;/td&gt; 
+   &lt;td&gt;End of June 2027&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://pharmaverse.github.io/pharmaversesdtm/&quot;&gt;{pharmaversesdtm}&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://pharmaverse.github.io/admiralonco/&quot;&gt;{admiralonco}&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://pharmaverse.github.io/admiraldev/&quot;&gt;{admiraldev}&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://pharmaverse.github.io/admiralophtha/&quot;&gt;{admiralophtha}&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://pharmaverse.github.io/admiral/&quot;&gt;{admiral}&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://pharmaverse.github.io/admiralvaccine/&quot;&gt;{admiralvaccine}&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://pharmaverse.github.io/admiralpeds/&quot;&gt;{admiralpeds}&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://pharmaverse.github.io/admiralmetabolic/&quot;&gt;{admiralmetabolic}&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://pharmaverse.github.io/admiralneuro/&quot;&gt;{admiralneuro}&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://pharmaverse.github.io/pharmaverseadam/&quot;&gt;{pharmaverseadam}&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;Q4 2027/Q1 2028&lt;/td&gt; 
+   &lt;td&gt;Late December 2027/Early January 2028&lt;/td&gt; 
+   &lt;td&gt;Mid-January 2028&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://pharmaverse.github.io/pharmaversesdtm/&quot;&gt;{pharmaversesdtm}&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://pharmaverse.github.io/admiralonco/&quot;&gt;{admiralonco}&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://pharmaverse.github.io/admiraldev/&quot;&gt;{admiraldev}&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://pharmaverse.github.io/admiralophtha/&quot;&gt;{admiralophtha}&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://pharmaverse.github.io/admiral/&quot;&gt;{admiral}&lt;/a&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://pharmaverse.github.io/admiralvaccine/&quot;&gt;{admiralvaccine}&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://pharmaverse.github.io/admiralpeds/&quot;&gt;{admiralpeds}&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://pharmaverse.github.io/admiralmetabolic/&quot;&gt;{admiralmetabolic}&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://pharmaverse.github.io/admiralneuro/&quot;&gt;{admiralneuro}&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+  &lt;tr&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;/td&gt; 
+   &lt;td&gt;&lt;a href=&quot;https://pharmaverse.github.io/pharmaverseadam/&quot;&gt;{pharmaverseadam}&lt;/a&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;h2&gt;Main Goal&lt;/h2&gt; 
+&lt;p&gt;Provide users with an open source, modularized toolbox with which to create ADaM datasets in R. &lt;em&gt;As opposed to a &quot;run one line and an ADaM appears&quot; black-box solution or an attempt to automate ADaM.&lt;/em&gt;&lt;/p&gt; 
+&lt;p&gt;One of the key aspects of &lt;code&gt;{admiral}&lt;/code&gt; is its development by the users for the users. It gives an entry point for all to collaborate, co-create and contribute to a harmonized approach of developing ADaMs in R across the pharmaceutical industry.&lt;/p&gt; 
+&lt;h2&gt;Scope&lt;/h2&gt; 
+&lt;p&gt;To set expectations: It is not our target that &lt;code&gt;{admiral}&lt;/code&gt; will ever provide all possible solutions for all ADaM datasets outside of study specific needs. It depends on the user&#39;s collaboration and contribution to help grow over time to an asset library that is robust, easy to use and has an across-industry focus. We do not see a coverage of 100% of all ADaM derivations as ever achievable---ADaM is endless.&lt;/p&gt; 
+&lt;p&gt;We provide:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;A toolbox of re-usable functions and utilities to create ADaM datasets using R scripts in a modular manner (an &quot;opinionated&quot; design strategy).&lt;/li&gt; 
+ &lt;li&gt;Pharmaceutical communities and companies are encouraged to contribute to &lt;code&gt;{admiral}&lt;/code&gt; following the provided programming strategy and modular approach.&lt;/li&gt; 
+ &lt;li&gt;Functions that are comprehensively documented and tested, including example calls---these are all listed in the &lt;a href=&quot;https://pharmaverse.github.io/admiral/cran-release/reference/index.html&quot;&gt;Reference section&lt;/a&gt;.&lt;/li&gt; 
+ &lt;li&gt;Vignettes on how to create ADSL, BDS and OCCDS datasets, including example scripts.&lt;/li&gt; 
+ &lt;li&gt;Vignettes for ADaM dataset specific functionality (i.e. dictionary coding, date imputation, SMQs ...).&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;The {admiral} Family of Packages&lt;/h2&gt; 
+&lt;p&gt;There are three types of packages in the &lt;code&gt;{admiral}&lt;/code&gt; family:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Core package---one package containing all core functions required to create ADaMs, usable by any company (i.e. general derivations, utility functions and checks for ADSL, OCCDS and BDS).&lt;/li&gt; 
+ &lt;li&gt;TA (Therapeutic Area) package extensions---one package per TA with functions that are specific to algorithms and requirements for that particular TA (e.g. &lt;a href=&quot;https://pharmaverse.github.io/admiralonco/&quot;&gt;&lt;code&gt;{admiralonco}&lt;/code&gt;&lt;/a&gt;).&lt;/li&gt; 
+ &lt;li&gt;Company package extensions---specific needs and plug-ins for the company, such as access to metadata (e.g. &lt;code&gt;{admiralroche}&lt;/code&gt; or &lt;code&gt;{admiralgsk}&lt;/code&gt;).&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Related Packages&lt;/h2&gt; 
+&lt;p&gt;Related data packages include:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://pharmaverse.github.io/pharmaversesdtm/&quot;&gt;{pharmaversesdtm}&lt;/a&gt;---this contains test SDTM data sourced from the &lt;a href=&quot;https://github.com/cdisc-org/sdtm-adam-pilot-project&quot;&gt;CDISC pilot project&lt;/a&gt; or constructed ad-hoc by the &lt;code&gt;{admiral}&lt;/code&gt; team. This is a prerequisite package for &lt;code&gt;{admiral}&lt;/code&gt;.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://pharmaverse.github.io/pharmaverseadam/&quot;&gt;{pharmaverseadam}&lt;/a&gt;---this contains test ADaM data automatically generated by running the ADaM &lt;code&gt;{admiral}&lt;/code&gt; and TA package extensions templates on the &lt;a href=&quot;https://pharmaverse.github.io/pharmaversesdtm/&quot;&gt;{pharmaversesdtm}&lt;/a&gt; data.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;Both these packages are developed by the &lt;code&gt;{admiral}&lt;/code&gt; team, but can be used across the pharmaverse as common, open-source test SDTM or ADaM data.&lt;/p&gt; 
+&lt;p&gt;The following packages are also useful when working with ADaM datasets:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://atorus-research.github.io/metacore/&quot;&gt;{metacore}&lt;/a&gt; and &lt;a href=&quot;https://pharmaverse.github.io/metatools/&quot;&gt;{metatools}&lt;/a&gt;---these enable users to manipulate and work with dataset metadata.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://atorus-research.github.io/xportr/&quot;&gt;{xportr}&lt;/a&gt;---this provides functionality to get xpt files ready for transport.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Contact and Further Reading&lt;/h2&gt; 
+&lt;p&gt;We use the following for support and communications between user and developer community and for sharing of knowledge and experience:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://pharmaverse.slack.com&quot;&gt;Slack&lt;/a&gt;---for informal discussions, Q&amp;amp;A and building our user community. If you don&#39;t have access, use this &lt;a href=&quot;https://join.slack.com/t/pharmaverse/shared_invite/zt-yv5atkr4-Np2ytJ6W_QKz_4Olo7Jo9A&quot;&gt;link&lt;/a&gt; to join the pharmaverse Slack workspace.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/pharmaverse/admiral/issues&quot;&gt;GitHub Issues&lt;/a&gt;---for direct feedback, enhancement requests or raising bugs.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://pharmaverse.github.io/blog/&quot;&gt;Pharmaverse Blog&lt;/a&gt;---for bite-sized posts showcasing how &lt;code&gt;{admiral}&lt;/code&gt; and other packages in the pharmaverse can be used to realize the vision of full end-to-end Clinical Reporting in R.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://pharmaverse.github.io/admiraldiscovery/articles/presentation_archive.html&quot;&gt;Presentation Archive&lt;/a&gt;---for a full collection of &lt;code&gt;{admiral}&lt;/code&gt; conference presentations over the years.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/RConsortium/pharma-skills/tree/main/admiral&quot;&gt;{admiral} agent skills&lt;/a&gt;---for AI-agent skill definitions that help derive ADaM datasets with &lt;code&gt;{admiral}&lt;/code&gt;.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Acknowledgments&lt;/h2&gt; 
+&lt;p&gt;Along with the authors and contributors, thanks to the following people for their work on the package:&lt;/p&gt; 
+&lt;p&gt;Jaxon Abercrombie, Mahdi About, Teckla Akinyi, Jorge Alcántara Espinosa, Anthony Arroyo, Alex Assuied, James Black, Claudia Carlucci, Asha Chakma, Liming Clark, Bill Denney, Kamila Duniec, Alice Ehmann, Ross Farrugia, Romain Francois, G Gayatri, Ania Golab, Alana Harris, Declan Hodges, Solveig Holmgaard, Anthony Howard, Shimeng Huang, Samia Kabi, Leena Khatri, James Kim, John Kirkpatrick, Robin Koeger, Konstantina Koukourikou, Dinakar Kulkarni, Pavan Kumar, Pooja Kumari, Shan Lee, Wenyi Liu, Sadchla Mascary, Iain McCay, Jack McGavigan, Koji Miyazawa, Jordanna Morrish, Syed Mubasheer, Kirill Muller, Marco Musca, Thomas Neitmann, Yohann Omnes, Barbara O&#39;Reilly, Dimple Patel, Celine Piraux, Hamza Rahal, Nick Ramirez, Tom Ratford, Gerardo Rodriguez, Sukalpo Saha, Tamara Senior, Sophie Shapcott, Vladyslav Shuliar, Eric Simms, Daniel Sjoberg, Ondrej Slama, Andrew Smith, Daniil Stefonishin, Chen-Yang Su, Vignesh Thanikachalam, Michael Thorpe, Steven Ting, Ojesh Upadhyay, Franciszek Walkowiak, Enki Wang, Phillip Webster, Annie Yang, Andrii Yurovskyi, Junze Zhang, Kangjie Zhang, and Zelos Zhu.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/6b07cf883cecc9e1b92cc9d83655914e4e2279b502d61b74778750b337121739/pharmaverse/admiral" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>r-lib/lintr</title>
+      <link>https://github.com/r-lib/lintr</link>
+      <description>&lt;p&gt;Static Code Analysis for R&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://lintr.r-lib.org&quot;&gt;https://lintr.r-lib.org&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;hr /&gt; 
+&lt;h2&gt;output: rmarkdown::github_document: pandoc_args: [&quot;--wrap=none&quot;]&lt;/h2&gt; 
+&lt;h1&gt;lintr &lt;img src=&quot;https://raw.githubusercontent.com/r-lib/lintr/main/man/figures/logo.png&quot; align=&quot;right&quot; width=&quot;240&quot; /&gt;&lt;/h1&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/r-lib/lintr/actions&quot;&gt;&lt;img src=&quot;https://github.com/r-lib/lintr/workflows/R-CMD-check/badge.svg?sanitize=true&quot; alt=&quot;R build status&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://app.codecov.io/gh/r-lib/lintr?branch=main&quot;&gt;&lt;img src=&quot;https://codecov.io/gh/r-lib/lintr/branch/main/graphs/badge.svg?sanitize=true&quot; alt=&quot;codecov.io&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://cran.r-project.org/package=lintr&quot;&gt;&lt;img src=&quot;https://www.r-pkg.org/badges/version/lintr&quot; alt=&quot;CRAN_Status_Badge&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://lifecycle.r-lib.org/articles/stages.html&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/lifecycle-stable-brightgreen.svg?sanitize=true&quot; alt=&quot;lifecycle&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://doi.org/10.21105/joss.07240&quot;&gt;&lt;img src=&quot;https://joss.theoj.org/papers/10.21105/joss.07240/status.svg?sanitize=true&quot; alt=&quot;DOI&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;&lt;code&gt;{lintr}&lt;/code&gt; provides &lt;a href=&quot;https://en.wikipedia.org/wiki/Static_program_analysis&quot;&gt;static code analysis for R&lt;/a&gt;. It checks for adherence to a given style, identifying syntax errors and possible semantic issues, then reports them to you so you can take action.&lt;/p&gt; 
+&lt;p&gt;For example, given a file &lt;code&gt;bad.R&lt;/code&gt; with the following contents:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;my_func = function(x){
+    if(x &amp;gt; 0){
+        print(&quot;Positive&quot;)
+    }
+    else {
+        print(&quot;Not positive&quot;)
+    }
+    return(T)
+}
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Running &lt;code&gt;lintr::lint()&lt;/code&gt; on this file would produce the following output:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-R&quot;&gt;lintr::lint(&quot;bad.R&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;pre&gt;&lt;code&gt;bad.R:1:9: style: [assignment_linter] Use one of &amp;lt;-, &amp;lt;&amp;lt;- for assignment, not =.
+my_func = function(x){
+        ^
+bad.R:1:22: style: [brace_linter] There should be a space before an opening curly brace.
+my_func = function(x){
+                     ^
+bad.R:1:22: style: [paren_body_linter] Put a space between a right parenthesis and a body expression.
+my_func = function(x){
+                     ^
+bad.R:2:4: style: [indentation_linter] Indentation should be 2 spaces but is 4 spaces.
+    if(x &amp;gt; 0){
+  ~^
+bad.R:2:7: style: [spaces_left_parentheses_linter] Place a space before left parenthesis, except in a function call.
+    if(x &amp;gt; 0){
+      ^
+bad.R:2:14: style: [brace_linter] There should be a space before an opening curly brace.
+    if(x &amp;gt; 0){
+             ^
+bad.R:2:14: style: [paren_body_linter] Put a space between a right parenthesis and a body expression.
+    if(x &amp;gt; 0){
+             ^
+bad.R:3:8: style: [indentation_linter] Indentation should be 4 spaces but is 8 spaces.
+        print(&quot;Positive&quot;)
+    ~~~^
+bad.R:4:4: style: [indentation_linter] Indentation should be 2 spaces but is 4 spaces.
+    }
+  ~^
+bad.R:5:5: style: [brace_linter] `else` should come on the same line as the previous `}`.
+    else {
+    ^~~~
+bad.R:6:8: style: [indentation_linter] Indentation should be 4 spaces but is 8 spaces.
+        print(&quot;Not positive&quot;)
+    ~~~^
+bad.R:7:4: style: [indentation_linter] Indentation should be 2 spaces but is 4 spaces.
+    }
+  ~^
+bad.R:8:5: style: [return_linter] Use implicit return behavior; explicit return() is not needed.
+    return(T)
+    ^~~~~~
+bad.R:8:13: style: [T_and_F_symbol_linter] Use TRUE instead of the symbol T.
+    return(T)
+           ~^
+bad.R:10:1: style: [trailing_blank_lines_linter] Remove trailing blank lines.
+
+^
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;&lt;code&gt;{lintr}&lt;/code&gt; is complementary to &lt;a href=&quot;https://github.com/r-lib/styler&quot;&gt;the &lt;code&gt;{styler}&lt;/code&gt; package&lt;/a&gt; which automatically restyles code, eliminating some of the problems that &lt;code&gt;{lintr}&lt;/code&gt; can detect.&lt;/p&gt; 
+&lt;h2&gt;Installation&lt;/h2&gt; 
+&lt;p&gt;Install the stable version from CRAN:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-R&quot;&gt;install.packages(&quot;lintr&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Or the development version from GitHub:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-R&quot;&gt;# install.packages(&quot;remotes&quot;)
+remotes::install_github(&quot;r-lib/lintr&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;Usage&lt;/h2&gt; 
+&lt;p&gt;And then you can create a configuration file and run selected linters:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-R&quot;&gt;lintr::use_lintr(type = &quot;tidyverse&quot;)
+
+# in a project:
+lintr::lint_dir()
+
+# in a package:
+lintr::lint_package()
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;To see a list of linters included for each configuration:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-R&quot;&gt;# tidyverse (default)
+names(lintr::linters_with_defaults())
+
+# full
+names(lintr::all_linters())
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;Setting up GitHub Actions&lt;/h3&gt; 
+&lt;p&gt;&lt;code&gt;{usethis}&lt;/code&gt; provides helper functions to generate lint workflows for GitHub Actions:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-R&quot;&gt;# in a project:
+usethis::use_github_action(&quot;lint-project&quot;)
+
+# in a package:
+usethis::use_github_action(&quot;lint&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;You can also run lintr during continuous integration or within your IDE or text editor. See &lt;code&gt;vignette(&quot;continuous-integration&quot;)&lt;/code&gt; and &lt;code&gt;vignette(&quot;editors&quot;)&lt;/code&gt; for more details.&lt;/p&gt; 
+&lt;p&gt;Without further configuration, this will run the &lt;a href=&quot;https://lintr.r-lib.org/reference/default_linters.html&quot;&gt;default linters&lt;/a&gt;. See &lt;code&gt;vignette(&quot;lintr&quot;)&lt;/code&gt; to learn how to modify these defaults.&lt;/p&gt; 
+&lt;h2&gt;Code of Conduct&lt;/h2&gt; 
+&lt;p&gt;Please note that the lintr project is released with a &lt;a href=&quot;https://www.contributor-covenant.org/version/2/1/code_of_conduct/&quot;&gt;Contributor Code of Conduct&lt;/a&gt;. By contributing to this project, you agree to abide by its terms.&lt;/p&gt;</description>
+      
+      <media:content url="https://repository-images.githubusercontent.com/24548375/d43f6987-3f5d-4dc2-8e95-c3758587ab2f" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>nmfs-ost/stockplotr</title>
+      <link>https://github.com/nmfs-ost/stockplotr</link>
+      <description>&lt;p&gt;R package that contains general tables and figures such as standard objects in an assessment report, and other important visualizations to interpret results of stock assessment models.&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://nmfs-ost.github.io/stockplotr/&quot;&gt;https://nmfs-ost.github.io/stockplotr/&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;stockplotr&lt;/h1&gt; 
+&lt;!-- badges: start --&gt; 
+&lt;p&gt;&lt;a href=&quot;https://lifecycle.r-lib.org/articles/stages.html#experimental&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/lifecycle-experimental-orange.svg?sanitize=true&quot; alt=&quot;Lifecycle: experimental&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/nmfs-ost/stockplotr/tree/badges&quot;&gt;&lt;img src=&quot;https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/nmfs-ost/stockplotr/refs/heads/badges/coverage-badge.json&quot; alt=&quot;coverage&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/nmfs-ost/stockplotr/actions/workflows/call-r-cmd-check.yml&quot;&gt;&lt;img src=&quot;https://github.com/nmfs-ost/stockplotr/actions/workflows/call-r-cmd-check.yml/badge.svg?sanitize=true&quot; alt=&quot;R-cmd-check&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;!-- badges: end --&gt; 
+&lt;img src=&quot;https://raw.githubusercontent.com/nmfs-ost/stockplotr/main/man/figures/stockplotr-hex.png&quot; align=&quot;right&quot; height=&quot;200&quot; style=&quot;float:right; height:200px;&quot; /&gt; 
+&lt;p&gt;&lt;em&gt;&lt;strong&gt;Previously named &#39;satf&#39;&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt; 
+&lt;p&gt;The goal of {stockplotr} is to create a centralized package that contains all of the figures and tables for a stock assessment report used to inform management. There are multiple current packages that perform a similar function, but they are typically region and/or model dependent. Across the US, there are multiple packages that create plots that are directly used in a stock assessment report used for management. For example, an analyst that uses Stock Synthesis (SS3) to assess a stock will utilize &lt;a href=&quot;https://github.com/r4ss/r4ss/&quot;&gt;&lt;code&gt;r4ss&lt;/code&gt;&lt;/a&gt;, a package that reads outputs, plots key parameters, and more to increase throughput and reduce tedious tasks for an analyst.&lt;/p&gt; 
+&lt;p&gt;Please note that this package is still in development. As such, some functions are unstable and might not perform as intended. We encourage anyone who tests out this package to leave an &lt;a href=&quot;https://github.com/nmfs-ost/stockplotr/issues&quot;&gt;issue&lt;/a&gt; for any errors you find or for a feature request.&lt;/p&gt; 
+&lt;h2&gt;Installation&lt;/h2&gt; 
+&lt;p&gt;Install the package using one of the three following ways:&lt;/p&gt; 
+&lt;p&gt;(1) Using &lt;code&gt;pak&lt;/code&gt;&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;install.packages(&quot;pak&quot;)
+pak::pak(&quot;nmfs-ost/stockplotr&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;(2) Using &lt;code&gt;remotes&lt;/code&gt;&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;install.packages(&quot;remotes&quot;)
+remotes::install_github(&quot;nmfs-ost/stockplotr&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;(3) From the noaa-fisheries-integrated-toolbox r-universe&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;install.packages(&quot;stockplotr&quot;, repos = c(&quot;https://noaa-fisheries-integrated-toolbox.r-universe.dev&quot;, &quot;https://cloud.r-project.org&quot;))
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;Usage&lt;/h2&gt; 
+&lt;p&gt;Please refer to the &lt;a href=&quot;https://connect.fisheries.noaa.gov/asar_tutorial/#section-preparing-to-run-create_template&quot;&gt;{asar} tutorial&lt;/a&gt; to learn how to produce the input file necessary to create figures and tables with {stockplotr}.&lt;/p&gt; 
+&lt;p&gt;Then, once your converted model results are saved as an object in your R environment, you can use {stockplotr} functions to create plots from the object.&lt;/p&gt; 
+&lt;div class=&quot;markdown-alert markdown-alert-tip&quot;&gt;
+ &lt;p class=&quot;markdown-alert-title&quot;&gt;
+  &lt;svg class=&quot;octicon octicon-light-bulb mr-2&quot; viewbox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;
+   &lt;path d=&quot;M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z&quot;&gt;&lt;/path&gt;
+  &lt;/svg&gt;Tip&lt;/p&gt;
+ &lt;p&gt;{stockplotr} plots or tables are exported as &lt;code&gt;ggplot2&lt;/code&gt; or &lt;code&gt;gt&lt;/code&gt; objects meaning that users can use the same process to add new data, formatting, or other customizations to the plot beyond the baseline made by this package&lt;/p&gt; 
+&lt;/div&gt; 
+&lt;h3&gt;Example&lt;/h3&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;data &amp;lt;- stockplotr::example_data
+
+# create a landings figure and table from your object
+plot_spawning_biomass(data)
+table_landings(data)
+
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;table&gt; 
+ &lt;thead&gt; 
+  &lt;tr&gt; 
+   &lt;th style=&quot;text-align:left&quot;&gt;Example Plot&lt;/th&gt; 
+   &lt;th style=&quot;text-align:right&quot;&gt;Example Table&lt;/th&gt; 
+  &lt;/tr&gt; 
+ &lt;/thead&gt; 
+ &lt;tbody&gt; 
+  &lt;tr&gt; 
+   &lt;td style=&quot;text-align:left&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/nmfs-ost/stockplotr/main/man/figures/landings_plot_ex.png&quot; alt=&quot;Example landings plot from stockplotr&quot; /&gt;&lt;/td&gt; 
+   &lt;td style=&quot;text-align:right&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/nmfs-ost/stockplotr/main/man/figures/landings_table_ex.png&quot; alt=&quot;Example landings tables from stockplotr&quot; /&gt;&lt;/td&gt; 
+  &lt;/tr&gt; 
+ &lt;/tbody&gt; 
+&lt;/table&gt; 
+&lt;h2&gt;Contributions&lt;/h2&gt; 
+&lt;p&gt;Have you identified any suggestions for improvement, bugs, or questions? Please see our &lt;a href=&quot;https://github.com/nmfs-ost/stockplotr/raw/main/CONTRIBUTING.md&quot;&gt;Contributing page&lt;/a&gt; for more information on how to make effective contributions to {stockplotr}.&lt;/p&gt; 
+&lt;p&gt;Thank you for helping us improve this package!&lt;/p&gt; 
+&lt;h2&gt;Progress, Goals, &amp;amp; Timeline&lt;/h2&gt; 
+&lt;p&gt;What are we working on? When do we aim to complete it? What have we accomplished? Check out our &lt;a href=&quot;https://github.com/orgs/nmfs-ost/projects/57/&quot;&gt;GitHub Project Board&lt;/a&gt; and &lt;a href=&quot;https://github.com/nmfs-ost/stockplotr/milestones&quot;&gt;Milestones&lt;/a&gt; to see the package development status and our goals for the next few months.&lt;/p&gt; 
+&lt;h2&gt;Code of Conduct&lt;/h2&gt; 
+&lt;p&gt;We as members, contributors, and leaders pledge to make participation in our community a harassment-free experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, caste, color, religion, or sexual identity and orientation. We pledge to act and interact in ways that contribute to an open, welcoming, diverse, inclusive, and healthy community.&lt;/p&gt; 
+&lt;p&gt;All contributors participating and contributing to the asar project are expected to adhere to the &lt;a href=&quot;https://github.com/nmfs-ost/stockplotr/raw/main/CODE_OF_CONDUCT.md&quot;&gt;Code of Conduct&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;User Community&lt;/h2&gt; 
+&lt;p&gt;We hope that this package will be able to be a one stop shop for plots regarding interpreting assessment models and presenting the results to managers and relevant stakeholders. We encourage interested users to contribute to this package using their custom code when they find it may be useful across the nation.&lt;/p&gt; 
+&lt;div class=&quot;markdown-alert markdown-alert-note&quot;&gt;
+ &lt;p class=&quot;markdown-alert-title&quot;&gt;
+  &lt;svg class=&quot;octicon octicon-info mr-2&quot; viewbox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;
+   &lt;path d=&quot;M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z&quot;&gt;&lt;/path&gt;
+  &lt;/svg&gt;Note&lt;/p&gt;
+ &lt;p&gt;Model diagnostic plots within the &lt;a href=&quot;https://github.com/NOAA-FIMS/FIMS&quot;&gt;Fisheries Integrated Modelling System (FIMS)&lt;/a&gt; are in development. These plots will work natively with {stockplotr} since the FIMS model output virtually matches the {stockplotr} standardized output format.&lt;/p&gt; 
+&lt;/div&gt; 
+&lt;h2&gt;NOAA Disclaimer &amp;amp; SI Use Disclosure&lt;/h2&gt; 
+&lt;p&gt;This repository is a scientific product and is not official communication of the National Oceanic and Atmospheric Administration, or the United States Department of Commerce. All NOAA GitHub project code is provided on an ‘as is’ basis and the user assumes responsibility for its use. Any claims against the Department of Commerce or Department of Commerce bureaus stemming from the use of this GitHub project will be governed by all applicable Federal law. Any reference to specific commercial products, processes, or services by service mark, trademark, manufacturer, or otherwise, does not constitute or imply their endorsement, recommendation or favoring by the Department of Commerce. The Department of Commerce seal and logo, or the seal and logo of a DOC bureau, shall not be used in any manner to imply endorsement of any commercial product or activity by DOC or the United States Government.&lt;/p&gt; 
+&lt;p&gt;Software code created by U.S. Government employees is not subject to copyright in the United States (17 U.S.C. section 105). The United States/Department of Commerce reserve all rights to seek and obtain copyright protection in countries other than the United States for Software authored in its entirety by the Department of Commerce. To this end, the Department of Commerce hereby grants to Recipient a royalty-free, nonexclusive license to use, copy, and create derivative works of the Software outside of the United States.&lt;/p&gt; 
+&lt;p&gt;The code and writing in this repository was augmented using generative Super Intelligence (GenSI) such as GitHub Copilot, Claude Code, Gemini, etc. Qualified NOAA staff verified it for accuracy.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/45e7a129a2cd8e68e2d5cca819f384fa175dc7cb063b9cc0e2b15a9266a752c8/nmfs-ost/stockplotr" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>satijalab/seurat</title>
+      <link>https://github.com/satijalab/seurat</link>
+      <description>&lt;p&gt;R toolkit for single cell genomics&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;http://www.satijalab.org/seurat&quot;&gt;http://www.satijalab.org/seurat&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;p&gt;&lt;a href=&quot;https://cran.r-project.org/package=Seurat&quot;&gt;&lt;img src=&quot;https://www.r-pkg.org/badges/version/Seurat&quot; alt=&quot;CRAN Version&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://cran.r-project.org/package=Seurat&quot;&gt;&lt;img src=&quot;https://cranlogs.r-pkg.org/badges/Seurat&quot; alt=&quot;CRAN Downloads&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;h1&gt;Seurat v6&lt;/h1&gt; 
+&lt;p&gt;Seurat is an R toolkit for single-cell genomics, developed and maintained by the &lt;a href=&quot;https://satijalab.org/&quot;&gt;Satija Lab&lt;/a&gt; at &lt;a href=&quot;https://www.nygenome.org/&quot;&gt;NYGC&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Quick links&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://satijalab.org/seurat/articles/get_started&quot;&gt;Get started with Seurat&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://satijalab.org/seurat/reference/index.html&quot;&gt;Function reference&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://satijalab.org/seurat/news/&quot;&gt;Changelog&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Installation&lt;/h2&gt; 
+&lt;p&gt;Install the latest release from CRAN:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;install.packages(&quot;Seurat&quot;)
+library(Seurat)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Seurat can be successfully installed in R on any system, including macOS, Linux, and Windows.&lt;/p&gt; 
+&lt;p&gt;See the &lt;strong&gt;&lt;a href=&quot;https://satijalab.org/seurat/articles/install.html&quot;&gt;installation guide&lt;/a&gt;&lt;/strong&gt; for details on optional dependencies, Docker containers, and more.&lt;/p&gt; 
+&lt;h2&gt;Development&lt;/h2&gt; 
+&lt;h3&gt;Versions&lt;/h3&gt; 
+&lt;p&gt;Improvements and new features are added on a regular basis.&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;The &lt;a href=&quot;https://github.com/satijalab/seurat/tree/main&quot;&gt;&lt;code&gt;main&lt;/code&gt; branch&lt;/a&gt; is the most up-to-date development version (refer to the &lt;code&gt;NEWS.md&lt;/code&gt; file for details).&lt;/li&gt; 
+ &lt;li&gt;The &lt;a href=&quot;https://github.com/satijalab/seurat/tree/cran&quot;&gt;&lt;code&gt;cran&lt;/code&gt; branch&lt;/a&gt; reflects the most recent version released on CRAN.&lt;/li&gt; 
+ &lt;li&gt;Full version history is documented in the &lt;a href=&quot;https://satijalab.org/seurat/news/&quot;&gt;changelog&lt;/a&gt;.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Contributing&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt; &lt;p&gt;Please use &lt;a href=&quot;https://github.com/satijalab/seurat/issues&quot;&gt;issues&lt;/a&gt; to submit bug reports or feature requests.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;Please use &lt;a href=&quot;https://github.com/satijalab/seurat/discussions&quot;&gt;discussions&lt;/a&gt; to ask / answer analysis questions, share ideas, and engage with the wider Seurat community.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;We welcome contributions via &lt;a href=&quot;https://github.com/satijalab/seurat/pulls&quot;&gt;pull requests&lt;/a&gt;! Please be sure to follow our PR template.&lt;/p&gt; &lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Code of conduct&lt;/h2&gt; 
+&lt;p&gt;We are committed to fostering a welcoming and respectful community. &lt;em&gt;All participants are expected to follow our &lt;a href=&quot;https://satijalab.org/seurat/code_of_conduct&quot;&gt;Code of Conduct&lt;/a&gt;.&lt;/em&gt;&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/9ed8f140838f337633daa003a9efd601c071a322bc5ec45e27bd146b229a4e56/satijalab/seurat" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>rstudio/shiny</title>
+      <link>https://github.com/rstudio/shiny</link>
+      <description>&lt;p&gt;Easy interactive web applications with R&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://shiny.posit.co/&quot;&gt;https://shiny.posit.co/&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;shiny &lt;img src=&quot;https://raw.githubusercontent.com/rstudio/shiny/main/man/figures/logo.png&quot; align=&quot;right&quot; width=&quot;120&quot; height=&quot;139&quot; alt=&quot;&quot; /&gt;&lt;/h1&gt; 
+&lt;!-- badges: start --&gt; 
+&lt;p&gt;&lt;a href=&quot;https://CRAN.R-project.org/package=shiny&quot;&gt;&lt;img src=&quot;https://www.r-pkg.org/badges/version/shiny&quot; alt=&quot;CRAN&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/rstudio/shiny/actions&quot;&gt;&lt;img src=&quot;https://github.com/rstudio/shiny/actions/workflows/R-CMD-check.yaml/badge.svg?sanitize=true&quot; alt=&quot;R build status&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://forum.posit.co/new-topic?category=shiny&amp;amp;tags=shiny&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/community-shiny-blue?style=social&amp;amp;logo=rstudio&amp;amp;logoColor=75AADB&quot; alt=&quot;RStudio community&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;!-- badges: end --&gt; 
+&lt;p&gt;Easily build rich and productive interactive web apps in R — no HTML/CSS/JavaScript required.&lt;/p&gt; 
+&lt;h2&gt;Features&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;An intuitive and extensible &lt;a href=&quot;https://en.wikipedia.org/wiki/Reactive_programming&quot;&gt;reactive programming&lt;/a&gt; model which makes it easy to transform existing R code into a &quot;live app&quot; where outputs automatically react to new user input. 
+  &lt;ul&gt; 
+   &lt;li&gt;Compared to event-based programming, reactivity allows Shiny to do the minimum amount of work when input(s) change, and allows humans to more easily reason about complex &lt;a href=&quot;https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller&quot;&gt;MVC logic&lt;/a&gt;.&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt;A prebuilt set of highly sophisticated, customizable, and easy-to-use widgets (e.g., plots, tables, sliders, dropdowns, date pickers, and more).&lt;/li&gt; 
+ &lt;li&gt;An attractive default look based on &lt;a href=&quot;https://getbootstrap.com/&quot;&gt;Bootstrap&lt;/a&gt; which can also be easily customized with the &lt;a href=&quot;https://github.com/rstudio/bslib&quot;&gt;bslib&lt;/a&gt; package or avoided entirely with more direct R bindings to HTML/CSS/JavaScript.&lt;/li&gt; 
+ &lt;li&gt;Seamless integration with &lt;a href=&quot;https://shiny.rstudio.com/articles/interactive-docs.html&quot;&gt;R Markdown&lt;/a&gt;, making it easy to embed numerous applications natively within a larger dynamic document.&lt;/li&gt; 
+ &lt;li&gt;Tools for improving and monitoring performance, including native support for &lt;a href=&quot;https://posit.co/blog/shiny-1-1-0&quot;&gt;async programming&lt;/a&gt;, &lt;a href=&quot;https://talks.cpsievert.me/20201117&quot;&gt;caching&lt;/a&gt;, &lt;a href=&quot;https://rstudio.github.io/shinyloadtest/&quot;&gt;load testing&lt;/a&gt;, and more.&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://shiny.rstudio.com/articles/modules.html&quot;&gt;Modules&lt;/a&gt;: a framework for reducing code duplication and complexity.&lt;/li&gt; 
+ &lt;li&gt;An ability to &lt;a href=&quot;https://shiny.rstudio.com/articles/bookmarking-state.html&quot;&gt;bookmark application state&lt;/a&gt; and/or &lt;a href=&quot;https://github.com/rstudio/shinymeta&quot;&gt;generate code to reproduce output(s)&lt;/a&gt;.&lt;/li&gt; 
+ &lt;li&gt;A rich ecosystem of extension packages for more &lt;a href=&quot;http://www.htmlwidgets.org/&quot;&gt;custom widgets&lt;/a&gt;, &lt;a href=&quot;https://github.com/rstudio/shinyvalidate&quot;&gt;input validation&lt;/a&gt;, &lt;a href=&quot;https://github.com/rstudio/shinytest&quot;&gt;unit testing&lt;/a&gt;, and more.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Installation&lt;/h2&gt; 
+&lt;p&gt;To install the stable version from CRAN:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;install.packages(&quot;shiny&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;Getting Started&lt;/h2&gt; 
+&lt;p&gt;Once installed, load the library and run an example:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;library(shiny)
+# Launches an app, with the app&#39;s source code included
+runExample(&quot;06_tabsets&quot;)
+# Lists more prepackaged examples
+runExample()
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;For more examples and inspiration, check out the &lt;a href=&quot;https://shiny.rstudio.com/gallery/&quot;&gt;Shiny User Gallery&lt;/a&gt;.&lt;/p&gt; 
+&lt;p&gt;For help with learning fundamental Shiny programming concepts, check out the &lt;a href=&quot;https://mastering-shiny.org/&quot;&gt;Mastering Shiny&lt;/a&gt; book and the &lt;a href=&quot;https://shiny.rstudio.com/tutorial/&quot;&gt;Shiny Tutorial&lt;/a&gt;. The former is currently more up-to-date with modern Shiny features, whereas the latter takes a deeper, more visual, dive into fundamental concepts.&lt;/p&gt; 
+&lt;h2&gt;Agent Skill&lt;/h2&gt; 
+&lt;p&gt;shiny ships an &lt;a href=&quot;https://agentskills.io&quot;&gt;Agent Skill&lt;/a&gt; at &lt;code&gt;system.file(&quot;skills&quot;, &quot;shiny-for-r&quot;, package = &quot;shiny&quot;)&lt;/code&gt; to help coding agents write idiomatic Shiny for R apps. Agents using &lt;a href=&quot;https://posit-dev.github.io/btw/&quot;&gt;btw&lt;/a&gt; discover it automatically once shiny is attached. To copy it into a project for use with Claude Code and other skill-aware tools, run:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;btw::btw_skill_install_package(&quot;shiny&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;Join the conversation&lt;/h2&gt; 
+&lt;p&gt;If you want to chat about Shiny, meet other developers, or help us decide what to work on next, &lt;a href=&quot;https://discord.com/invite/yMGCamUMnS&quot;&gt;join us on Discord&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Getting Help&lt;/h2&gt; 
+&lt;p&gt;To ask a question about Shiny, please use the &lt;a href=&quot;https://forum.posit.co/new-topic?category=shiny&amp;amp;tags=shiny&quot;&gt;RStudio Community website&lt;/a&gt;.&lt;/p&gt; 
+&lt;p&gt;For bug reports, please use the &lt;a href=&quot;https://github.com/rstudio/shiny/issues&quot;&gt;issue tracker&lt;/a&gt; and also keep in mind that by &lt;a href=&quot;https://github.com/rstudio/shiny/wiki/Writing-Good-Bug-Reports&quot;&gt;writing a good bug report&lt;/a&gt;, you&#39;re more likely to get help with your problem.&lt;/p&gt; 
+&lt;h2&gt;Contributing&lt;/h2&gt; 
+&lt;p&gt;We welcome contributions to the &lt;strong&gt;shiny&lt;/strong&gt; package. Please see our &lt;a href=&quot;https://github.com/rstudio/shiny/raw/main/.github/CONTRIBUTING.md&quot;&gt;CONTRIBUTING.md&lt;/a&gt; file for detailed guidelines of how to contribute.&lt;/p&gt; 
+&lt;h2&gt;License&lt;/h2&gt; 
+&lt;p&gt;The shiny package as a whole is licensed under the MIT License. See the &lt;a href=&quot;https://raw.githubusercontent.com/rstudio/shiny/main/LICENSE&quot;&gt;LICENSE&lt;/a&gt; file for more details.&lt;/p&gt; 
+&lt;h2&gt;R version support&lt;/h2&gt; 
+&lt;p&gt;Shiny is supported on the latest release version of R, as well as the previous four minor release versions of R. For example, if the latest release R version is 4.3, then that version is supported, as well as 4.2, 4.1, 4.0, 3.6.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/ae6bcce4d6a5f296f0e54b5c8b32348b2f8d11a455824c6e1ce55c3432d00c5a/rstudio/shiny" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>Rdatatable/data.table</title>
+      <link>https://github.com/Rdatatable/data.table</link>
+      <description>&lt;p&gt;R&#39;s data.table package extends data.frame:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;http://r-datatable.com&quot;&gt;http://r-datatable.com&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;data.table &lt;a href=&quot;https://r-datatable.com&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/Rdatatable/data.table/master/.graphics/logo.png&quot; align=&quot;right&quot; height=&quot;140&quot; /&gt;&lt;/a&gt;&lt;/h1&gt; 
+&lt;!-- badges: start --&gt; 
+&lt;p&gt;&lt;a href=&quot;https://cran.r-project.org/web/checks/check_results_data.table.html&quot;&gt;&lt;img src=&quot;https://badges.cranchecks.info/flavor/release/data.table.svg?sanitize=true&quot; alt=&quot;CRAN status&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/Rdatatable/data.table/actions&quot;&gt;&lt;img src=&quot;https://github.com/Rdatatable/data.table/actions/workflows/R-CMD-check.yaml/badge.svg?branch=master&quot; alt=&quot;R-CMD-check&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://app.codecov.io/github/Rdatatable/data.table?branch=master&quot;&gt;&lt;img src=&quot;https://codecov.io/github/Rdatatable/data.table/coverage.svg?branch=master&quot; alt=&quot;Codecov test coverage&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://rdatatable.gitlab.io/data.table/web/checks/check_results_data.table.html&quot;&gt;&lt;img src=&quot;https://gitlab.com/Rdatatable/data.table/badges/master/pipeline.svg?sanitize=true&quot; alt=&quot;GitLab CI build status&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/r-hub/cranlogs.app&quot;&gt;&lt;img src=&quot;https://cranlogs.r-pkg.org/badges/data.table&quot; alt=&quot;downloads&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://gitlab.com/jangorecki/rdeps&quot;&gt;&lt;img src=&quot;https://jangorecki.gitlab.io/rdeps/data.table/CRAN_usage.svg?sanitize=true&quot; alt=&quot;CRAN usage&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://gitlab.com/jangorecki/rdeps&quot;&gt;&lt;img src=&quot;https://jangorecki.gitlab.io/rdeps/data.table/BioC_usage.svg?sanitize=true&quot; alt=&quot;BioC usage&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://gitlab.com/jangorecki/rdeps&quot;&gt;&lt;img src=&quot;https://jangorecki.gitlab.io/rdeps/data.table/indirect_usage.svg?sanitize=true&quot; alt=&quot;indirect usage&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://numfocus.org&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/powered%20by-NumFOCUS-orange.svg?style=flat&amp;amp;colorA=E1523D&amp;amp;colorB=007D8A&quot; alt=&quot;Powered by NumFOCUS&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;!-- badges: end --&gt; 
+&lt;p&gt;&lt;code&gt;data.table&lt;/code&gt; provides a high-performance version of &lt;a href=&quot;https://www.r-project.org/about.html&quot;&gt;base R&lt;/a&gt;&#39;s &lt;code&gt;data.frame&lt;/code&gt; with syntax and feature enhancements for ease of use, convenience and programming speed.&lt;/p&gt; 
+&lt;p&gt;The &lt;code&gt;data.table&lt;/code&gt; project uses a &lt;a href=&quot;https://rdatatable.gitlab.io/data.table/GOVERNANCE.html&quot;&gt;custom governance agreement&lt;/a&gt; and is fiscally sponsored by &lt;a href=&quot;https://numfocus.org/&quot;&gt;NumFOCUS&lt;/a&gt;. Consider making a &lt;a href=&quot;https://numfocus.org/project/data-table&quot;&gt;tax-deductible donation&lt;/a&gt; to help the project pay for developer time, professional services, travel, workshops, and a variety of other needs.&lt;/p&gt; 
+&lt;div align=&quot;center&quot;&gt; 
+ &lt;a href=&quot;https://numfocus.org/project/data-table&quot;&gt; &lt;img width=&quot;25%&quot; src=&quot;https://raw.githubusercontent.com/numfocus/templates/master/images/numfocus-logo.png&quot; align=&quot;center&quot; /&gt; &lt;/a&gt; 
+&lt;/div&gt; 
+&lt;br /&gt; 
+&lt;h2&gt;Why &lt;code&gt;data.table&lt;/code&gt;?&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;concise syntax: fast to type, fast to read&lt;/li&gt; 
+ &lt;li&gt;fast speed&lt;/li&gt; 
+ &lt;li&gt;memory efficient&lt;/li&gt; 
+ &lt;li&gt;careful API lifecycle management&lt;/li&gt; 
+ &lt;li&gt;community&lt;/li&gt; 
+ &lt;li&gt;feature rich&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Features&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;fast and friendly delimited &lt;strong&gt;file reader&lt;/strong&gt;: &lt;strong&gt;&lt;a href=&quot;https://rdatatable.gitlab.io/data.table/reference/fread.html&quot;&gt;&lt;code&gt;?fread&lt;/code&gt;&lt;/a&gt;&lt;/strong&gt;, see also &lt;a href=&quot;https://github.com/Rdatatable/data.table/wiki/Convenience-features-of-fread&quot;&gt;convenience features for &lt;em&gt;small&lt;/em&gt; data&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;fast and feature rich delimited &lt;strong&gt;file writer&lt;/strong&gt;: &lt;strong&gt;&lt;a href=&quot;https://rdatatable.gitlab.io/data.table/reference/fwrite.html&quot;&gt;&lt;code&gt;?fwrite&lt;/code&gt;&lt;/a&gt;&lt;/strong&gt;&lt;/li&gt; 
+ &lt;li&gt;low-level &lt;strong&gt;parallelism&lt;/strong&gt;: many common operations are internally parallelized to use multiple CPU threads&lt;/li&gt; 
+ &lt;li&gt;fast and scalable aggregations; e.g. 100GB in RAM (see &lt;a href=&quot;https://duckdblabs.github.io/db-benchmark/&quot;&gt;benchmarks&lt;/a&gt; on up to &lt;strong&gt;two billion rows&lt;/strong&gt;)&lt;/li&gt; 
+ &lt;li&gt;fast and feature rich joins: &lt;strong&gt;ordered joins&lt;/strong&gt; (e.g. rolling forwards, backwards, nearest and limited staleness), &lt;strong&gt;&lt;a href=&quot;https://github.com/Rdatatable/data.table/wiki/talks/EARL2014_OverlapRangeJoin_Arun.pdf&quot;&gt;overlapping range joins&lt;/a&gt;&lt;/strong&gt; (similar to &lt;code&gt;IRanges::findOverlaps&lt;/code&gt;), &lt;strong&gt;&lt;a href=&quot;https://github.com/Rdatatable/data.table/wiki/talks/ArunSrinivasanUseR2016.pdf&quot;&gt;non-equi joins&lt;/a&gt;&lt;/strong&gt; (i.e. joins using operators &lt;code&gt;&amp;gt;, &amp;gt;=, &amp;lt;, &amp;lt;=&lt;/code&gt;), &lt;strong&gt;aggregate on join&lt;/strong&gt; (&lt;code&gt;by=.EACHI&lt;/code&gt;), &lt;strong&gt;update on join&lt;/strong&gt;&lt;/li&gt; 
+ &lt;li&gt;fast add/update/delete columns &lt;strong&gt;by reference&lt;/strong&gt; by group using no copies at all&lt;/li&gt; 
+ &lt;li&gt;fast and feature rich &lt;strong&gt;reshaping&lt;/strong&gt; data: &lt;strong&gt;&lt;a href=&quot;https://rdatatable.gitlab.io/data.table/reference/dcast.data.table.html&quot;&gt;&lt;code&gt;?dcast&lt;/code&gt;&lt;/a&gt;&lt;/strong&gt; (&lt;em&gt;pivot/wider/spread&lt;/em&gt;) and &lt;strong&gt;&lt;a href=&quot;https://rdatatable.gitlab.io/data.table/reference/melt.data.table.html&quot;&gt;&lt;code&gt;?melt&lt;/code&gt;&lt;/a&gt;&lt;/strong&gt; (&lt;em&gt;unpivot/longer/gather&lt;/em&gt;)&lt;/li&gt; 
+ &lt;li&gt;&lt;strong&gt;any R function from any R package&lt;/strong&gt; can be used in queries not just the subset of functions made available by a database backend, also columns of type &lt;code&gt;list&lt;/code&gt; are supported&lt;/li&gt; 
+ &lt;li&gt;has &lt;strong&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Dependency_hell&quot;&gt;no dependencies&lt;/a&gt;&lt;/strong&gt; at all other than base R itself, for simpler production/maintenance&lt;/li&gt; 
+ &lt;li&gt;the R dependency is &lt;strong&gt;as old as possible for as long as possible&lt;/strong&gt;, currently R 3.5.0 (2018), and we continuously test against that version&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Installation&lt;/h2&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;install.packages(&quot;data.table&quot;)
+
+# latest development version (only if newer available)
+data.table::update_dev_pkg()
+
+# latest development version (force install)
+install.packages(&quot;data.table&quot;, repos=&quot;https://rdatatable.gitlab.io/data.table&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;See &lt;a href=&quot;https://github.com/Rdatatable/data.table/wiki/Installation&quot;&gt;the Installation wiki&lt;/a&gt; for more details.&lt;/p&gt; 
+&lt;h2&gt;Usage&lt;/h2&gt; 
+&lt;p&gt;Use &lt;code&gt;data.table&lt;/code&gt; subset &lt;code&gt;[&lt;/code&gt; operator the same way you would use &lt;code&gt;data.frame&lt;/code&gt; one, but...&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;no need to prefix each column with &lt;code&gt;DT$&lt;/code&gt; (like &lt;code&gt;subset()&lt;/code&gt; and &lt;code&gt;with()&lt;/code&gt; but built-in)&lt;/li&gt; 
+ &lt;li&gt;any R expression using any package is allowed in &lt;code&gt;j&lt;/code&gt; argument, not just list of columns&lt;/li&gt; 
+ &lt;li&gt;extra argument &lt;code&gt;by&lt;/code&gt; to compute &lt;code&gt;j&lt;/code&gt; expression by group&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;library(data.table)
+DT = as.data.table(iris)
+
+# FROM[WHERE, SELECT, GROUP BY]
+# DT  [i,     j,      by]
+
+DT[Petal.Width &amp;gt; 1.0, mean(Petal.Length), by = Species]
+#      Species       V1
+#1: versicolor 4.362791
+#2:  virginica 5.552000
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;Getting started&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://cran.r-project.org/package=data.table/vignettes/datatable-intro.html&quot;&gt;Introduction to data.table&lt;/a&gt; vignette&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/Rdatatable/data.table/wiki/Getting-started&quot;&gt;Getting started&lt;/a&gt; wiki page&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://rdatatable.gitlab.io/data.table/reference/data.table.html#examples&quot;&gt;Examples&lt;/a&gt; produced by &lt;code&gt;example(data.table)&lt;/code&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h3&gt;Cheatsheets&lt;/h3&gt; 
+&lt;p&gt;&lt;a href=&quot;https://raw.githubusercontent.com/rstudio/cheatsheets/master/datatable.pdf&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/rstudio/cheatsheets/master/pngs/datatable.png&quot; width=&quot;615&quot; height=&quot;242&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;h2&gt;Community&lt;/h2&gt; 
+&lt;p&gt;&lt;code&gt;data.table&lt;/code&gt; is widely used by the R community. It is being directly used by hundreds of CRAN and Bioconductor packages, and indirectly by thousands. It is one of the &lt;a href=&quot;https://medium.datadriveninvestor.com/most-starred-and-forked-github-repos-for-r-in-data-science-fb87a54d2a6a&quot;&gt;top most starred&lt;/a&gt; R packages on GitHub, and was highly rated by the &lt;a href=&quot;http://depsy.org/package/r/data.table&quot;&gt;Depsy project&lt;/a&gt;. If you need help, the &lt;code&gt;data.table&lt;/code&gt; community is active on &lt;a href=&quot;https://stackoverflow.com/questions/tagged/data.table&quot;&gt;StackOverflow&lt;/a&gt;.&lt;/p&gt; 
+&lt;p&gt;A list of packages that significantly support, extend, or make use of &lt;code&gt;data.table&lt;/code&gt; can be found in the &lt;a href=&quot;https://github.com/Rdatatable/data.table/raw/master/Seal_of_Approval.md&quot;&gt;Seal of Approval&lt;/a&gt; document.&lt;/p&gt; 
+&lt;h3&gt;Stay up-to-date&lt;/h3&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;click the &lt;strong&gt;Watch&lt;/strong&gt; button at the top and right of GitHub project page&lt;/li&gt; 
+ &lt;li&gt;read &lt;a href=&quot;https://github.com/Rdatatable/data.table/raw/master/NEWS.md&quot;&gt;NEWS file&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;follow &lt;a href=&quot;https://x.com/hashtag/rdatatable&quot;&gt;#rdatatable&lt;/a&gt; and the &lt;a href=&quot;https://x.com/r_data_table&quot;&gt;r_data_table&lt;/a&gt; account on X/Twitter&lt;/li&gt; 
+ &lt;li&gt;follow &lt;a href=&quot;https://fosstodon.org/tags/rdatatable&quot;&gt;#rdatatable&lt;/a&gt; and the &lt;a href=&quot;https://fosstodon.org/@r_data_table&quot;&gt;r_data_table account&lt;/a&gt; on fosstodon&lt;/li&gt; 
+ &lt;li&gt;follow the &lt;a href=&quot;https://www.linkedin.com/company/data-table-community&quot;&gt;data.table community page&lt;/a&gt; on LinkedIn&lt;/li&gt; 
+ &lt;li&gt;watch recent &lt;a href=&quot;https://github.com/Rdatatable/data.table/wiki/Presentations&quot;&gt;Presentations&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;read recent &lt;a href=&quot;https://github.com/Rdatatable/data.table/wiki/Articles&quot;&gt;Articles&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;read posts on &lt;a href=&quot;https://rdatatable-community.github.io/The-Raft/&quot;&gt;The Raft&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h3&gt;Contributing&lt;/h3&gt; 
+&lt;p&gt;Guidelines for filing issues / pull requests: &lt;a href=&quot;https://github.com/Rdatatable/data.table/raw/master/.github/CONTRIBUTING.md&quot;&gt;Contribution Guidelines&lt;/a&gt;.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/2d21f0218eaf990402197eb776df4f109949547b361fef7dcfe94891c0e76b54/Rdatatable/data.table" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>tidyverse/dplyr</title>
+      <link>https://github.com/tidyverse/dplyr</link>
+      <description>&lt;p&gt;dplyr: A grammar of data manipulation&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://dplyr.tidyverse.org/&quot;&gt;https://dplyr.tidyverse.org/&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;dplyr &lt;a href=&quot;https://dplyr.tidyverse.org&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/tidyverse/dplyr/main/man/figures/logo.png&quot; align=&quot;right&quot; height=&quot;138&quot; /&gt;&lt;/a&gt;&lt;/h1&gt; 
+&lt;!-- badges: start --&gt; 
+&lt;p&gt;&lt;a href=&quot;https://cran.r-project.org/package=dplyr&quot;&gt;&lt;img src=&quot;https://www.r-pkg.org/badges/version/dplyr&quot; alt=&quot;CRAN
+status&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/tidyverse/dplyr/actions/workflows/R-CMD-check.yaml&quot;&gt;&lt;img src=&quot;https://github.com/tidyverse/dplyr/actions/workflows/R-CMD-check.yaml/badge.svg?sanitize=true&quot; alt=&quot;R-CMD-check&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://app.codecov.io/gh/tidyverse/dplyr&quot;&gt;&lt;img src=&quot;https://codecov.io/gh/tidyverse/dplyr/graph/badge.svg?sanitize=true&quot; alt=&quot;Codecov test
+coverage&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;!-- badges: end --&gt; 
+&lt;h2&gt;Overview&lt;/h2&gt; 
+&lt;p&gt;dplyr is a grammar of data manipulation, providing a consistent set of verbs that help you solve the most common data manipulation challenges:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;code&gt;mutate()&lt;/code&gt; adds new variables that are functions of existing variables&lt;/li&gt; 
+ &lt;li&gt;&lt;code&gt;select()&lt;/code&gt; picks variables based on their names.&lt;/li&gt; 
+ &lt;li&gt;&lt;code&gt;filter()&lt;/code&gt; picks cases based on their values.&lt;/li&gt; 
+ &lt;li&gt;&lt;code&gt;summarise()&lt;/code&gt; reduces multiple values down to a single summary.&lt;/li&gt; 
+ &lt;li&gt;&lt;code&gt;arrange()&lt;/code&gt; changes the ordering of the rows.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;These all combine naturally with &lt;code&gt;group_by()&lt;/code&gt; which allows you to perform any operation “by group”. You can learn more about them in &lt;code&gt;vignette(&quot;dplyr&quot;)&lt;/code&gt;. As well as these single-table verbs, dplyr also provides a variety of two-table verbs, which you can learn about in &lt;code&gt;vignette(&quot;two-table&quot;)&lt;/code&gt;.&lt;/p&gt; 
+&lt;p&gt;If you are new to dplyr, the best place to start is the &lt;a href=&quot;https://r4ds.hadley.nz/data-transform&quot;&gt;data transformation chapter&lt;/a&gt; in R for Data Science.&lt;/p&gt; 
+&lt;h2&gt;Backends&lt;/h2&gt; 
+&lt;p&gt;In addition to data frames/tibbles, dplyr makes working with other computational backends accessible and efficient. Below is a list of alternative backends:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;a href=&quot;https://arrow.apache.org/docs/r/&quot;&gt;arrow&lt;/a&gt; for larger-than-memory datasets, including on remote cloud storage like AWS S3, using the Apache Arrow C++ engine, &lt;a href=&quot;https://arrow.apache.org/docs/cpp/acero/overview.html&quot;&gt;Acero&lt;/a&gt;.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;a href=&quot;https://dbplyr.tidyverse.org/&quot;&gt;dbplyr&lt;/a&gt; for data stored in a relational database. Translates your dplyr code to SQL.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;a href=&quot;https://dtplyr.tidyverse.org/&quot;&gt;dtplyr&lt;/a&gt; for large, in-memory datasets. Translates your dplyr code to high performance &lt;a href=&quot;https://rdatatable.gitlab.io/data.table/&quot;&gt;data.table&lt;/a&gt; code.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;a href=&quot;https://duckplyr.tidyverse.org/&quot;&gt;duckplyr&lt;/a&gt; for large, in-memory datasets. Translates your dplyr code to high performance &lt;a href=&quot;https://duckdb.org&quot;&gt;duckdb&lt;/a&gt; queries with zero extra copies and an automatic R fallback when translation isn’t possible.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;a href=&quot;https://spark.posit.co/&quot;&gt;sparklyr&lt;/a&gt; for very large datasets stored in &lt;a href=&quot;https://spark.apache.org&quot;&gt;Apache Spark&lt;/a&gt;.&lt;/p&gt; &lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Installation&lt;/h2&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;# The easiest way to get dplyr is to install the whole tidyverse:
+install.packages(&quot;tidyverse&quot;)
+
+# Alternatively, install just dplyr:
+install.packages(&quot;dplyr&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;Development version&lt;/h3&gt; 
+&lt;p&gt;To get a bug fix or to use a feature from the development version, you can install the development version of dplyr from GitHub.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;# install.packages(&quot;pak&quot;)
+pak::pak(&quot;tidyverse/dplyr&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;Cheat Sheet&lt;/h2&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/rstudio/cheatsheets/raw/main/data-transformation.pdf&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/rstudio/cheatsheets/main/pngs/thumbnails/data-transformation-cheatsheet-thumbs.png&quot; width=&quot;630&quot; height=&quot;252&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;h2&gt;Usage&lt;/h2&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;library(dplyr)
+
+starwars |&amp;gt;
+  filter(species == &quot;Droid&quot;)
+#&amp;gt; # A tibble: 6 × 14
+#&amp;gt;   name   height  mass hair_color skin_color  eye_color birth_year sex   gender  
+#&amp;gt;   &amp;lt;chr&amp;gt;   &amp;lt;int&amp;gt; &amp;lt;dbl&amp;gt; &amp;lt;chr&amp;gt;      &amp;lt;chr&amp;gt;       &amp;lt;chr&amp;gt;          &amp;lt;dbl&amp;gt; &amp;lt;chr&amp;gt; &amp;lt;chr&amp;gt;   
+#&amp;gt; 1 C-3PO     167    75 &amp;lt;NA&amp;gt;       gold        yellow           112 none  masculi…
+#&amp;gt; 2 R2-D2      96    32 &amp;lt;NA&amp;gt;       white, blue red               33 none  masculi…
+#&amp;gt; 3 R5-D4      97    32 &amp;lt;NA&amp;gt;       white, red  red               NA none  masculi…
+#&amp;gt; 4 IG-88     200   140 none       metal       red               15 none  masculi…
+#&amp;gt; 5 R4-P17     96    NA none       silver, red red, blue         NA none  feminine
+#&amp;gt; # ℹ 1 more row
+#&amp;gt; # ℹ 5 more variables: homeworld &amp;lt;chr&amp;gt;, species &amp;lt;chr&amp;gt;, films &amp;lt;list&amp;gt;,
+#&amp;gt; #   vehicles &amp;lt;list&amp;gt;, starships &amp;lt;list&amp;gt;
+
+starwars |&amp;gt;
+  select(name, ends_with(&quot;color&quot;))
+#&amp;gt; # A tibble: 87 × 4
+#&amp;gt;   name           hair_color skin_color  eye_color
+#&amp;gt;   &amp;lt;chr&amp;gt;          &amp;lt;chr&amp;gt;      &amp;lt;chr&amp;gt;       &amp;lt;chr&amp;gt;    
+#&amp;gt; 1 Luke Skywalker blond      fair        blue     
+#&amp;gt; 2 C-3PO          &amp;lt;NA&amp;gt;       gold        yellow   
+#&amp;gt; 3 R2-D2          &amp;lt;NA&amp;gt;       white, blue red      
+#&amp;gt; 4 Darth Vader    none       white       yellow   
+#&amp;gt; 5 Leia Organa    brown      light       brown    
+#&amp;gt; # ℹ 82 more rows
+
+starwars |&amp;gt;
+  mutate(name, bmi = mass / ((height / 100)^2)) |&amp;gt;
+  select(name:mass, bmi)
+#&amp;gt; # A tibble: 87 × 4
+#&amp;gt;   name           height  mass   bmi
+#&amp;gt;   &amp;lt;chr&amp;gt;           &amp;lt;int&amp;gt; &amp;lt;dbl&amp;gt; &amp;lt;dbl&amp;gt;
+#&amp;gt; 1 Luke Skywalker    172    77  26.0
+#&amp;gt; 2 C-3PO             167    75  26.9
+#&amp;gt; 3 R2-D2              96    32  34.7
+#&amp;gt; 4 Darth Vader       202   136  33.3
+#&amp;gt; 5 Leia Organa       150    49  21.8
+#&amp;gt; # ℹ 82 more rows
+
+starwars |&amp;gt;
+  arrange(desc(mass))
+#&amp;gt; # A tibble: 87 × 14
+#&amp;gt;   name      height  mass hair_color skin_color eye_color birth_year sex   gender
+#&amp;gt;   &amp;lt;chr&amp;gt;      &amp;lt;int&amp;gt; &amp;lt;dbl&amp;gt; &amp;lt;chr&amp;gt;      &amp;lt;chr&amp;gt;      &amp;lt;chr&amp;gt;          &amp;lt;dbl&amp;gt; &amp;lt;chr&amp;gt; &amp;lt;chr&amp;gt; 
+#&amp;gt; 1 Jabba De…    175  1358 &amp;lt;NA&amp;gt;       green-tan… orange         600   herm… mascu…
+#&amp;gt; 2 Grievous     216   159 none       brown, wh… green, y…       NA   male  mascu…
+#&amp;gt; 3 IG-88        200   140 none       metal      red             15   none  mascu…
+#&amp;gt; 4 Darth Va…    202   136 none       white      yellow          41.9 male  mascu…
+#&amp;gt; 5 Tarfful      234   136 brown      brown      blue            NA   male  mascu…
+#&amp;gt; # ℹ 82 more rows
+#&amp;gt; # ℹ 5 more variables: homeworld &amp;lt;chr&amp;gt;, species &amp;lt;chr&amp;gt;, films &amp;lt;list&amp;gt;,
+#&amp;gt; #   vehicles &amp;lt;list&amp;gt;, starships &amp;lt;list&amp;gt;
+
+starwars |&amp;gt;
+  group_by(species) |&amp;gt;
+  summarise(
+    n = n(),
+    mass = mean(mass, na.rm = TRUE)
+  ) |&amp;gt;
+  filter(
+    n &amp;gt; 1,
+    mass &amp;gt; 50
+  )
+#&amp;gt; # A tibble: 9 × 3
+#&amp;gt;   species      n  mass
+#&amp;gt;   &amp;lt;chr&amp;gt;    &amp;lt;int&amp;gt; &amp;lt;dbl&amp;gt;
+#&amp;gt; 1 Droid        6  69.8
+#&amp;gt; 2 Gungan       3  74  
+#&amp;gt; 3 Human       35  81.3
+#&amp;gt; 4 Kaminoan     2  88  
+#&amp;gt; 5 Mirialan     2  53.1
+#&amp;gt; # ℹ 4 more rows
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;Getting help&lt;/h2&gt; 
+&lt;p&gt;If you encounter a clear bug, please file an issue with a minimal reproducible example on &lt;a href=&quot;https://github.com/tidyverse/dplyr/issues&quot;&gt;GitHub&lt;/a&gt;. For questions and other discussion, please use &lt;a href=&quot;https://forum.posit.co/&quot;&gt;forum.posit.co&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Code of conduct&lt;/h2&gt; 
+&lt;p&gt;Please note that this project is released with a &lt;a href=&quot;https://dplyr.tidyverse.org/CODE_OF_CONDUCT&quot;&gt;Contributor Code of Conduct&lt;/a&gt;. By participating in this project you agree to abide by its terms.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/330a8e2e0787fda06bd79fbd35fa0417a73126a4d9c24deaa67debd8d15028a1/tidyverse/dplyr" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>sparklyr/sparklyr</title>
+      <link>https://github.com/sparklyr/sparklyr</link>
+      <description>&lt;p&gt;R interface for Apache Spark&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://spark.posit.co/&quot;&gt;https://spark.posit.co/&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;sparklyr: R interface for Apache Spark&lt;/h1&gt; 
+&lt;!-- README.md is generated from README.Rmd. Please edit that file --&gt; 
+&lt;!-- badges: start --&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/sparklyr/sparklyr/actions/workflows/R-CMD-check.yaml&quot;&gt;&lt;img src=&quot;https://github.com/sparklyr/sparklyr/actions/workflows/R-CMD-check.yaml/badge.svg?sanitize=true&quot; alt=&quot;R-CMD-check&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://github.com/sparklyr/sparklyr/actions/workflows/spark-tests.yaml&quot;&gt;&lt;img src=&quot;https://github.com/sparklyr/sparklyr/actions/workflows/spark-tests.yaml/badge.svg?sanitize=true&quot; alt=&quot;Spark-Tests&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://CRAN.R-project.org/package=sparklyr&quot;&gt;&lt;img src=&quot;https://www.r-pkg.org/badges/version/sparklyr&quot; alt=&quot;CRAN
+status&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://app.codecov.io/gh/sparklyr/sparklyr?branch=main&quot;&gt;&lt;img src=&quot;https://codecov.io/gh/sparklyr/sparklyr/branch/main/graph/badge.svg?sanitize=true&quot; alt=&quot;Codecov test
+coverage&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;!-- badges: end --&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Install and connect to &lt;a href=&quot;https://spark.apache.org/&quot;&gt;Spark&lt;/a&gt; using YARN, Mesos, Livy or Kubernetes.&lt;/li&gt; 
+ &lt;li&gt;Use &lt;a href=&quot;https://raw.githubusercontent.com/sparklyr/sparklyr/main/#using-dplyr&quot;&gt;dplyr&lt;/a&gt; to filter and aggregate Spark datasets and &lt;a href=&quot;https://spark.posit.co/guides/streaming/&quot;&gt;streams&lt;/a&gt; then bring them into R for analysis and visualization.&lt;/li&gt; 
+ &lt;li&gt;Create interoperable machine learning &lt;a href=&quot;https://spark.posit.co/guides/pipelines.html&quot;&gt;pipelines&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;Create &lt;a href=&quot;https://raw.githubusercontent.com/sparklyr/sparklyr/main/#extensions&quot;&gt;extensions&lt;/a&gt; that call the full Spark API or run &lt;a href=&quot;https://raw.githubusercontent.com/sparklyr/sparklyr/main/#distributed-r&quot;&gt;distributed R&lt;/a&gt; code to support new functionality.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Table of Contents&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/sparklyr/sparklyr/main/#installation&quot;&gt;Installation&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/sparklyr/sparklyr/main/#connecting-to-spark&quot;&gt;Connecting to Spark&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/sparklyr/sparklyr/main/#using-dplyr&quot;&gt;Using dplyr&lt;/a&gt; 
+  &lt;ul&gt; 
+   &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/sparklyr/sparklyr/main/#window-functions&quot;&gt;Window Functions&lt;/a&gt;&lt;/li&gt; 
+  &lt;/ul&gt; &lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/sparklyr/sparklyr/main/#using-sql&quot;&gt;Using SQL&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/sparklyr/sparklyr/main/#machine-learning&quot;&gt;Machine Learning&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/sparklyr/sparklyr/main/#reading-and-writing-data&quot;&gt;Reading and Writing Data&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/sparklyr/sparklyr/main/#distributed-r&quot;&gt;Distributed R&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/sparklyr/sparklyr/main/#extensions&quot;&gt;Extensions&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/sparklyr/sparklyr/main/#table-utilities&quot;&gt;Table Utilities&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/sparklyr/sparklyr/main/#connection-utilities&quot;&gt;Connection Utilities&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/sparklyr/sparklyr/main/#rstudio-ide&quot;&gt;RStudio IDE&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/sparklyr/sparklyr/main/#using-h2o&quot;&gt;Using H2O&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/sparklyr/sparklyr/main/#connecting-through-livy&quot;&gt;Connecting through Livy&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://raw.githubusercontent.com/sparklyr/sparklyr/main/#connecting-through-databricks-connect-v2&quot;&gt;Connecting through Databricks Connect&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;Installation&lt;/h2&gt; 
+&lt;p&gt;You can install the &lt;strong&gt;sparklyr&lt;/strong&gt; package from &lt;a href=&quot;https://CRAN.r-project.org&quot;&gt;CRAN&lt;/a&gt; as follows:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;install.packages(&quot;sparklyr&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;You should also install a local version of Spark for development purposes:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;library(sparklyr)
+spark_install()
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;To upgrade to the latest version of sparklyr, run the following command and restart your r session:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;install.packages(&quot;devtools&quot;)
+devtools::install_github(&quot;sparklyr/sparklyr&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;Connecting to Spark&lt;/h2&gt; 
+&lt;p&gt;You can connect to both local instances of Spark as well as remote Spark clusters. Here we’ll connect to a local instance of Spark via the &lt;a href=&quot;https://spark.posit.co/packages/sparklyr/latest/reference/spark-connections.html&quot;&gt;spark_connect&lt;/a&gt; function:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;library(sparklyr)
+sc &amp;lt;- spark_connect(master = &quot;local&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;The returned Spark connection (&lt;code&gt;sc&lt;/code&gt;) provides a remote dplyr data source to the Spark cluster.&lt;/p&gt; 
+&lt;p&gt;For more information on connecting to remote Spark clusters see the &lt;a href=&quot;https://spark.posit.co/deployment.html&quot;&gt;Deployment&lt;/a&gt; section of the sparklyr website.&lt;/p&gt; 
+&lt;h2&gt;Using dplyr&lt;/h2&gt; 
+&lt;p&gt;We can now use all of the available dplyr verbs against the tables within the cluster.&lt;/p&gt; 
+&lt;p&gt;We’ll start by copying some datasets from R into the Spark cluster (note that you may need to install the nycflights13 and Lahman packages in order to execute this code):&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;install.packages(c(&quot;nycflights13&quot;, &quot;Lahman&quot;))
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;library(dplyr)
+iris_tbl &amp;lt;- copy_to(sc, iris, overwrite = TRUE)
+flights_tbl &amp;lt;- copy_to(sc, nycflights13::flights, &quot;flights&quot;, overwrite = TRUE)
+batting_tbl &amp;lt;- copy_to(sc, Lahman::Batting, &quot;batting&quot;, overwrite = TRUE)
+src_tbls(sc)
+#&amp;gt; [1] &quot;batting&quot; &quot;flights&quot; &quot;iris&quot;
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;To start with here’s a simple filtering example:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;# filter by departure delay and print the first few records
+flights_tbl %&amp;gt;% filter(dep_delay == 2)
+#&amp;gt; # Source:   SQL [?? x 19]
+#&amp;gt; # Database: spark_connection
+#&amp;gt;     year month   day dep_time sched_dep_time dep_delay
+#&amp;gt;    &amp;lt;int&amp;gt; &amp;lt;int&amp;gt; &amp;lt;int&amp;gt;    &amp;lt;int&amp;gt;          &amp;lt;int&amp;gt;     &amp;lt;dbl&amp;gt;
+#&amp;gt;  1  2013     1     1      517            515         2
+#&amp;gt;  2  2013     1     1      542            540         2
+#&amp;gt;  3  2013     1     1      702            700         2
+#&amp;gt;  4  2013     1     1      715            713         2
+#&amp;gt;  5  2013     1     1      752            750         2
+#&amp;gt;  6  2013     1     1      917            915         2
+#&amp;gt;  7  2013     1     1      932            930         2
+#&amp;gt;  8  2013     1     1     1028           1026         2
+#&amp;gt;  9  2013     1     1     1042           1040         2
+#&amp;gt; 10  2013     1     1     1231           1229         2
+#&amp;gt; # ℹ more rows
+#&amp;gt; # ℹ 13 more variables: arr_time &amp;lt;int&amp;gt;,
+#&amp;gt; #   sched_arr_time &amp;lt;int&amp;gt;, arr_delay &amp;lt;dbl&amp;gt;, carrier &amp;lt;chr&amp;gt;,
+#&amp;gt; #   flight &amp;lt;int&amp;gt;, tailnum &amp;lt;chr&amp;gt;, origin &amp;lt;chr&amp;gt;, dest &amp;lt;chr&amp;gt;,
+#&amp;gt; #   air_time &amp;lt;dbl&amp;gt;, distance &amp;lt;dbl&amp;gt;, hour &amp;lt;dbl&amp;gt;,
+#&amp;gt; #   minute &amp;lt;dbl&amp;gt;, time_hour &amp;lt;dttm&amp;gt;
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;&lt;a href=&quot;https://spark.posit.co/guides/dplyr.html&quot;&gt;Introduction to dplyr&lt;/a&gt; provides additional &lt;code&gt;dplyr&lt;/code&gt; examples you can try. For example, consider the last example from the tutorial which plots data on flight delays:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;delay &amp;lt;- flights_tbl %&amp;gt;%
+  group_by(tailnum) %&amp;gt;%
+  summarise(count = n(), dist = mean(distance), delay = mean(arr_delay)) %&amp;gt;%
+  filter(count &amp;gt; 20, dist &amp;lt; 2000, !is.na(delay)) %&amp;gt;%
+  collect()
+
+# plot delays
+library(ggplot2)
+ggplot(delay, aes(dist, delay)) +
+  geom_point(aes(size = count), alpha = 1/2) +
+  geom_smooth() +
+  scale_size_area(max_size = 2)
+#&amp;gt; `geom_smooth()` using method = &#39;gam&#39; and formula = &#39;y ~
+#&amp;gt; s(x, bs = &quot;cs&quot;)&#39;
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;img src=&quot;https://raw.githubusercontent.com/sparklyr/sparklyr/main/tools/readme/dplyr-ggplot2-1.png&quot; width=&quot;100%&quot; /&gt; 
+&lt;h3&gt;Window Functions&lt;/h3&gt; 
+&lt;p&gt;dplyr &lt;a href=&quot;https://spark.posit.co/guides/dplyr.html#grouping&quot;&gt;window functions&lt;/a&gt; are also supported, for example:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;batting_tbl %&amp;gt;%
+  select(playerID, yearID, teamID, G, AB:H) %&amp;gt;%
+  arrange(playerID, yearID, teamID) %&amp;gt;%
+  group_by(playerID) %&amp;gt;%
+  filter(min_rank(desc(H)) &amp;lt;= 2 &amp;amp; H &amp;gt; 0)
+#&amp;gt; # Source:     SQL [?? x 7]
+#&amp;gt; # Database:   spark_connection
+#&amp;gt; # Groups:     playerID
+#&amp;gt; # Ordered by: playerID, yearID, teamID
+#&amp;gt;    playerID  yearID teamID     G    AB     R     H
+#&amp;gt;    &amp;lt;chr&amp;gt;      &amp;lt;int&amp;gt; &amp;lt;chr&amp;gt;  &amp;lt;int&amp;gt; &amp;lt;int&amp;gt; &amp;lt;int&amp;gt; &amp;lt;int&amp;gt;
+#&amp;gt;  1 abadijo01   1875 PH3       11    45     3    10
+#&amp;gt;  2 abadijo01   1875 BR2        1     4     1     1
+#&amp;gt;  3 abbeybe01   1896 BRO       25    63     7    12
+#&amp;gt;  4 abbeybe01   1892 WAS       27    75     5     9
+#&amp;gt;  5 abbeych01   1894 WAS      129   523    95   164
+#&amp;gt;  6 abbeych01   1895 WAS      133   516   102   142
+#&amp;gt;  7 abbotfr01   1903 CLE       77   255    25    60
+#&amp;gt;  8 abbotfr01   1905 PHI       42   128     9    25
+#&amp;gt;  9 abbotky01   1992 PHI       31    29     1     2
+#&amp;gt; 10 abbotky01   1995 PHI       18     2     1     1
+#&amp;gt; # ℹ more rows
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;For additional documentation on using dplyr with Spark see the &lt;a href=&quot;https://spark.posit.co/dplyr.html&quot;&gt;dplyr&lt;/a&gt; section of the sparklyr website.&lt;/p&gt; 
+&lt;h2&gt;Using SQL&lt;/h2&gt; 
+&lt;p&gt;It’s also possible to execute SQL queries directly against tables within a Spark cluster. The &lt;code&gt;spark_connection&lt;/code&gt; object implements a &lt;a href=&quot;https://github.com/r-dbi/DBI&quot;&gt;DBI&lt;/a&gt; interface for Spark, so you can use &lt;code&gt;dbGetQuery()&lt;/code&gt; to execute SQL and return the result as an R data frame:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;library(DBI)
+iris_preview &amp;lt;- dbGetQuery(sc, &quot;SELECT * FROM iris LIMIT 10&quot;)
+iris_preview
+#&amp;gt;    Sepal_Length Sepal_Width Petal_Length Petal_Width
+#&amp;gt; 1           5.1         3.5          1.4         0.2
+#&amp;gt; 2           4.9         3.0          1.4         0.2
+#&amp;gt; 3           4.7         3.2          1.3         0.2
+#&amp;gt; 4           4.6         3.1          1.5         0.2
+#&amp;gt; 5           5.0         3.6          1.4         0.2
+#&amp;gt; 6           5.4         3.9          1.7         0.4
+#&amp;gt; 7           4.6         3.4          1.4         0.3
+#&amp;gt; 8           5.0         3.4          1.5         0.2
+#&amp;gt; 9           4.4         2.9          1.4         0.2
+#&amp;gt; 10          4.9         3.1          1.5         0.1
+#&amp;gt;    Species
+#&amp;gt; 1   setosa
+#&amp;gt; 2   setosa
+#&amp;gt; 3   setosa
+#&amp;gt; 4   setosa
+#&amp;gt; 5   setosa
+#&amp;gt; 6   setosa
+#&amp;gt; 7   setosa
+#&amp;gt; 8   setosa
+#&amp;gt; 9   setosa
+#&amp;gt; 10  setosa
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;Machine Learning&lt;/h2&gt; 
+&lt;p&gt;You can orchestrate machine learning algorithms in a Spark cluster via the &lt;a href=&quot;https://spark.apache.org/docs/latest/mllib-guide.html&quot;&gt;machine learning&lt;/a&gt; functions within &lt;strong&gt;sparklyr&lt;/strong&gt;. These functions connect to a set of high-level APIs built on top of DataFrames that help you create and tune machine learning workflows.&lt;/p&gt; 
+&lt;p&gt;Here’s an example where we use &lt;a href=&quot;https://spark.posit.co/packages/sparklyr/latest/reference/ml_linear_regression/&quot;&gt;ml_linear_regression&lt;/a&gt; to fit a linear regression model. We’ll use the built-in &lt;code&gt;mtcars&lt;/code&gt; dataset, and see if we can predict a car’s fuel consumption (&lt;code&gt;mpg&lt;/code&gt;) based on its weight (&lt;code&gt;wt&lt;/code&gt;), and the number of cylinders the engine contains (&lt;code&gt;cyl&lt;/code&gt;). We’ll assume in each case that the relationship between &lt;code&gt;mpg&lt;/code&gt; and each of our features is linear.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;# copy mtcars into spark
+mtcars_tbl &amp;lt;- copy_to(sc, mtcars, overwrite = TRUE)
+
+# transform our data set, and then partition into &#39;training&#39;, &#39;test&#39;
+partitions &amp;lt;- mtcars_tbl %&amp;gt;%
+  filter(hp &amp;gt;= 100) %&amp;gt;%
+  mutate(cyl8 = cyl == 8) %&amp;gt;%
+  sdf_partition(training = 0.5, test = 0.5, seed = 1099)
+
+# fit a linear model to the training dataset
+fit &amp;lt;- partitions$training %&amp;gt;%
+  ml_linear_regression(response = &quot;mpg&quot;, features = c(&quot;wt&quot;, &quot;cyl&quot;))
+fit
+#&amp;gt; Formula: mpg ~ wt + cyl
+#&amp;gt; 
+#&amp;gt; Coefficients:
+#&amp;gt; (Intercept)          wt         cyl 
+#&amp;gt;  37.1464554  -4.3408005  -0.5830515
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;For linear regression models produced by Spark, we can use &lt;code&gt;summary()&lt;/code&gt; to learn a bit more about the quality of our fit, and the statistical significance of each of our predictors.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;summary(fit)
+#&amp;gt; Deviance Residuals:
+#&amp;gt;     Min      1Q  Median      3Q     Max 
+#&amp;gt; -2.5134 -0.9158 -0.1683  1.1503  2.1534 
+#&amp;gt; 
+#&amp;gt; Coefficients:
+#&amp;gt; (Intercept)          wt         cyl 
+#&amp;gt;  37.1464554  -4.3408005  -0.5830515 
+#&amp;gt; 
+#&amp;gt; R-Squared: 0.9428
+#&amp;gt; Root Mean Squared Error: 1.409
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Spark machine learning supports a wide array of algorithms and feature transformations and as illustrated above it’s easy to chain these functions together with dplyr pipelines. To learn more see the &lt;a href=&quot;https://spark.posit.co/mlib/&quot;&gt;machine learning&lt;/a&gt; section.&lt;/p&gt; 
+&lt;h2&gt;Reading and Writing Data&lt;/h2&gt; 
+&lt;p&gt;You can read and write data in CSV, JSON, and Parquet formats. Data can be stored in HDFS, S3, or on the local filesystem of cluster nodes.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;temp_csv &amp;lt;- tempfile(fileext = &quot;.csv&quot;)
+temp_parquet &amp;lt;- tempfile(fileext = &quot;.parquet&quot;)
+temp_json &amp;lt;- tempfile(fileext = &quot;.json&quot;)
+
+spark_write_csv(iris_tbl, temp_csv)
+iris_csv_tbl &amp;lt;- spark_read_csv(sc, &quot;iris_csv&quot;, temp_csv)
+
+spark_write_parquet(iris_tbl, temp_parquet)
+iris_parquet_tbl &amp;lt;- spark_read_parquet(sc, &quot;iris_parquet&quot;, temp_parquet)
+
+spark_write_json(iris_tbl, temp_json)
+iris_json_tbl &amp;lt;- spark_read_json(sc, &quot;iris_json&quot;, temp_json)
+
+src_tbls(sc)
+#&amp;gt; [1] &quot;batting&quot;      &quot;flights&quot;      &quot;iris&quot;        
+#&amp;gt; [4] &quot;iris_csv&quot;     &quot;iris_json&quot;    &quot;iris_parquet&quot;
+#&amp;gt; [7] &quot;mtcars&quot;
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;Distributed R&lt;/h2&gt; 
+&lt;p&gt;You can execute arbitrary r code across your cluster using &lt;code&gt;spark_apply()&lt;/code&gt;. For example, we can apply &lt;code&gt;rgamma&lt;/code&gt; over &lt;code&gt;iris&lt;/code&gt; as follows:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;spark_apply(iris_tbl, function(data) {
+  data[1:4] + rgamma(1,2)
+})
+#&amp;gt; # Source:   table&amp;lt;`sparklyr_tmp__752f1c17_51c6_45bc_a22e_fa06e1ebac58`&amp;gt; [?? x 4]
+#&amp;gt; # Database: spark_connection
+#&amp;gt;    Sepal_Length Sepal_Width Petal_Length Petal_Width
+#&amp;gt;           &amp;lt;dbl&amp;gt;       &amp;lt;dbl&amp;gt;        &amp;lt;dbl&amp;gt;       &amp;lt;dbl&amp;gt;
+#&amp;gt;  1        10.1         8.48         6.38        5.18
+#&amp;gt;  2         9.88        7.98         6.38        5.18
+#&amp;gt;  3         9.68        8.18         6.28        5.18
+#&amp;gt;  4         9.58        8.08         6.48        5.18
+#&amp;gt;  5         9.98        8.58         6.38        5.18
+#&amp;gt;  6        10.4         8.88         6.68        5.38
+#&amp;gt;  7         9.58        8.38         6.38        5.28
+#&amp;gt;  8         9.98        8.38         6.48        5.18
+#&amp;gt;  9         9.38        7.88         6.38        5.18
+#&amp;gt; 10         9.88        8.08         6.48        5.08
+#&amp;gt; # ℹ more rows
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;You can also group by columns to perform an operation over each group of rows and make use of any package within the closure:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;spark_apply(
+  iris_tbl,
+  function(e) broom::tidy(lm(Petal_Width ~ Petal_Length, e)),
+  columns = c(&quot;term&quot;, &quot;estimate&quot;, &quot;std.error&quot;, &quot;statistic&quot;, &quot;p.value&quot;),
+  group_by = &quot;Species&quot;
+)
+#&amp;gt; # Source:   table&amp;lt;`sparklyr_tmp__11d902f5_6218_41db_85dd_72c5ebe98eab`&amp;gt; [?? x 6]
+#&amp;gt; # Database: spark_connection
+#&amp;gt;   Species    term      estimate std.error statistic  p.value
+#&amp;gt;   &amp;lt;chr&amp;gt;      &amp;lt;chr&amp;gt;        &amp;lt;dbl&amp;gt;     &amp;lt;dbl&amp;gt;     &amp;lt;dbl&amp;gt;    &amp;lt;dbl&amp;gt;
+#&amp;gt; 1 versicolor (Interce…  -0.0843    0.161     -0.525 6.02e- 1
+#&amp;gt; 2 versicolor Petal_Le…   0.331     0.0375     8.83  1.27e-11
+#&amp;gt; 3 virginica  (Interce…   1.14      0.379      2.99  4.34e- 3
+#&amp;gt; 4 virginica  Petal_Le…   0.160     0.0680     2.36  2.25e- 2
+#&amp;gt; 5 setosa     (Interce…  -0.0482    0.122     -0.396 6.94e- 1
+#&amp;gt; 6 setosa     Petal_Le…   0.201     0.0826     2.44  1.86e- 2
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;Extensions&lt;/h2&gt; 
+&lt;p&gt;The facilities used internally by sparklyr for its &lt;code&gt;dplyr&lt;/code&gt; and machine learning interfaces are available to extension packages. Since Spark is a general purpose cluster computing system there are many potential applications for extensions (e.g.&amp;nbsp; interfaces to custom machine learning pipelines, interfaces to 3rd party Spark packages, etc.).&lt;/p&gt; 
+&lt;p&gt;Here’s a simple example that wraps a Spark text file line counting function with an R function:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;# write a CSV
+tempfile &amp;lt;- tempfile(fileext = &quot;.csv&quot;)
+write.csv(nycflights13::flights, tempfile, row.names = FALSE, na = &quot;&quot;)
+
+# define an R interface to Spark line counting
+count_lines &amp;lt;- function(sc, path) {
+  spark_context(sc) %&amp;gt;%
+    invoke(&quot;textFile&quot;, path, 1L) %&amp;gt;%
+      invoke(&quot;count&quot;)
+}
+
+# call spark to count the lines of the CSV
+count_lines(sc, tempfile)
+#&amp;gt; [1] 336777
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;To learn more about creating extensions see the &lt;a href=&quot;https://spark.posit.co/guides/extensions.html&quot;&gt;Extensions&lt;/a&gt; section of the sparklyr website.&lt;/p&gt; 
+&lt;h2&gt;Table Utilities&lt;/h2&gt; 
+&lt;p&gt;You can cache a table into memory with:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;tbl_cache(sc, &quot;batting&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;and unload from memory using:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;tbl_uncache(sc, &quot;batting&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;Connection Utilities&lt;/h2&gt; 
+&lt;p&gt;You can view the Spark web console using the &lt;code&gt;spark_web()&lt;/code&gt; function:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;spark_web(sc)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;You can show the log using the &lt;code&gt;spark_log()&lt;/code&gt; function:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;spark_log(sc, n = 10)
+#&amp;gt; {&quot;ts&quot;:&quot;2025-03-18T05:33:03.487Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;msg&quot;:&quot;Running task 0.0 in stage 90.0 (TID 127)&quot;,&quot;context&quot;:{&quot;task_name&quot;:&quot;task 0.0 in stage 90.0 (TID 127)&quot;},&quot;logger&quot;:&quot;Executor&quot;}
+#&amp;gt; {&quot;ts&quot;:&quot;2025-03-18T05:33:03.491Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;msg&quot;:&quot;Task (TID 127) input split: file:/var/folders/y_/f_0cx_291nl0s8h26t4jg6ch0000gp/T/RtmpTDeQSI/fileaff16a4bc7cf.csv:0+33313106&quot;,&quot;context&quot;:{&quot;input_split&quot;:&quot;file:/var/folders/y_/f_0cx_291nl0s8h26t4jg6ch0000gp/T/RtmpTDeQSI/fileaff16a4bc7cf.csv:0+33313106&quot;,&quot;task_id&quot;:&quot;127&quot;,&quot;task_name&quot;:&quot;task 0.0 in stage 90.0 (TID 127)&quot;},&quot;logger&quot;:&quot;HadoopRDD&quot;}
+#&amp;gt; {&quot;ts&quot;:&quot;2025-03-18T05:33:03.597Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;msg&quot;:&quot;Finished task 0.0 in stage 90.0 (TID 127). 1078 bytes result sent to driver&quot;,&quot;context&quot;:{&quot;num_bytes&quot;:&quot;1078&quot;,&quot;task_name&quot;:&quot;task 0.0 in stage 90.0 (TID 127)&quot;},&quot;logger&quot;:&quot;Executor&quot;}
+#&amp;gt; {&quot;ts&quot;:&quot;2025-03-18T05:33:03.598Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;msg&quot;:&quot;Finished task 0.0 in stage 90.0 (TID 127) in 116 ms on localhost (executor driver) (1/1)&quot;,&quot;context&quot;:{&quot;duration&quot;:&quot;116&quot;,&quot;executor_id&quot;:&quot;driver&quot;,&quot;host&quot;:&quot;localhost&quot;,&quot;num_successful_tasks&quot;:&quot;1&quot;,&quot;num_tasks&quot;:&quot;1&quot;,&quot;task_name&quot;:&quot;task 0.0 in stage 90.0 (TID 127)&quot;},&quot;logger&quot;:&quot;TaskSetManager&quot;}
+#&amp;gt; {&quot;ts&quot;:&quot;2025-03-18T05:33:03.598Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;msg&quot;:&quot;Removed TaskSet 90.0 whose tasks have all completed, from pool &quot;,&quot;context&quot;:{&quot;pool_name&quot;:&quot;&quot;,&quot;stage_attempt&quot;:&quot;0&quot;,&quot;stage_id&quot;:&quot;90&quot;},&quot;logger&quot;:&quot;TaskSchedulerImpl&quot;}
+#&amp;gt; {&quot;ts&quot;:&quot;2025-03-18T05:33:03.598Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;msg&quot;:&quot;ResultStage 90 (count at NativeMethodAccessorImpl.java:0) finished in 118 ms&quot;,&quot;context&quot;:{&quot;stage&quot;:&quot;ResultStage 90&quot;,&quot;stage_name&quot;:&quot;count at NativeMethodAccessorImpl.java:0&quot;,&quot;time_units&quot;:&quot;118&quot;},&quot;logger&quot;:&quot;DAGScheduler&quot;}
+#&amp;gt; {&quot;ts&quot;:&quot;2025-03-18T05:33:03.598Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;msg&quot;:&quot;Job 74 is finished. Cancelling potential speculative or zombie tasks for this job&quot;,&quot;context&quot;:{&quot;job_id&quot;:&quot;74&quot;},&quot;logger&quot;:&quot;DAGScheduler&quot;}
+#&amp;gt; {&quot;ts&quot;:&quot;2025-03-18T05:33:03.598Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;msg&quot;:&quot;Canceling stage 90&quot;,&quot;context&quot;:{&quot;stage_id&quot;:&quot;90&quot;},&quot;logger&quot;:&quot;TaskSchedulerImpl&quot;}
+#&amp;gt; {&quot;ts&quot;:&quot;2025-03-18T05:33:03.598Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;msg&quot;:&quot;Killing all running tasks in stage 90: Stage finished&quot;,&quot;context&quot;:{&quot;reason&quot;:&quot;Stage finished&quot;,&quot;stage_id&quot;:&quot;90&quot;},&quot;logger&quot;:&quot;TaskSchedulerImpl&quot;}
+#&amp;gt; {&quot;ts&quot;:&quot;2025-03-18T05:33:03.598Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;msg&quot;:&quot;Job 74 finished: count at NativeMethodAccessorImpl.java:0, took 118.374959 ms&quot;,&quot;context&quot;:{&quot;call_site_short_form&quot;:&quot;count at NativeMethodAccessorImpl.java:0&quot;,&quot;job_id&quot;:&quot;74&quot;,&quot;time&quot;:&quot;118.374959&quot;},&quot;logger&quot;:&quot;DAGScheduler&quot;}
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Finally, we disconnect from Spark:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;  spark_disconnect(sc)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;RStudio IDE&lt;/h2&gt; 
+&lt;p&gt;The RStudio IDE includes integrated support for Spark and the sparklyr package, including tools for:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Creating and managing Spark connections&lt;/li&gt; 
+ &lt;li&gt;Browsing the tables and columns of Spark DataFrames&lt;/li&gt; 
+ &lt;li&gt;Previewing the first 1,000 rows of Spark DataFrames&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;Once you’ve installed the sparklyr package, you should find a new &lt;strong&gt;Spark&lt;/strong&gt; pane within the IDE. This pane includes a &lt;strong&gt;New Connection&lt;/strong&gt; dialog which can be used to make connections to local or remote Spark instances.&lt;/p&gt; 
+&lt;p&gt;Once you’ve connected to Spark you’ll be able to browse the tables contained within the Spark cluster and preview Spark DataFrames using the standard RStudio data viewer.&lt;/p&gt; 
+&lt;p&gt;You can also connect to Spark through &lt;a href=&quot;https://livy.apache.org/&quot;&gt;Livy&lt;/a&gt; through a new connection dialog.&lt;/p&gt; 
+&lt;div style=&quot;margin-bottom: 15px;&quot;&gt; 
+&lt;/div&gt; 
+&lt;h2&gt;Using H2O&lt;/h2&gt; 
+&lt;p&gt;&lt;a href=&quot;https://cran.r-project.org/package=rsparkling&quot;&gt;rsparkling&lt;/a&gt; is a CRAN package from &lt;a href=&quot;https://h2o.ai/&quot;&gt;H2O&lt;/a&gt; that extends &lt;a href=&quot;https://spark.posit.co/&quot;&gt;sparklyr&lt;/a&gt; to provide an interface into &lt;a href=&quot;https://github.com/h2oai/sparkling-water&quot;&gt;Sparkling Water&lt;/a&gt;. For instance, the following example installs, configures and runs &lt;a href=&quot;https://docs.h2o.ai/h2o/latest-stable/h2o-docs/data-science/glm.html&quot;&gt;h2o.glm&lt;/a&gt;:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;library(rsparkling)
+library(sparklyr)
+library(dplyr)
+library(h2o)
+
+sc &amp;lt;- spark_connect(master = &quot;local&quot;, version = &quot;2.3.2&quot;)
+mtcars_tbl &amp;lt;- copy_to(sc, mtcars, &quot;mtcars&quot;, overwrite = TRUE)
+
+mtcars_h2o &amp;lt;- as_h2o_frame(sc, mtcars_tbl, strict_version_check = FALSE)
+
+mtcars_glm &amp;lt;- h2o.glm(x = c(&quot;wt&quot;, &quot;cyl&quot;),
+                      y = &quot;mpg&quot;,
+                      training_frame = mtcars_h2o,
+                      lambda_search = TRUE)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;mtcars_glm
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;pre&gt;&lt;code&gt;#&amp;gt; Model Details:
+#&amp;gt; ==============
+#&amp;gt;
+#&amp;gt; H2ORegressionModel: glm
+#&amp;gt; Model ID:  GLM_model_R_1527265202599_1
+#&amp;gt; GLM Model: summary
+#&amp;gt;     family     link                              regularization
+#&amp;gt; 1 gaussian identity Elastic Net (alpha = 0.5, lambda = 0.1013 )
+#&amp;gt;                                                                lambda_search
+#&amp;gt; 1 nlambda = 100, lambda.max = 10.132, lambda.min = 0.1013, lambda.1se = -1.0
+#&amp;gt;   number_of_predictors_total number_of_active_predictors
+#&amp;gt; 1                          2                           2
+#&amp;gt;   number_of_iterations                                training_frame
+#&amp;gt; 1                  100 frame_rdd_31_ad5c4e88ec97eb8ccedae9475ad34e02
+#&amp;gt;
+#&amp;gt; Coefficients: glm coefficients
+#&amp;gt;       names coefficients standardized_coefficients
+#&amp;gt; 1 Intercept    38.941654                 20.090625
+#&amp;gt; 2       cyl    -1.468783                 -2.623132
+#&amp;gt; 3        wt    -3.034558                 -2.969186
+#&amp;gt;
+#&amp;gt; H2ORegressionMetrics: glm
+#&amp;gt; ** Reported on training data. **
+#&amp;gt;
+#&amp;gt; MSE:  6.017684
+#&amp;gt; RMSE:  2.453097
+#&amp;gt; MAE:  1.940985
+#&amp;gt; RMSLE:  0.1114801
+#&amp;gt; Mean Residual Deviance :  6.017684
+#&amp;gt; R^2 :  0.8289895
+#&amp;gt; Null Deviance :1126.047
+#&amp;gt; Null D.o.F. :31
+#&amp;gt; Residual Deviance :192.5659
+#&amp;gt; Residual D.o.F. :29
+#&amp;gt; AIC :156.2425
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;spark_disconnect(sc)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;Connecting through Livy&lt;/h2&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/cloudera/livy&quot;&gt;Livy&lt;/a&gt; enables remote connections to Apache Spark clusters. However, please notice that connecting to Spark clusters through Livy is much slower than any other connection method.&lt;/p&gt; 
+&lt;p&gt;Before connecting to Livy, you will need the connection information to an existing service running Livy. Otherwise, to test &lt;code&gt;livy&lt;/code&gt; in your local environment, you can install it and run it locally as follows:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;livy_install()
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;livy_service_start()
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;To connect, use the Livy service address as &lt;code&gt;master&lt;/code&gt; and &lt;code&gt;method = &quot;livy&quot;&lt;/code&gt; in &lt;code&gt;spark_connect()&lt;/code&gt;. Once connection completes, use &lt;code&gt;sparklyr&lt;/code&gt; as usual, for instance:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;sc &amp;lt;- spark_connect(master = &quot;http://localhost:8998&quot;, method = &quot;livy&quot;, version = &quot;3.0.0&quot;)
+copy_to(sc, iris, overwrite = TRUE)
+
+spark_disconnect(sc)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Once you are done using &lt;code&gt;livy&lt;/code&gt; locally, you should stop this service with:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;livy_service_stop()
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;To connect to remote &lt;code&gt;livy&lt;/code&gt; clusters that support basic authentication connect as:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;config &amp;lt;- livy_config(username=&quot;&amp;lt;username&amp;gt;&quot;, password=&quot;&amp;lt;password&amp;gt;&quot;)
+sc &amp;lt;- spark_connect(master = &quot;&amp;lt;address&amp;gt;&quot;, method = &quot;livy&quot;, config = config)
+spark_disconnect(sc)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;Connecting through Databricks Connect v2&lt;/h2&gt; 
+&lt;p&gt;&lt;code&gt;sparklyr&lt;/code&gt; is able to interact with &lt;a href=&quot;https://docs.databricks.com/en/dev-tools/databricks-connect/index.html&quot;&gt;Databricks Connect v2&lt;/a&gt; via a new extension called &lt;code&gt;pysparklyr&lt;/code&gt;. To learn how to use, and the latest updates on this integration see &lt;a href=&quot;https://spark.posit.co/deployment/databricks-connect.html&quot;&gt;the article in &lt;code&gt;sparklyr&lt;/code&gt;’s official website&lt;/a&gt;.&lt;/p&gt;</description>
+      
+      <media:content url="https://repository-images.githubusercontent.com/59305491/d70ceb00-70cf-11e9-84ca-db9456c95f10" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>PecanProject/pecan</title>
+      <link>https://github.com/PecanProject/pecan</link>
+      <description>&lt;p&gt;The Predictive Ecosystem Analyzer (PEcAn) is an integrated ecological bioinformatics toolbox.&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://www.pecanproject.org&quot;&gt;https://www.pecanproject.org&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/PecanProject/pecan/actions&quot;&gt;&lt;img src=&quot;https://github.com/PecanProject/pecan/workflows/CI/badge.svg?sanitize=true&quot; alt=&quot;GitHub Actions CI&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://pecanproject.slack.com/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/slack-login-green.svg?sanitize=true&quot; alt=&quot;Slack&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://join.slack.com/t/pecanproject/shared_invite/enQtMzkyODUyMjQyNTgzLWEzOTM1ZjhmYWUxNzYwYzkxMWVlODAyZWQwYjliYzA0MDA0MjE4YmMyOTFhMjYyMjYzN2FjODE4N2Y4YWFhZmQ&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/slack-join_chat-green.svg?sanitize=true&quot; alt=&quot;Slack&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://zenodo.org/badge/latestdoi/4469/PecanProject/pecan&quot;&gt;&lt;img src=&quot;https://zenodo.org/badge/4469/PecanProject/pecan.svg?sanitize=true&quot; alt=&quot;DOI&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;blockquote&gt; 
+ &lt;p&gt;Due to spam we have disabled the automatic signup to slack. To access our slack space, please email &lt;a href=&quot;mailto:kooper@illinois.edu&quot;&gt;kooper@illinois.edu&lt;/a&gt; to get an invite.&lt;/p&gt; 
+&lt;/blockquote&gt; 
+&lt;h2&gt;Our Vision&lt;/h2&gt; 
+&lt;h4&gt;Ecosystem science, policy, and management informed by the best available data and models&lt;/h4&gt; 
+&lt;h2&gt;Our Mission&lt;/h2&gt; 
+&lt;h4&gt;Develop and promote accessible tools for reproducible ecosystem modeling and forecasting&lt;/h4&gt; 
+&lt;h2&gt;What is PEcAn?&lt;/h2&gt; 
+&lt;p&gt;The Predictive Ecosystem Analyzer (PEcAn) (see &lt;a href=&quot;http://pecanproject.org&quot;&gt;pecanproject.org&lt;/a&gt;) is an integrated ecological bioinformatics toolbox (Dietze et al 2013, LeBauer et al, 2013) that consists of: 1) a scientific workflow system to manage the immense amounts of publicly-available environmental data and 2) a Bayesian data assimilation system to synthesize this information within state-of-the-art ecosystems models. This project is motivated by the fact that many of the most pressing questions about global change are not necessarily limited by the need to collect new data as much as by our ability to synthesize existing data. This project seeks to improve this ability by developing a accessibe framework for integrating multiple data sources in a sensible manner.&lt;/p&gt; 
+&lt;p&gt;The PEcAn workflow system allows ecosystem modeling to be more reproducible, automated, and transparent in terms of operations applied to data, and thus ultimately more comprehensible to both peers and the public. It reduces the redundancy of effort among modeling groups, facilitate collaboration, and makes models more accessible the rest of the research community.&lt;/p&gt; 
+&lt;p&gt;PEcAn is not itself an ecosystem model, and it can be used to with a variety of different ecosystem models; integrating a model involves writing a wrapper to convert inputs and outputs to and from the standards used by PEcAn. Currently, PEcAn supports over a dozen ecosystem models, with more being added all the time (see the &lt;em&gt;models&lt;/em&gt; folder for the most up-to-date list)&lt;/p&gt; 
+&lt;h2&gt;Documentation&lt;/h2&gt; 
+&lt;p&gt;PEcAn documentation is available for both the &lt;a href=&quot;https://pecanproject.github.io/pecan-documentation/develop/&quot;&gt;latest stable development&lt;/a&gt; branch and the &lt;a href=&quot;https://pecanproject.github.io/pecan-documentation/latest/&quot;&gt;latest release&lt;/a&gt;. Documentation for &lt;a href=&quot;https://pecanproject.github.io/documentation/&quot;&gt;earlier releases&lt;/a&gt; is also available.&lt;/p&gt; 
+&lt;p&gt;Package-level reference documentation for PEcAn modules is generated using &lt;a href=&quot;https://pkgdown.r-lib.org/&quot;&gt;pkgdown&lt;/a&gt; and can be found &lt;a href=&quot;https://pecanproject.github.io/package-documentation/develop/&quot;&gt;here&lt;/a&gt;&lt;/p&gt; 
+&lt;h2&gt;Getting Started&lt;/h2&gt; 
+&lt;p&gt;See our &lt;a href=&quot;https://pecanproject.github.io/tutorials/&quot;&gt;&quot;Tutorials Page&quot;&lt;/a&gt; that provides self-guided tutorials, links to vignettes, and an overview presentation.&lt;/p&gt; 
+&lt;h3&gt;Notebook-based tutorials&lt;/h3&gt; 
+&lt;p&gt;The &lt;strong&gt;recommended&lt;/strong&gt; way to get started with PEcAn is through the notebook-based tutorials. These provide reproducible, end-to-end examples of PEcAn workflows using rendered &lt;strong&gt;Quarto&lt;/strong&gt; notebooks.&lt;/p&gt; 
+&lt;p&gt;Current tutorials include:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://pecanproject.github.io/pecan-documentation/develop/rendered-demo-notebooks/run_pecan.html&quot;&gt;Running a PEcAn workflow&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://pecanproject.github.io/pecan-documentation/develop/rendered-demo-notebooks/uncertainty.html&quot;&gt;Uncertainty analysis tutorial&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h3&gt;Installation&lt;/h3&gt; 
+&lt;p&gt;Complete instructions on how to install PEcAn can be found in the &lt;a href=&quot;https://pecanproject.github.io/pecan-documentation/develop/pecan-manual-setup.html&quot;&gt;documentation here&lt;/a&gt;. To get PEcAn up and running you can use one of the following methods:&lt;/p&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;Use &lt;a href=&quot;https://pecanproject.github.io/pecan-documentation/develop/install-docker.html#install-docker&quot;&gt;Docker&lt;/a&gt;. This is recommended, especially for development and production deployment.&lt;/li&gt; 
+ &lt;li&gt;Install all of the PEcAn R packages on your own Linux or MacOS computer or server. This can be done by &lt;a href=&quot;https://pecanproject.github.io/pecan-documentation/develop/r-universe.html&quot;&gt;installing from r-universe&lt;/a&gt;:&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-R&quot;&gt;# Enable repository from pecanproject
+options(repos = c(
+  pecanproject = &#39;https://pecanproject.r-universe.dev&#39;,
+  CRAN = &#39;https://cloud.r-project.org&#39;))
+# Download and install PEcAn.all in R
+install.packages(&#39;PEcAn.all&#39;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Some functionalities will be limited without also installing the Postgres database (&lt;a href=&quot;https://pecanproject.github.io/pecan-documentation/develop/osinstall.html#install-bety&quot;&gt;BETYdb&lt;/a&gt;), though we are making steady progress toward removing this dependency.&lt;/p&gt; 
+&lt;h3&gt;Website&lt;/h3&gt; 
+&lt;p&gt;Visit our &lt;a href=&quot;https://pecanproject.github.io&quot;&gt;webpage&lt;/a&gt; to keep up with latest news, version, and information about the PEcAn Project&lt;/p&gt; 
+&lt;h4&gt;Web Interface demo (legacy)&lt;/h4&gt; 
+&lt;p&gt;The PEcAn web interface is considered a legacy interface and is &lt;strong&gt;no longer&lt;/strong&gt; the recommended entry point for new users.&lt;/p&gt; 
+&lt;p&gt;Notebook-based tutorials provide reproducible, up-to-date examples of PEcAn workflows and are the recommended starting point for learning and exploration.&lt;/p&gt; 
+&lt;h2&gt;Publications&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;LeBauer, D.S., D. Wang, K. Richter, C. Davidson, and M.C. Dietze (2013). Facilitating feedbacks between field measurements and ecosystem models. Ecological Monographs. &lt;a href=&quot;https://doi.org/10.1890/12-0137.1&quot;&gt;doi:10.1890/12-0137.1&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;Wang, D, D.S. LeBauer, and M.C. Dietze (2013). Predicting yields of short-rotation hybrid poplar (Populus spp.) for the contiguous US through model-data synthesis. Ecological Applications &lt;a href=&quot;https://doi.org/10.1890/12-0854.1&quot;&gt;doi:10.1890/12-0854.1&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;Dietze, M.C., D.S LeBauer, and R. Kooper (2013). On improving the communication between models and data. Plant, Cell, &amp;amp; Environment &lt;a href=&quot;https://doi.org/10.1111/pce.12043&quot;&gt;doi:10.1111/pce.12043&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;Dietze, Michael C., Shawn P. Serbin, Carl Davidson, Ankur R. Desai, Xiaohui Feng, Ryan Kelly, Rob Kooper et al. &quot;A quantitative assessment of a terrestrial biosphere model&#39;s data needs across North American biomes.&quot; Journal of Geophysical Research: Biogeosciences 119, no. 3 (2014): 286-300.&lt;/li&gt; 
+ &lt;li&gt;Viskari, Toni, Brady Hardiman, Ankur R. Desai, and Michael C. Dietze. &quot;Model-data assimilation of multiple phenological observations to constrain and predict leaf area index.&quot; (2015) &lt;a href=&quot;https://doi.org/10.1890/14-0497.1&quot;&gt;doi:10.1890/14-0497.1&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;Shiklomanov. A, MC Dietze, T Viskari, PA Townsend, SP Serbin. 2016 &quot;Quantifying the influences of spectral resolution on uncertainty in leaf trait estimates through a Bayesian approach to RTM inversion&quot; Remote Sensing of the Environment 183: 226-238&lt;/li&gt; 
+ &lt;li&gt;LeBauer, David, Rob Kooper, Patrick Mulrooney, Scott Rohde, Dan Wang, Stephen P. Long, and Michael C. Dietze. &quot;BETYdb: a yield, trait, and ecosystem service database applied to second‐generation bioenergy feedstock production.&quot; GCB Bioenergy (2017).&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;A extensive list of publications that apply PEcAn or are informed by our work on &lt;a href=&quot;https://scholar.google.com/citations?hl=en&amp;amp;user=HWhxBY4AAAAJ&quot;&gt;Google Scholar&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Acknowledgements&lt;/h2&gt; 
+&lt;p&gt;The PEcAn project is supported by the National Science Foundation (ABI #1062547, ABI #1458021, DIBBS #1261582, ARC #1023477, EF #1318164, EF #1241894, EF #1241891), NASA Terrestrial Ecosystems, the Energy Biosciences Institute, Department of Energy (ARPA-E awards #DE-AR0000594 and DE-AR0000598), and an Amazon AWS in Education Grant.&lt;/p&gt; 
+&lt;p&gt;Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation, NASA, or other federal agencies. PEcAn is a collaboration among research groups at the Department of Earth And Environment at Boston University, the Carl Woese Institute for Genomic Biology at the University of Illinois, the Image Spatial Data Analysis group at the National Center for Supercomputing Applications, the Department of Atmospheric &amp;amp; Oceanic Sciences at the University Wisconsin-Madison, and the Terrestrial Ecosystem Science &amp;amp; Technology group at Brookhaven National Lab.&lt;/p&gt; 
+&lt;p&gt;BETYdb is a product of the Energy Biosciences Institute at the University of Illinois at Urbana-Champaign. We gratefully acknowledge the great effort of other researchers who generously made their own data available for further study.&lt;/p&gt; 
+&lt;h2&gt;License&lt;/h2&gt; 
+&lt;p&gt;University of Illinois/NCSA Open Source License&lt;/p&gt; 
+&lt;p&gt;Copyright (c) 2012, University of Illinois, NCSA. All rights reserved.&lt;/p&gt; 
+&lt;p&gt;PEcAn project &amp;lt;&lt;a href=&quot;http://www.pecanproject.org&quot;&gt;www.pecanproject.org&lt;/a&gt;&amp;gt;&lt;/p&gt; 
+&lt;p&gt;Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal with the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimers.&lt;/li&gt; 
+ &lt;li&gt;Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimers in the documentation and/or other materials provided with the distribution.&lt;/li&gt; 
+ &lt;li&gt;Neither the names of University of Illinois, NCSA, nor the names of its contributors may be used to endorse or promote products derived from this Software without specific prior written permission.&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON INFRINGEMENT. IN NO EVENT SHALL THE CONTRIBUTORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS WITH THE SOFTWARE.&lt;/p&gt; 
+&lt;h2&gt;Activities&lt;/h2&gt; 
+&lt;p&gt;&lt;img src=&quot;https://repobeats.axiom.co/api/embed/9d39b0af80fbfa979e349a529c05f21bbac9f858.svg?sanitize=true&quot; alt=&quot;Alt&quot; title=&quot;Repobeats analytics image&quot; /&gt;&lt;/p&gt;</description>
+      
+      <media:content url="https://repository-images.githubusercontent.com/6857384/b073df80-8fc3-11ea-94d8-2347738fe722" medium="image" />
+      
+    </item>
+    
+  </channel>
+</rss>
