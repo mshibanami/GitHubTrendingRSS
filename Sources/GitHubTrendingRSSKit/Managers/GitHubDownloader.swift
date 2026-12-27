@@ -191,10 +191,8 @@ public final class GitHubDownloader: Sendable {
         guard
             let components = URLComponents(
                 url: pageLink.readMeAPIEndpointURL, resolvingAgainstBaseURL: false
-            ) else {
-            throw DownloadManager.Error.invalidURL
-        }
-        guard let url = components.url else {
+            ),
+            let url = components.url else {
             throw DownloadManager.Error.invalidURL
         }
         let userID = pageLink.userID

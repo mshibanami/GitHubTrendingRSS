@@ -48,11 +48,8 @@ public final class GitHubPageParser: Sendable {
 
         for li in repositoryArticleList {
             guard let titleATag = try? li.select("h2 > a"),
-                  let summaryPTag = try? li.select("h2 ~ p") else {
-                continue
-            }
-
-            guard let summary = summaryPTag.trimmedText,
+                  let summaryPTag = try? li.select("h2 ~ p"),
+                  let summary = summaryPTag.trimmedText,
                   let href = try? titleATag.attr("href") else {
                 continue
             }

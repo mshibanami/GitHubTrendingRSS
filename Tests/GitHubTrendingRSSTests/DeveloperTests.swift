@@ -98,7 +98,7 @@ final class DeveloperTests: XCTestCase {
         let html = try await developer.makeReadMeHTML(supportedEmojis: TestResources.supportedEmojis())
         XCTAssertNotNil(html)
         XCTAssertTrue(try XCTUnwrap(html?.contains("Hello World")))
-        XCTAssertTrue(try XCTUnwrap(html?.contains("<img")) || html!.contains("octocat"))
+        XCTAssertTrue(try XCTUnwrap(html?.contains("<img")) || XCTUnwrap(html?.contains("octocat")))
     }
 
     func testMakeReadMeHTMLWithNilReadMeReturnsNil() async throws {

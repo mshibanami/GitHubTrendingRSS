@@ -111,8 +111,7 @@ final class ModelsTests: XCTestCase {
     func testAsciiDoc() async throws {
         var repo = Repository(
             pageLink: RepositoryPageLink(href: "/spring-projects/spring-authorization-server"),
-            summary:
-            "A community-driven project led by the Spring Security team and is focused on delivering Authorization Server support to the Spring community"
+            summary: "A community-driven project led by the Spring Security team and is focused on delivering Authorization Server support to the Spring community"
         )
         repo.readMe = try JSONDecoder().decode(
             APIReadMe.self,

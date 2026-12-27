@@ -68,7 +68,7 @@ final class GitHubGraphQLManagerTests: XCTestCase {
     }
 
     func testDecodeRepositoryNodeWithVariousHomepageUrlFormats() throws {
-        let json = """
+        let json = try XCTUnwrap("""
         {
             "data": {
                 "repo_empty": {
@@ -103,7 +103,7 @@ final class GitHubGraphQLManagerTests: XCTestCase {
                 }
             }
         }
-        """.data(using: .utf8)!
+        """.data(using: .utf8))
 
         let response = try JSONDecoder().decode(
             GraphQLResponse<[String: RepositoryNode?]>.self, from: json
@@ -135,7 +135,7 @@ final class GitHubGraphQLManagerTests: XCTestCase {
     }
 
     func testDecodeDeveloperNode() throws {
-        let json = """
+        let json = try XCTUnwrap("""
         {
             "bio": "Building stuff",
             "company": "Acme Inc.",
@@ -175,7 +175,7 @@ final class GitHubGraphQLManagerTests: XCTestCase {
                 ]
             }
         }
-        """.data(using: .utf8)!
+        """.data(using: .utf8))
 
         let node = try JSONDecoder().decode(DeveloperNode.self, from: json)
         XCTAssertEqual(node.bio, "Building stuff")
@@ -204,27 +204,27 @@ final class GitHubGraphQLManagerTests: XCTestCase {
     }
 
     func testDecodeDeveloperNodeWithVariousWebsiteUrlFormats() throws {
-        let jsonEmpty = """
+        let jsonEmpty = try XCTUnwrap("""
         { "websiteUrl": "" }
-        """.data(using: .utf8)!
+        """.data(using: .utf8))
         let nodeEmpty = try JSONDecoder().decode(DeveloperNode.self, from: jsonEmpty)
         XCTAssertNil(nodeEmpty.websiteUrl)
 
-        let jsonNoScheme = """
+        let jsonNoScheme = try XCTUnwrap("""
         { "websiteUrl": "dev.example.com" }
-        """.data(using: .utf8)!
+        """.data(using: .utf8))
         let nodeNoScheme = try JSONDecoder().decode(DeveloperNode.self, from: jsonNoScheme)
         XCTAssertEqual(nodeNoScheme.websiteUrl?.absoluteString, "https://dev.example.com")
 
-        let jsonNull = """
+        let jsonNull = try XCTUnwrap("""
         { "websiteUrl": null }
-        """.data(using: .utf8)!
+        """.data(using: .utf8))
         let nodeNull = try JSONDecoder().decode(DeveloperNode.self, from: jsonNull)
         XCTAssertNil(nodeNull.websiteUrl)
     }
 
     func testDecodeGraphQLPartialResponseWithErrors() throws {
-        let json = """
+        let json = try XCTUnwrap("""
         {
             "data": {
                 "user_0": {
@@ -240,7 +240,7 @@ final class GitHubGraphQLManagerTests: XCTestCase {
                 }
             ]
         }
-        """.data(using: .utf8)!
+        """.data(using: .utf8))
 
         let response = try JSONDecoder().decode(
             GraphQLResponse<[String: DeveloperNode?]>.self, from: json

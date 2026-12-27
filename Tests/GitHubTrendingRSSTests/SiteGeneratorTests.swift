@@ -1,9 +1,9 @@
 // Copyright (c) 2018 Manabu Nakazawa. Licensed under the MIT license. See LICENSE in the project root for license information.
 
-@testable import GitHubTrendingRSSKit
 import PathKit
 import Stencil
 import XCTest
+@testable import GitHubTrendingRSSKit
 
 final class SiteGeneratorTests: XCTestCase {
     private let environment = Environment(
