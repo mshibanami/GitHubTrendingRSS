@@ -2,7 +2,11 @@
   import { icon } from '@fortawesome/fontawesome-svg-core';
   import { faGithub } from '@fortawesome/free-brands-svg-icons';
 
-  let { repositoryUrl } = $props<{ repositoryUrl: string }>();
+  interface Props {
+    repositoryUrl: string;
+  }
+
+  let { repositoryUrl }: Props = $props();
 
   const githubIcon = icon(faGithub, {
     styles: {

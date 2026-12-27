@@ -4,14 +4,17 @@
   import type { ViewKey } from '../lib/types';
   import FeedTabs from './FeedTabs.svelte';
 
-  let { siteBase, repositoryUrl, activeView, onViewChange, updateLabel, workflowUrl } = $props<{
+  interface Props {
     siteBase: string;
     repositoryUrl: string;
     activeView: ViewKey;
     onViewChange: (view: ViewKey) => void;
     updateLabel: string;
     workflowUrl: string;
-  }>();
+  }
+
+  let { siteBase, repositoryUrl, activeView, onViewChange, updateLabel, workflowUrl }: Props =
+    $props();
 </script>
 
 <header
@@ -71,8 +74,10 @@
                   This site unofficially publishes RSS feeds for GitHub's trending repositories and
                   developers. The feeds are generated once a day from <a
                     class="text-link"
-                    href="https://github.com/trending">GitHub Trending</a
-                  >.
+                    href="https://github.com/trending"
+                  >
+                    GitHub Trending
+                  </a>.
                 </p>
               </div>
 
@@ -91,16 +96,20 @@
                   class="text-link font-semibold"
                   href={workflowUrl}
                   target="_blank"
-                  rel="noreferrer">{updateLabel}</a
+                  rel="noreferrer"
                 >
+                  {updateLabel}
+                </a>
               </p>
 
               <a
                 class="text-link font-semibold"
                 href={repositoryUrl}
                 target="_blank"
-                rel="noreferrer">View source on GitHub</a
+                rel="noreferrer"
               >
+                View source on GitHub
+              </a>
             </div>
           </Popover.Content>
         </Popover.Portal>

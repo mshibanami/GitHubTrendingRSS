@@ -4,16 +4,25 @@
   import { Check, Copy, Rss, X } from '@lucide/svelte';
   import type { CopyState, VisibleFeed } from '../lib/types';
 
-  let { feeds, feedHref, githubTrendingHref, copiedPath, copyState, onCopy, onResetFilters } =
-    $props<{
-      feeds: ReadonlyArray<VisibleFeed>;
-      feedHref: (path: string) => string;
-      githubTrendingHref: (slug: string) => string;
-      copiedPath: string | null;
-      copyState: CopyState;
-      onCopy: (path: string) => void;
-      onResetFilters: () => void;
-    }>();
+  interface Props {
+    feeds: ReadonlyArray<VisibleFeed>;
+    feedHref: (path: string) => string;
+    githubTrendingHref: (slug: string) => string;
+    copiedPath: string | null;
+    copyState: CopyState;
+    onCopy: (path: string) => void;
+    onResetFilters: () => void;
+  }
+
+  let {
+    feeds,
+    feedHref,
+    githubTrendingHref,
+    copiedPath,
+    copyState,
+    onCopy,
+    onResetFilters,
+  }: Props = $props();
 
   const githubIcon = icon(faGithub, {
     styles: {
@@ -34,10 +43,10 @@
       class="grid grid-cols-1 gap-0 overflow-hidden rounded-lg border border-line-soft sm:grid-cols-2 sm:gap-2.5 sm:overflow-visible sm:rounded-none sm:border-0 lg:grid-cols-3"
     >
       {#each feeds as feed (feed.language.slug)}
-        {@const href = feedHref(feed.path)}
-        {@const githubHref = githubTrendingHref(feed.language.slug)}
-        {@const isCopied = copiedPath === feed.path && copyState === 'copied'}
-        {@const copyFailed = copiedPath === feed.path && copyState === 'failed'}
+        {const href = $derived(feedHref(feed.path))}
+        {const githubHref = $derived(githubTrendingHref(feed.language.slug))}
+        {const isCopied = $derived(copiedPath === feed.path && copyState === 'copied')}
+        {const copyFailed = $derived(copiedPath === feed.path && copyState === 'failed')}
         <article
           class="feed-card border-b border-line-soft bg-surface p-3 last:border-b-0 sm:rounded-lg sm:border sm:border-line-soft sm:p-3 sm:hover:border-line-hover"
         >
@@ -62,8 +71,10 @@
             <div class="inline-flex shrink-0 items-center gap-1">
               <span
                 class="inline-flex items-center self-start rounded-full text-xs text-ink-faint"
-                aria-label={`${feed.entryCount} entries`}>{feed.entryCount} entries</span
+                aria-label={`${feed.entryCount} entries`}
               >
+                {feed.entryCount} entries
+              </span>
             </div>
           </div>
           <div class="mt-2 flex min-w-0 items-center gap-2">

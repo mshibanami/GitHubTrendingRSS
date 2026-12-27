@@ -23,6 +23,20 @@
 
   let filterOpen = $state(false);
 
+  interface Props {
+    activeView: ViewKey;
+    selectedPeriod: FeedPeriod;
+    onPeriodChange: (period: FeedPeriod) => void;
+    selectedSpokenLanguage: SpokenLanguage;
+    onSpokenLanguageChange: (language: SpokenLanguage) => void;
+    searchQuery: string;
+    onSearchQueryChange: (query: string) => void;
+    hideEmptyEntries: boolean;
+    onHideEmptyEntriesChange: (hide: boolean) => void;
+    sortOrder: FeedSortOrder;
+    onSortOrderChange: (order: FeedSortOrder) => void;
+  }
+
   let {
     activeView,
     selectedPeriod,
@@ -35,19 +49,7 @@
     onHideEmptyEntriesChange,
     sortOrder,
     onSortOrderChange,
-  } = $props<{
-    activeView: ViewKey;
-    selectedPeriod: FeedPeriod;
-    onPeriodChange: (period: FeedPeriod) => void;
-    selectedSpokenLanguage: SpokenLanguage;
-    onSpokenLanguageChange: (language: SpokenLanguage) => void;
-    searchQuery: string;
-    onSearchQueryChange: (query: string) => void;
-    hideEmptyEntries: boolean;
-    onHideEmptyEntriesChange: (hide: boolean) => void;
-    sortOrder: FeedSortOrder;
-    onSortOrderChange: (order: FeedSortOrder) => void;
-  }>();
+  }: Props = $props();
 </script>
 
 <section class="relative pt-4" aria-label="Feed filters">
@@ -118,7 +120,7 @@
               <span class="field-label">Sort order:</span>
               <ul class="mt-1 grid gap-1" aria-label="Sort order">
                 {#each sortOrders as option (option.key)}
-                  {@const isSelected = sortOrder === option.key}
+                  {const isSelected = $derived(sortOrder === option.key)}
                   <li>
                     <button
                       class={['sort-option', isSelected && 'sort-option-selected']}

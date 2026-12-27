@@ -2,12 +2,14 @@
   import { ChevronDown } from '@lucide/svelte';
   import type { SelectOption } from '../lib/types';
 
-  let { label, value, options, onChange } = $props<{
+  interface Props {
     label: string;
     value: T;
     options: ReadonlyArray<SelectOption<T>>;
     onChange: (value: T) => void;
-  }>();
+  }
+
+  let { label, value, options, onChange }: Props = $props();
 </script>
 
 <label class="grid min-w-0 gap-0.5">

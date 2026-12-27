@@ -2,10 +2,12 @@
   import { Code, UsersRound } from '@lucide/svelte';
   import type { ViewKey } from '../lib/types';
 
-  let { activeView, onViewChange } = $props<{
+  interface Props {
     activeView: ViewKey;
     onViewChange: (view: ViewKey) => void;
-  }>();
+  }
+
+  let { activeView, onViewChange }: Props = $props();
 
   const tabs: ReadonlyArray<{ key: ViewKey; label: string }> = [
     { key: 'repositories', label: 'Repositories' },
