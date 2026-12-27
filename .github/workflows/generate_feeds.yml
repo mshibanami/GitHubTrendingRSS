@@ -18,7 +18,7 @@ jobs:
   build-generator:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Setup Swift
         uses: SwiftyLab/setup-swift@v1
@@ -26,7 +26,7 @@ jobs:
           swift-version: "6.4"
 
       - name: Cache SwiftPM build
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             .build
@@ -64,7 +64,7 @@ jobs:
       matrix:
         target: [repos, developers]
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Download Feed Generator
         uses: actions/download-artifact@v8
@@ -117,7 +117,7 @@ jobs:
       actions: read
       contents: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 

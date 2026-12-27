@@ -30,12 +30,12 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: master
 
       - name: Checkout Generated Feed Snapshot
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: generated-feeds
           path: .artifacts
@@ -47,7 +47,7 @@ jobs:
         run: corepack enable
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: lts/*
           cache: pnpm
