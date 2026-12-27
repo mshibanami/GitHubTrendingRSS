@@ -11,9 +11,9 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/hartbit/Yaap", from: "1.0.0"),
         .package(url: "https://github.com/mshibanami/Docsloth.git", from: "1.1.0"),
-        .package(url: "https://github.com/scinfu/SwiftSoup", from: "2.3.2"),
-        .package(url: "https://github.com/stencilproject/Stencil", from: "0.14.1"),
-        .package(url: "https://github.com/apple/swift-algorithms", from: "1.2.0"),
+        .package(url: "https://github.com/scinfu/SwiftSoup", from: "2.15.1"),
+        .package(url: "https://github.com/stencilproject/Stencil", from: "0.15.1"),
+        .package(url: "https://github.com/apple/swift-algorithms", from: "1.2.1"),
     ],
     targets: [
         .executableTarget(
