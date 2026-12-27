@@ -33,15 +33,20 @@ public final class SiteSourceMaker: @unchecked Sendable {
         self.information = information
     }
 
+    static func makePubDate(from date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "E, dd MMM yyyy HH:mm:ss 'GMT'"
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = TimeZone(secondsFromGMT: 0)
+        return formatter.string(from: date)
+    }
+
     public func makeRSS(
         from languageTrendingLink: LanguageTrendingLink, period: Period,
         spokenLanguage: SpokenLanguage = .unspecified, repositories: [Repository],
         supportedEmojis: [GitHubEmoji]
     ) async throws -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "E, dd MMM YYYY HH:mm:ss 'GMT'"
-        formatter.timeZone = TimeZone(secondsFromGMT: 0)
-        let pubDate = formatter.string(from: Date())
+        let pubDate = Self.makePubDate(from: Date())
 
         let noDescriptionHTML =
             #"<p style="color:#586069;"><em>No description/README provided.</em></p>"#
@@ -98,10 +103,7 @@ public final class SiteSourceMaker: @unchecked Sendable {
         developers: [Developer],
         supportedEmojis: [GitHubEmoji]
     ) async throws -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "E, dd MMM YYYY HH:mm:ss 'GMT'"
-        formatter.timeZone = TimeZone(secondsFromGMT: 0)
-        let pubDate = formatter.string(from: Date())
+        let pubDate = Self.makePubDate(from: Date())
 
         var developerContexts: [[String: Any]] = []
         for developer in developers {
