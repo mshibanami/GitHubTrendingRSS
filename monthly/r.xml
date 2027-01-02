@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    
+    <title>GitHub R Monthly Trending Repositories</title>
+    <description>Monthly Trending Repositories of R on GitHub</description>
+    
+    <pubDate>Sat, 02 Jan 2027 07:40:46 GMT</pubDate>
+    <link>https://mshibanami.github.io/GitHubTrendingRSS</link>
+    
+    <item>
+      <title>rdpeng/ProgrammingAssignment2</title>
+      <link>https://github.com/rdpeng/ProgrammingAssignment2</link>
+      <description>&lt;p&gt;Repository for Programming Assignment 2 for R Programming on Coursera&lt;/p&gt;&lt;hr&gt;&lt;h3&gt;Introduction&lt;/h3&gt; 
+&lt;p&gt;This second programming assignment will require you to write an R function that is able to cache potentially time-consuming computations. For example, taking the mean of a numeric vector is typically a fast operation. However, for a very long vector, it may take too long to compute the mean, especially if it has to be computed repeatedly (e.g. in a loop). If the contents of a vector are not changing, it may make sense to cache the value of the mean so that when we need it again, it can be looked up in the cache rather than recomputed. In this Programming Assignment you will take advantage of the scoping rules of the R language and how they can be manipulated to preserve state inside of an R object.&lt;/p&gt; 
+&lt;h3&gt;Example: Caching the Mean of a Vector&lt;/h3&gt; 
+&lt;p&gt;In this example we introduce the &lt;code&gt;&amp;lt;&amp;lt;-&lt;/code&gt; operator which can be used to assign a value to an object in an environment that is different from the current environment. Below are two functions that are used to create a special object that stores a numeric vector and caches its mean.&lt;/p&gt; 
+&lt;p&gt;The first function, &lt;code&gt;makeVector&lt;/code&gt; creates a special &quot;vector&quot;, which is really a list containing a function to&lt;/p&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;set the value of the vector&lt;/li&gt; 
+ &lt;li&gt;get the value of the vector&lt;/li&gt; 
+ &lt;li&gt;set the value of the mean&lt;/li&gt; 
+ &lt;li&gt;get the value of the mean&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;!-- --&gt; 
+&lt;pre&gt;&lt;code&gt;makeVector &amp;lt;- function(x = numeric()) {
+        m &amp;lt;- NULL
+        set &amp;lt;- function(y) {
+                x &amp;lt;&amp;lt;- y
+                m &amp;lt;&amp;lt;- NULL
+        }
+        get &amp;lt;- function() x
+        setmean &amp;lt;- function(mean) m &amp;lt;&amp;lt;- mean
+        getmean &amp;lt;- function() m
+        list(set = set, get = get,
+             setmean = setmean,
+             getmean = getmean)
+}
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;The following function calculates the mean of the special &quot;vector&quot; created with the above function. However, it first checks to see if the mean has already been calculated. If so, it &lt;code&gt;get&lt;/code&gt;s the mean from the cache and skips the computation. Otherwise, it calculates the mean of the data and sets the value of the mean in the cache via the &lt;code&gt;setmean&lt;/code&gt; function.&lt;/p&gt; 
+&lt;pre&gt;&lt;code&gt;cachemean &amp;lt;- function(x, ...) {
+        m &amp;lt;- x$getmean()
+        if(!is.null(m)) {
+                message(&quot;getting cached data&quot;)
+                return(m)
+        }
+        data &amp;lt;- x$get()
+        m &amp;lt;- mean(data, ...)
+        x$setmean(m)
+        m
+}
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h3&gt;Assignment: Caching the Inverse of a Matrix&lt;/h3&gt; 
+&lt;p&gt;Matrix inversion is usually a costly computation and there may be some benefit to caching the inverse of a matrix rather than computing it repeatedly (there are also alternatives to matrix inversion that we will not discuss here). Your assignment is to write a pair of functions that cache the inverse of a matrix.&lt;/p&gt; 
+&lt;p&gt;Write the following functions:&lt;/p&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;&lt;code&gt;makeCacheMatrix&lt;/code&gt;: This function creates a special &quot;matrix&quot; object that can cache its inverse.&lt;/li&gt; 
+ &lt;li&gt;&lt;code&gt;cacheSolve&lt;/code&gt;: This function computes the inverse of the special &quot;matrix&quot; returned by &lt;code&gt;makeCacheMatrix&lt;/code&gt; above. If the inverse has already been calculated (and the matrix has not changed), then &lt;code&gt;cacheSolve&lt;/code&gt; should retrieve the inverse from the cache.&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;p&gt;Computing the inverse of a square matrix can be done with the &lt;code&gt;solve&lt;/code&gt; function in R. For example, if &lt;code&gt;X&lt;/code&gt; is a square invertible matrix, then &lt;code&gt;solve(X)&lt;/code&gt; returns its inverse.&lt;/p&gt; 
+&lt;p&gt;For this assignment, assume that the matrix supplied is always invertible.&lt;/p&gt; 
+&lt;p&gt;In order to complete this assignment, you must do the following:&lt;/p&gt; 
+&lt;ol&gt; 
+ &lt;li&gt;Fork the GitHub repository containing the stub R files at &lt;a href=&quot;https://github.com/rdpeng/ProgrammingAssignment2&quot;&gt;https://github.com/rdpeng/ProgrammingAssignment2&lt;/a&gt; to create a copy under your own account.&lt;/li&gt; 
+ &lt;li&gt;Clone your forked GitHub repository to your computer so that you can edit the files locally on your own machine.&lt;/li&gt; 
+ &lt;li&gt;Edit the R file contained in the git repository and place your solution in that file (please do not rename the file).&lt;/li&gt; 
+ &lt;li&gt;Commit your completed R file into YOUR git repository and push your git branch to the GitHub repository under your account.&lt;/li&gt; 
+ &lt;li&gt;Submit to Coursera the URL to your GitHub repository that contains the completed R code for the assignment.&lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;h3&gt;Grading&lt;/h3&gt; 
+&lt;p&gt;This assignment will be graded via peer assessment.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/b98aba043030ddd07615c6aae693be380df55a0cbd08c8a2d6bf33a1f787b60e/rdpeng/ProgrammingAssignment2" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>plotly/plotly.R</title>
+      <link>https://github.com/plotly/plotly.R</link>
+      <description>&lt;p&gt;An interactive graphing library for R&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://plotly-r.com&quot;&gt;https://plotly-r.com&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;img src=&quot;https://raw.githubusercontent.com/plotly/plotly.R/master/man/figures/plotly.png&quot; width=&quot;200&quot; /&gt; 
+&lt;!-- badges: start --&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/plotly/plotly.R/actions&quot;&gt;&lt;img src=&quot;https://github.com/ropensci/plotly/workflows/R-CMD-check/badge.svg?sanitize=true&quot; alt=&quot;R-CMD-check&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://cran.r-project.org/package=plotly&quot;&gt;&lt;img src=&quot;https://www.r-pkg.org/badges/version/plotly&quot; alt=&quot;CRAN Status&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://cranlogs.r-pkg.org/badges/grand-total/plotly&quot;&gt;&lt;img src=&quot;https://cranlogs.r-pkg.org/badges/grand-total/plotly&quot; alt=&quot;CRAN Downloads&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://cranlogs.r-pkg.org/badges/plotly&quot;&gt;&lt;img src=&quot;https://cranlogs.r-pkg.org/badges/plotly&quot; alt=&quot;monthly&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;!-- badges: end --&gt; 
+&lt;p&gt;An R package for creating interactive web graphics via the open source JavaScript graphing library &lt;a href=&quot;https://github.com/plotly/plotly.js&quot;&gt;plotly.js&lt;/a&gt;.&lt;/p&gt; 
+&lt;div align=&quot;center&quot;&gt; 
+ &lt;a href=&quot;https://dash.plotly.com/project-maintenance&quot;&gt; &lt;img src=&quot;https://dash.plotly.com/assets/images/maintained-by-community.png&quot; width=&quot;400px&quot; alt=&quot;Maintained by the Plotly Community&quot; /&gt; &lt;/a&gt; 
+&lt;/div&gt; 
+&lt;h2&gt;Installation&lt;/h2&gt; 
+&lt;p&gt;Install from CRAN:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;install.packages(&quot;plotly&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Or install the latest development version (on GitHub) via &lt;code&gt;{remotes}&lt;/code&gt;:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;remotes::install_github(&quot;plotly/plotly&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;Getting started&lt;/h2&gt; 
+&lt;h3&gt;Web-based ggplot2 graphics&lt;/h3&gt; 
+&lt;p&gt;If you use &lt;a href=&quot;https://github.com/tidyverse/ggplot2&quot;&gt;ggplot2&lt;/a&gt;, &lt;code&gt;ggplotly()&lt;/code&gt; converts your static plots to an interactive web-based version!&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;library(plotly)
+g &amp;lt;- ggplot(faithful, aes(x = eruptions, y = waiting)) +
+  stat_density_2d(aes(fill = ..level..), geom = &quot;polygon&quot;) + 
+  xlim(1, 6) + ylim(40, 100)
+ggplotly(g)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;&lt;img src=&quot;https://i.imgur.com/G1rSArP.gif&quot; alt=&quot;https://i.imgur.com/G1rSArP.gifv&quot; /&gt;&lt;/p&gt; 
+&lt;p&gt;By default, &lt;code&gt;ggplotly()&lt;/code&gt; tries to replicate the static ggplot2 version exactly (before any interaction occurs), but sometimes you need greater control over the interactive behavior. The &lt;code&gt;ggplotly()&lt;/code&gt; function itself has some convenient “high-level” arguments, such as &lt;code&gt;dynamicTicks&lt;/code&gt;, which tells plotly.js to dynamically recompute axes, when appropriate. The &lt;code&gt;style()&lt;/code&gt; function also comes in handy for &lt;em&gt;modifying&lt;/em&gt; the underlying trace attributes (e.g. &lt;a href=&quot;https://plotly.com/r/reference/#scatter-hoveron&quot;&gt;hoveron&lt;/a&gt;) used to generate the plot:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;gg &amp;lt;- ggplotly(g, dynamicTicks = &quot;y&quot;)
+style(gg, hoveron = &quot;points&quot;, hoverinfo = &quot;x+y+text&quot;, hoverlabel = list(bgcolor = &quot;white&quot;))
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;&lt;img src=&quot;https://imgur.com/qRvLgea.gif&quot; alt=&quot;https://i.imgur.com/qRvLgea.gifv&quot; /&gt;&lt;/p&gt; 
+&lt;p&gt;Moreover, since &lt;code&gt;ggplotly()&lt;/code&gt; returns a plotly object, you can apply essentially any function from the R package on that object. Some useful ones include &lt;code&gt;layout()&lt;/code&gt; (for &lt;a href=&quot;https://plotly-r.com/improving-ggplotly.html#modifying-layout&quot;&gt;customizing the layout&lt;/a&gt;), &lt;code&gt;add_traces()&lt;/code&gt; (and its higher-level &lt;code&gt;add_*()&lt;/code&gt; siblings, for example &lt;code&gt;add_polygons()&lt;/code&gt;, for &lt;a href=&quot;https://plotly-r.com/improving-ggplotly.html#leveraging-statistical-output&quot;&gt;adding new traces/data&lt;/a&gt;), &lt;code&gt;subplot()&lt;/code&gt; (for &lt;a href=&quot;https://plotly-r.com/arranging-views.html#arranging-plotly-objects&quot;&gt;combining multiple plotly objects&lt;/a&gt;), and &lt;code&gt;plotly_json()&lt;/code&gt; (for inspecting the underlying JSON sent to plotly.js).&lt;/p&gt; 
+&lt;p&gt;The &lt;code&gt;ggplotly()&lt;/code&gt; function will also respect some “unofficial” &lt;strong&gt;ggplot2&lt;/strong&gt; aesthetics, namely &lt;code&gt;text&lt;/code&gt; (for &lt;a href=&quot;https://plotly-r.com/controlling-tooltips.html#tooltip-text-ggplotly&quot;&gt;customizing the tooltip&lt;/a&gt;), &lt;code&gt;frame&lt;/code&gt; (for &lt;a href=&quot;https://plotly-r.com/animating-views.html&quot;&gt;creating animations&lt;/a&gt;), and &lt;code&gt;ids&lt;/code&gt; (for ensuring sensible smooth transitions).&lt;/p&gt; 
+&lt;h3&gt;Using plotly without ggplot2&lt;/h3&gt; 
+&lt;p&gt;The &lt;code&gt;plot_ly()&lt;/code&gt; function provides a more direct interface to plotly.js so you can leverage more specialized chart types (e.g., &lt;a href=&quot;https://plotly.com/r/parallel-coordinates-plot/&quot;&gt;parallel coordinates&lt;/a&gt; or &lt;a href=&quot;https://plotly.com/r/maps/&quot;&gt;maps&lt;/a&gt;) or even some visualization that the ggplot2 API won’t ever support (e.g., surface, &lt;a href=&quot;https://plotly.com/r/3d-mesh/&quot;&gt;mesh&lt;/a&gt;, &lt;a href=&quot;https://plotly.com/r/trisurf/&quot;&gt;trisurf&lt;/a&gt;, etc).&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;plot_ly(z = ~volcano, type = &quot;surface&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;img src=&quot;https://raw.githubusercontent.com/plotly/plotly.R/master/man/figures/README-volcano-surface.png&quot; width=&quot;600&quot; /&gt; 
+&lt;h2&gt;Learn more&lt;/h2&gt; 
+&lt;p&gt;To learn more about special features that the plotly R package provides (e.g., &lt;a href=&quot;https://plotly-r.com/client-side-linking.html&quot;&gt;client-side linking&lt;/a&gt;, &lt;a href=&quot;https://plotly-r.com/linking-views-with-shiny.html&quot;&gt;&lt;strong&gt;shiny&lt;/strong&gt; integration&lt;/a&gt;, &lt;a href=&quot;https://plotly-r.com/publish.html&quot;&gt;editing and generating static images&lt;/a&gt;, &lt;a href=&quot;https://plotly-r.com/javascript.html&quot;&gt;custom events in JavaScript&lt;/a&gt;, and more), see &lt;a href=&quot;https://plotly-r.com&quot;&gt;https://plotly-r.com&lt;/a&gt;. You may already be familiar with existing plotly documentation (e.g., &lt;a href=&quot;https://plotly.com/r/&quot;&gt;https://plotly.com/r/&lt;/a&gt;), which is essentially a language-agnostic how-to guide for learning plotly.js, whereas &lt;a href=&quot;https://plotly-r.com&quot;&gt;https://plotly-r.com&lt;/a&gt; is meant to be more wholistic tutorial written by and for the R user. The package itself ships with a number of demos (list them by running &lt;code&gt;demo(package = &quot;plotly&quot;)&lt;/code&gt;) and shiny/rmarkdown examples (list them by running &lt;code&gt;plotly_example(&quot;shiny&quot;)&lt;/code&gt; or &lt;code&gt;plotly_example(&quot;rmd&quot;)&lt;/code&gt;). &lt;a href=&quot;https://cpsievert.me&quot;&gt;Carson&lt;/a&gt; also keeps numerous &lt;a href=&quot;https://talks.cpsievert.me&quot;&gt;slide decks&lt;/a&gt; with useful examples and concepts.&lt;/p&gt; 
+&lt;h2&gt;Contributing&lt;/h2&gt; 
+&lt;p&gt;Please read through our &lt;a href=&quot;https://github.com/plotly/plotly.R/raw/master/CONTRIBUTING.md&quot;&gt;contributing guidelines&lt;/a&gt;. Included are directions for opening issues, asking questions, contributing changes to plotly, and our code of conduct.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/0d803bdd590176f8cf132771e15535db14b5c74fb71d860c583bdda50aec79e8/plotly/plotly.R" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>tidyverse/ggplot2</title>
+      <link>https://github.com/tidyverse/ggplot2</link>
+      <description>&lt;p&gt;An implementation of the Grammar of Graphics in R&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://ggplot2.tidyverse.org&quot;&gt;https://ggplot2.tidyverse.org&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;h1&gt;ggplot2 &lt;a href=&quot;https://ggplot2.tidyverse.org&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/tidyverse/ggplot2/main/man/figures/logo.png&quot; align=&quot;right&quot; height=&quot;138&quot; alt=&quot;ggplot2 website&quot; /&gt;&lt;/a&gt;&lt;/h1&gt; 
+&lt;!-- badges: start --&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/tidyverse/ggplot2/actions/workflows/R-CMD-check.yaml&quot;&gt;&lt;img src=&quot;https://github.com/tidyverse/ggplot2/actions/workflows/R-CMD-check.yaml/badge.svg?sanitize=true&quot; alt=&quot;R-CMD-check&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://cran.r-project.org/package=ggplot2&quot;&gt;&lt;img src=&quot;https://www.r-pkg.org/badges/version/ggplot2&quot; alt=&quot;CRAN_Status_Badge&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://app.codecov.io/gh/tidyverse/ggplot2&quot;&gt;&lt;img src=&quot;https://codecov.io/gh/tidyverse/ggplot2/graph/badge.svg?sanitize=true&quot; alt=&quot;Codecov test
+coverage&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;!-- badges: end --&gt; 
+&lt;h2&gt;Overview&lt;/h2&gt; 
+&lt;p&gt;ggplot2 is a system for declaratively creating graphics, based on &lt;a href=&quot;https://link.springer.com/book/10.1007/0-387-28695-0&quot;&gt;The Grammar of Graphics&lt;/a&gt;. You provide the data, tell ggplot2 how to map variables to aesthetics, what graphical primitives to use, and it takes care of the details.&lt;/p&gt; 
+&lt;h2&gt;Installation&lt;/h2&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;# The easiest way to get ggplot2 is to install the whole tidyverse:
+install.packages(&quot;tidyverse&quot;)
+
+# Alternatively, install just ggplot2:
+install.packages(&quot;ggplot2&quot;)
+
+# Or the development version from GitHub:
+# install.packages(&quot;pak&quot;)
+pak::pak(&quot;tidyverse/ggplot2&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;h2&gt;Cheatsheet&lt;/h2&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/rstudio/cheatsheets/raw/main/data-visualization.pdf&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/rstudio/cheatsheets/main/pngs/thumbnails/data-visualization-cheatsheet-thumbs.png&quot; width=&quot;630&quot; height=&quot;252&quot; alt=&quot;ggplot2 cheatsheet&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;h2&gt;Usage&lt;/h2&gt; 
+&lt;p&gt;It’s hard to succinctly describe how ggplot2 works because it embodies a deep philosophy of visualisation. However, in most cases you start with &lt;code&gt;ggplot()&lt;/code&gt;, supply a dataset and aesthetic mapping (with &lt;code&gt;aes()&lt;/code&gt;). You then add on layers (like &lt;code&gt;geom_point()&lt;/code&gt; or &lt;code&gt;geom_histogram()&lt;/code&gt;), scales (like &lt;code&gt;scale_colour_brewer()&lt;/code&gt;), faceting specifications (like &lt;code&gt;facet_wrap()&lt;/code&gt;) and coordinate systems (like &lt;code&gt;coord_flip()&lt;/code&gt;).&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;library(ggplot2)
+
+ggplot(mpg, aes(displ, hwy, colour = class)) +
+  geom_point()
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;img src=&quot;https://raw.githubusercontent.com/tidyverse/ggplot2/main/man/figures/README-example-1.png&quot; alt=&quot;Scatterplot of engine displacement versus highway miles per gallon, for 234 cars coloured by 7 &#39;types&#39; of car. The displacement and miles per gallon are inversely correlated.&quot; /&gt; 
+&lt;h2&gt;Lifecycle&lt;/h2&gt; 
+&lt;p&gt;&lt;a href=&quot;https://lifecycle.r-lib.org/articles/stages.html&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/lifecycle-stable-brightgreen.svg?sanitize=true&quot; alt=&quot;lifecycle&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;p&gt;ggplot2 is now 18 years old and is used by hundreds of thousands of people to make millions of plots. That means, by-and-large, ggplot2 itself changes relatively little. When we do make changes, they will be generally to add new functions or arguments rather than changing the behaviour of existing functions, and if we do make changes to existing behaviour we will do them for compelling reasons.&lt;/p&gt; 
+&lt;p&gt;If you are looking for innovation, look to ggplot2’s rich ecosystem of extensions. See a community maintained list at &lt;a href=&quot;https://exts.ggplot2.tidyverse.org/gallery/&quot;&gt;https://exts.ggplot2.tidyverse.org/gallery/&lt;/a&gt;.&lt;/p&gt; 
+&lt;h2&gt;Learning ggplot2&lt;/h2&gt; 
+&lt;p&gt;If you are new to ggplot2 you are better off starting with a systematic introduction, rather than trying to learn from reading individual documentation pages. Currently, there are several good places to start:&lt;/p&gt; 
+&lt;ol&gt; 
+ &lt;li&gt; &lt;p&gt;The &lt;a href=&quot;https://r4ds.hadley.nz/data-visualize&quot;&gt;Data Visualization&lt;/a&gt; and &lt;a href=&quot;https://r4ds.hadley.nz/communication&quot;&gt;Communication&lt;/a&gt; chapters in &lt;a href=&quot;https://r4ds.hadley.nz&quot;&gt;R for Data Science&lt;/a&gt;. R for Data Science is designed to give you a comprehensive introduction to the &lt;a href=&quot;https://tidyverse.org/&quot;&gt;tidyverse&lt;/a&gt;, and these two chapters will get you up to speed with the essentials of ggplot2 as quickly as possible.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;If you’d like to take an online course, try &lt;a href=&quot;https://learning.oreilly.com/videos/data-visualization-in/9781491963661/&quot;&gt;Data Visualization in R With ggplot2&lt;/a&gt; by Kara Woo.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;If you’d like to follow a webinar, try &lt;a href=&quot;https://youtu.be/h29g21z0a68&quot;&gt;Plotting Anything with ggplot2&lt;/a&gt; by Thomas Lin Pedersen.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;If you want to dive into making common graphics as quickly as possible, I recommend &lt;a href=&quot;https://r-graphics.org&quot;&gt;The R Graphics Cookbook&lt;/a&gt; by Winston Chang. It provides a set of recipes to solve common graphics problems.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;If you’ve mastered the basics and want to learn more, read &lt;a href=&quot;https://ggplot2-book.org&quot;&gt;ggplot2: Elegant Graphics for Data Analysis&lt;/a&gt;. It describes the theoretical underpinnings of ggplot2 and shows you how all the pieces fit together. This book helps you understand the theory that underpins ggplot2, and will help you create new types of graphics specifically tailored to your needs.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;For articles about announcements and deep-dives you can visit the &lt;a href=&quot;https://tidyverse.org/tags/ggplot2/&quot;&gt;tidyverse blog&lt;/a&gt;.&lt;/p&gt; &lt;/li&gt; 
+&lt;/ol&gt; 
+&lt;h2&gt;Getting help&lt;/h2&gt; 
+&lt;p&gt;There are two main places to get help with ggplot2:&lt;/p&gt; 
+&lt;ol&gt; 
+ &lt;li&gt; &lt;p&gt;The &lt;a href=&quot;https://forum.posit.co/&quot;&gt;Posit Community&lt;/a&gt; (formerly RStudio Community) is a friendly place to ask any questions about ggplot2.&lt;/p&gt; &lt;/li&gt; 
+ &lt;li&gt; &lt;p&gt;&lt;a href=&quot;https://stackoverflow.com/questions/tagged/ggplot2?sort=frequent&amp;amp;pageSize=50&quot;&gt;Stack Overflow&lt;/a&gt; is a great source of answers to common ggplot2 questions. It is also a great place to get help, once you have created a reproducible example that illustrates your problem.&lt;/p&gt; &lt;/li&gt; 
+&lt;/ol&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/88087b4a804a65499fda279ad391cb06e29dd3ae3d6a6ed6184322597ccb2c1e/tidyverse/ggplot2" medium="image" />
+      
+    </item>
+    
+    <item>
+      <title>paul-buerkner/brms</title>
+      <link>https://github.com/paul-buerkner/brms</link>
+      <description>&lt;p&gt;brms R package for Bayesian generalized multivariate non-linear multilevel models using Stan&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://mshibanami.github.io/GitHubTrendingRSS/assets/icons/link.png&quot; width=&quot;20&quot; height=&quot;20&quot; alt=&quot;link&quot; style=&quot;margin: 0 8px 0 0; padding: 0; display: inline-block; vertical-align: middle;&quot; /&gt;&lt;a href=&quot;https://paulbuerkner.com/brms/&quot;&gt;https://paulbuerkner.com/brms/&lt;/a&gt;&lt;/p&gt;&lt;hr&gt;&lt;p&gt;&lt;img src=&quot;https://raw.githubusercontent.com/paul-buerkner/brms/master/man/figures/brms.svg?sanitize=true&quot; width=&quot;120&quot; alt=&quot;brms Logo&quot; /&gt;&lt;a href=&quot;https://mc-stan.org/&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/stan-dev/logos/master/logo_tm.png&quot; align=&quot;right&quot; width=&quot;120&quot; alt=&quot;Stan Logo&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;h1&gt;brms&lt;/h1&gt; 
+&lt;p&gt;&lt;a href=&quot;https://github.com/paul-buerkner/brms/actions&quot;&gt;&lt;img src=&quot;https://github.com/paul-buerkner/brms/workflows/R-CMD-check/badge.svg?sanitize=true&quot; alt=&quot;R-CMD-check&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://app.codecov.io/github/paul-buerkner/brms?branch=master&quot;&gt;&lt;img src=&quot;https://codecov.io/github/paul-buerkner/brms/coverage.svg?branch=master&quot; alt=&quot;Coverage
+Status&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://cran.r-project.org/package=brms&quot;&gt;&lt;img src=&quot;https://www.r-pkg.org/badges/version/brms&quot; alt=&quot;CRAN
+Version&quot; /&gt;&lt;/a&gt; &lt;a href=&quot;https://CRAN.R-project.org/package=brms&quot;&gt;&lt;img src=&quot;https://cranlogs.r-pkg.org/badges/brms?color=brightgreen&quot; alt=&quot;Downloads&quot; /&gt;&lt;/a&gt;&lt;/p&gt; 
+&lt;h2&gt;Overview&lt;/h2&gt; 
+&lt;p&gt;The &lt;strong&gt;brms&lt;/strong&gt; package provides an interface to fit Bayesian generalized (non-)linear multivariate multilevel models using Stan, which is a C++ package for performing full Bayesian inference (see &lt;a href=&quot;https://mc-stan.org/&quot;&gt;https://mc-stan.org/&lt;/a&gt;). The formula syntax is very similar to that of the package lme4 to provide a familiar and simple interface for performing regression analyses. A wide range of response distributions are supported, allowing users to fit – among others – linear, robust linear, count data, survival, response times, ordinal, zero-inflated, and even self-defined mixture models all in a multilevel context. Further modeling options include non-linear and smooth terms, auto-correlation structures, censored data, missing value imputation, and quite a few more. In addition, all parameters of the response distribution can be predicted in order to perform distributional regression. Multivariate models (i.e., models with multiple response variables) can be fit, as well. Prior specifications are flexible and explicitly encourage users to apply prior distributions that actually reflect their beliefs. Model fit can easily be assessed and compared with posterior predictive checks, cross-validation, and Bayes factors.&lt;/p&gt; 
+&lt;h2&gt;Resources&lt;/h2&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://doi.org/10.18637/jss.v080.i01&quot;&gt;Introduction to brms&lt;/a&gt; (Journal of Statistical Software)&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://journal.r-project.org/articles/RJ-2018-017/index.html&quot;&gt;Advanced multilevel modeling with brms&lt;/a&gt; (The R Journal)&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://paulbuerkner.com/brms/&quot;&gt;Website&lt;/a&gt; (Website of brms with documentation and vignettes)&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;http://paulbuerkner.com/software/brms-blogposts.html&quot;&gt;Blog posts&lt;/a&gt; (List of blog posts about brms)&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://discourse.mc-stan.org/&quot;&gt;Ask a question&lt;/a&gt; (Stan Forums on Discourse)&lt;/li&gt; 
+ &lt;li&gt;&lt;a href=&quot;https://github.com/paul-buerkner/brms/issues&quot;&gt;Open an issue&lt;/a&gt; (GitHub issues for bug reports and feature requests)&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;h2&gt;How to use brms&lt;/h2&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;library(brms)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;As a simple example, we use poisson regression to model the seizure counts in epileptic patients to investigate whether the treatment (represented by variable &lt;code&gt;Trt&lt;/code&gt;) can reduce the seizure counts and whether the effect of the treatment varies with the (standardized) baseline number of seizures a person had before treatment (variable &lt;code&gt;zBase&lt;/code&gt;). As we have multiple observations per person, a group-level intercept is incorporated to account for the resulting dependency in the data.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;fit1 &amp;lt;- brm(count ~ zAge + zBase * Trt + (1|patient),
+            data = epilepsy, family = poisson())
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;The results (i.e., posterior draws) can be investigated using&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;summary(fit1)
+#&amp;gt;  Family: poisson 
+#&amp;gt;   Links: mu = log 
+#&amp;gt; Formula: count ~ zAge + zBase * Trt + (1 | patient) 
+#&amp;gt;    Data: epilepsy (Number of observations: 236) 
+#&amp;gt;   Draws: 4 chains, each with iter = 2000; warmup = 1000; thin = 1;
+#&amp;gt;          total post-warmup draws = 4000
+#&amp;gt; 
+#&amp;gt; Multilevel Hyperparameters:
+#&amp;gt; ~patient (Number of levels: 59) 
+#&amp;gt;               Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+#&amp;gt; sd(Intercept)     0.59      0.07     0.46     0.74 1.01      566     1356
+#&amp;gt; 
+#&amp;gt; Regression Coefficients:
+#&amp;gt;            Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+#&amp;gt; Intercept      1.78      0.12     1.55     2.01 1.00      771     1595
+#&amp;gt; zAge           0.09      0.09    -0.08     0.27 1.00      590     1302
+#&amp;gt; zBase          0.71      0.12     0.47     0.96 1.00      848     1258
+#&amp;gt; Trt1          -0.27      0.16    -0.60     0.05 1.01      749     1172
+#&amp;gt; zBase:Trt1     0.05      0.17    -0.30     0.38 1.00      833     1335
+#&amp;gt; 
+#&amp;gt; Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+#&amp;gt; and Tail_ESS are effective sample size measures, and Rhat is the potential
+#&amp;gt; scale reduction factor on split chains (at convergence, Rhat = 1).
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;On the top of the output, some general information on the model is given, such as family, formula, number of iterations and chains. Next, group-level effects are displayed separately for each grouping factor in terms of standard deviations and (in case of more than one group-level effect per grouping factor; not displayed here) correlations between group-level effects. On the bottom of the output, population-level effects (i.e.&amp;nbsp;regression coefficients) are displayed. If incorporated, autocorrelation effects and family specific parameters (e.g., the residual standard deviation ‘sigma’ in normal models) are also given.&lt;/p&gt; 
+&lt;p&gt;In general, every parameter is summarized using the mean (‘Estimate’) and the standard deviation (‘Est.Error’) of the posterior distribution as well as two-sided 95% credible intervals (‘l-95% CI’ and ‘u-95% CI’) based on quantiles. We see that the coefficient of &lt;code&gt;Trt&lt;/code&gt; is negative with a zero overlapping 95%-CI. This indicates that, on average, the treatment may reduce seizure counts by some amount but the evidence based on the data and applied model is not very strong and still insufficient by standard decision rules. Further, we find little evidence that the treatment effect varies with the baseline number of seizures.&lt;/p&gt; 
+&lt;p&gt;The last three values (‘ESS_bulk’, ‘ESS_tail’, and ‘Rhat’) provide information on how well the algorithm could estimate the posterior distribution of this parameter. If ‘Rhat’ is considerably greater than 1, the algorithm has not yet converged and it is necessary to run more iterations and / or set stronger priors.&lt;/p&gt; 
+&lt;p&gt;To visually investigate the chains as well as the posterior distributions, we can use the &lt;code&gt;plot&lt;/code&gt; method. If we just want to see results of the regression coefficients of &lt;code&gt;Trt&lt;/code&gt; and &lt;code&gt;zBase&lt;/code&gt;, we go for&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;plot(fit1, variable = c(&quot;b_Trt1&quot;, &quot;b_zBase&quot;))
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;img src=&quot;https://raw.githubusercontent.com/paul-buerkner/brms/master/man/figures/README-plot-1.png&quot; width=&quot;60%&quot; style=&quot;display: block; margin: auto;&quot; /&gt; 
+&lt;p&gt;A more detailed investigation can be performed by running &lt;code&gt;launch_shinystan(fit1)&lt;/code&gt;. To better understand the relationship of the predictors with the response, I recommend the &lt;code&gt;conditional_effects&lt;/code&gt; method:&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;plot(conditional_effects(fit1, effects = &quot;zBase:Trt&quot;))
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;img src=&quot;https://raw.githubusercontent.com/paul-buerkner/brms/master/man/figures/README-conditional_effects-1.png&quot; width=&quot;60%&quot; style=&quot;display: block; margin: auto;&quot; /&gt; 
+&lt;p&gt;This method uses some prediction functionality behind the scenes, which can also be called directly. Suppose that we want to predict responses (i.e.&amp;nbsp;seizure counts) of a person in the treatment group (&lt;code&gt;Trt = 1&lt;/code&gt;) and in the control group (&lt;code&gt;Trt = 0&lt;/code&gt;) with average age and average number of previous seizures. Than we can use&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;newdata &amp;lt;- data.frame(Trt = c(0, 1), zAge = 0, zBase = 0)
+predict(fit1, newdata = newdata, re_formula = NA)
+#&amp;gt;      Estimate Est.Error Q2.5 Q97.5
+#&amp;gt; [1,]  5.91200  2.494857    2    11
+#&amp;gt; [2,]  4.57325  2.166058    1     9
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;We need to set &lt;code&gt;re_formula = NA&lt;/code&gt; in order not to condition of the group-level effects. While the &lt;code&gt;predict&lt;/code&gt; method returns predictions of the responses, the &lt;code&gt;fitted&lt;/code&gt; method returns predictions of the regression line.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;fitted(fit1, newdata = newdata, re_formula = NA)
+#&amp;gt;      Estimate Est.Error     Q2.5    Q97.5
+#&amp;gt; [1,] 5.945276 0.7075160 4.696257 7.450011
+#&amp;gt; [2,] 4.540081 0.5343471 3.579757 5.665132
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Both methods return the same estimate (up to random error), while the latter has smaller variance, because the uncertainty in the regression line is smaller than the uncertainty in each response. If we want to predict values of the original data, we can just leave the &lt;code&gt;newdata&lt;/code&gt; argument empty.&lt;/p&gt; 
+&lt;p&gt;Suppose, we want to investigate whether there is overdispersion in the model, that is residual variation not accounted for by the response distribution. For this purpose, we include a second group-level intercept that captures possible overdispersion.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;fit2 &amp;lt;- brm(count ~ zAge + zBase * Trt + (1|patient) + (1|obs),
+            data = epilepsy, family = poisson())
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;We can then go ahead and compare both models via approximate leave-one-out (LOO) cross-validation.&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;loo(fit1, fit2)
+#&amp;gt; Output of model &#39;fit1&#39;:
+#&amp;gt; 
+#&amp;gt; Computed from 4000 by 236 log-likelihood matrix.
+#&amp;gt; 
+#&amp;gt;          Estimate   SE
+#&amp;gt; elpd_loo   -671.7 36.6
+#&amp;gt; p_loo        94.3 14.2
+#&amp;gt; looic      1343.4 73.2
+#&amp;gt; ------
+#&amp;gt; MCSE of elpd_loo is NA.
+#&amp;gt; MCSE and ESS estimates assume MCMC draws (r_eff in [0.4, 2.0]).
+#&amp;gt; 
+#&amp;gt; Pareto k diagnostic values:
+#&amp;gt;                          Count Pct.    Min. ESS
+#&amp;gt; (-Inf, 0.7]   (good)     228   96.6%   157     
+#&amp;gt;    (0.7, 1]   (bad)        7    3.0%   &amp;lt;NA&amp;gt;    
+#&amp;gt;    (1, Inf)   (very bad)   1    0.4%   &amp;lt;NA&amp;gt;    
+#&amp;gt; See help(&#39;pareto-k-diagnostic&#39;) for details.
+#&amp;gt; 
+#&amp;gt; Output of model &#39;fit2&#39;:
+#&amp;gt; 
+#&amp;gt; Computed from 4000 by 236 log-likelihood matrix.
+#&amp;gt; 
+#&amp;gt;          Estimate   SE
+#&amp;gt; elpd_loo   -596.8 14.0
+#&amp;gt; p_loo       109.7  7.2
+#&amp;gt; looic      1193.6 28.1
+#&amp;gt; ------
+#&amp;gt; MCSE of elpd_loo is NA.
+#&amp;gt; MCSE and ESS estimates assume MCMC draws (r_eff in [0.4, 1.7]).
+#&amp;gt; 
+#&amp;gt; Pareto k diagnostic values:
+#&amp;gt;                          Count Pct.    Min. ESS
+#&amp;gt; (-Inf, 0.7]   (good)     172   72.9%   83      
+#&amp;gt;    (0.7, 1]   (bad)       56   23.7%   &amp;lt;NA&amp;gt;    
+#&amp;gt;    (1, Inf)   (very bad)   8    3.4%   &amp;lt;NA&amp;gt;    
+#&amp;gt; See help(&#39;pareto-k-diagnostic&#39;) for details.
+#&amp;gt; 
+#&amp;gt; Model comparisons:
+#&amp;gt;      elpd_diff se_diff
+#&amp;gt; fit2   0.0       0.0  
+#&amp;gt; fit1 -74.9      27.2
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;The &lt;code&gt;loo&lt;/code&gt; output when comparing models is a little verbose. We first see the individual LOO summaries of the two models and then the comparison between them. Since higher &lt;code&gt;elpd&lt;/code&gt; (i.e., expected log posterior density) values indicate better fit, we see that the model accounting for overdispersion (i.e., &lt;code&gt;fit2&lt;/code&gt;) fits substantially better. However, we also see in the individual LOO outputs that there are several problematic observations for which the approximations may have not have been very accurate. To deal with this appropriately, we need to fall back to other methods such as &lt;code&gt;reloo&lt;/code&gt; or &lt;code&gt;kfold&lt;/code&gt; but this requires the model to be refit several times which takes too long for the purpose of a quick example. The post-processing methods we have shown above are just the tip of the iceberg. For a full list of methods to apply on fitted model objects, type &lt;code&gt;methods(class = &quot;brmsfit&quot;)&lt;/code&gt;.&lt;/p&gt; 
+&lt;h2&gt;Citing brms and related software&lt;/h2&gt; 
+&lt;p&gt;Developing and maintaining open source software is an important yet often underappreciated contribution to scientific progress. Thus, whenever you are using open source software (or software in general), please make sure to cite it appropriately so that developers get credit for their work.&lt;/p&gt; 
+&lt;p&gt;When using brms, please cite one or more of the following publications:&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Bürkner P. C. (2017). brms: An R Package for Bayesian Multilevel Models using Stan. &lt;em&gt;Journal of Statistical Software&lt;/em&gt;. 80(1), 1-28. &lt;a href=&quot;http://doi.org/10.18637/jss.v080.i01&quot;&gt;doi.org/10.18637/jss.v080.i01&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;Bürkner P. C. (2018). Advanced Bayesian Multilevel Modeling with the R Package brms. &lt;em&gt;The R Journal&lt;/em&gt;. 10(1), 395-411. &lt;a href=&quot;http://doi.org/10.32614/RJ-2018-017&quot;&gt;doi.org/10.32614/RJ-2018-017&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;Bürkner P. C. (2021). Bayesian Item Response Modeling in R with brms and Stan. &lt;em&gt;Journal of Statistical Software&lt;/em&gt;, 100(5), 1-54. &lt;a href=&quot;http://doi.org/10.18637/jss.v100.i05&quot;&gt;doi.org/10.18637/jss.v100.i05&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;As brms is a high-level interface to Stan, please additionally cite Stan (see also &lt;a href=&quot;https://mc-stan.org/users/citations/&quot;&gt;https://mc-stan.org/users/citations/&lt;/a&gt;):&lt;/p&gt; 
+&lt;ul&gt; 
+ &lt;li&gt;Stan Development Team. YEAR. Stan Modeling Language Users Guide and Reference Manual, VERSION. &lt;a href=&quot;https://mc-stan.org&quot;&gt;https://mc-stan.org&lt;/a&gt;&lt;/li&gt; 
+ &lt;li&gt;Carpenter B., Gelman A., Hoffman M. D., Lee D., Goodrich B., Betancourt M., Brubaker M., Guo J., Li P., and Riddell A. (2017). Stan: A probabilistic programming language. &lt;em&gt;Journal of Statistical Software&lt;/em&gt;. 76(1). &lt;a href=&quot;http://doi.org/10.18637/jss.v076.i01&quot;&gt;doi.org/10.18637/jss.v076.i01&lt;/a&gt;&lt;/li&gt; 
+&lt;/ul&gt; 
+&lt;p&gt;Further, brms relies on several other R packages and, of course, on R itself. To find out how to cite R and its packages, use the &lt;code&gt;citation&lt;/code&gt; function. There are some features of brms which specifically rely on certain packages. The &lt;strong&gt;rstan&lt;/strong&gt; package together with &lt;strong&gt;Rcpp&lt;/strong&gt; makes Stan conveniently accessible in R. Visualizations and posterior-predictive checks are based on &lt;strong&gt;bayesplot&lt;/strong&gt; and &lt;strong&gt;ggplot2&lt;/strong&gt;. Approximate leave-one-out cross-validation using &lt;code&gt;loo&lt;/code&gt; and related methods is done via the &lt;strong&gt;loo&lt;/strong&gt; package. Marginal likelihood based methods such as &lt;code&gt;bayes_factor&lt;/code&gt; are realized by means of the &lt;strong&gt;bridgesampling&lt;/strong&gt; package. Splines specified via the &lt;code&gt;s&lt;/code&gt; and &lt;code&gt;t2&lt;/code&gt; functions rely on &lt;strong&gt;mgcv&lt;/strong&gt;. If you use some of these features, please also consider citing the related packages.&lt;/p&gt; 
+&lt;h2&gt;FAQ&lt;/h2&gt; 
+&lt;h3&gt;How do I install brms?&lt;/h3&gt; 
+&lt;p&gt;To install the latest release version from CRAN use&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;install.packages(&quot;brms&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;The current developmental version can be downloaded from GitHub via&lt;/p&gt; 
+&lt;pre&gt;&lt;code class=&quot;language-r&quot;&gt;if (!requireNamespace(&quot;remotes&quot;)) {
+  install.packages(&quot;remotes&quot;)
+}
+remotes::install_github(&quot;paul-buerkner/brms&quot;)
+&lt;/code&gt;&lt;/pre&gt; 
+&lt;p&gt;Because brms is based on Stan, a C++ compiler is required. The program Rtools (available on &lt;a href=&quot;https://cran.r-project.org/bin/windows/Rtools/&quot;&gt;https://cran.r-project.org/bin/windows/Rtools/&lt;/a&gt;) comes with a C++ compiler for Windows. On Mac, you should install Xcode. For further instructions on how to get the compilers running, see the prerequisites section on &lt;a href=&quot;https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started&quot;&gt;https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started&lt;/a&gt;.&lt;/p&gt; 
+&lt;h3&gt;I am new to brms. Where can I start?&lt;/h3&gt; 
+&lt;p&gt;Detailed instructions and case studies are given in the package’s extensive vignettes. See &lt;code&gt;vignette(package = &quot;brms&quot;)&lt;/code&gt; for an overview. For documentation on formula syntax, families, and prior distributions see &lt;code&gt;help(&quot;brm&quot;)&lt;/code&gt;.&lt;/p&gt; 
+&lt;h3&gt;Where do I ask questions, propose a new feature, or report a bug?&lt;/h3&gt; 
+&lt;p&gt;Questions can be asked on the &lt;a href=&quot;https://discourse.mc-stan.org/&quot;&gt;Stan forums&lt;/a&gt; on Discourse. To propose a new feature or report a bug, please open an issue on &lt;a href=&quot;https://github.com/paul-buerkner/brms&quot;&gt;GitHub&lt;/a&gt;.&lt;/p&gt; 
+&lt;h3&gt;How can I extract the generated Stan code?&lt;/h3&gt; 
+&lt;p&gt;If you have already fitted a model, apply the &lt;code&gt;stancode&lt;/code&gt; method on the fitted model object. If you just want to generate the Stan code without any model fitting, use the &lt;code&gt;stancode&lt;/code&gt; method on your model formula.&lt;/p&gt; 
+&lt;h3&gt;Can I avoid compiling models?&lt;/h3&gt; 
+&lt;p&gt;With &lt;code&gt;backend = &quot;stanli&quot;&lt;/code&gt;, models run without a compilation step or a C++ toolchain (see &lt;code&gt;help(&quot;brm&quot;)&lt;/code&gt;). With the rstan and cmdstanr backends, a model is compiled the first time you fit it. If you have already fitted your model and want to run it again, for instance with more draws, you can do this without recompilation by using the &lt;code&gt;update&lt;/code&gt; method. For more details see &lt;code&gt;help(&quot;update.brmsfit&quot;)&lt;/code&gt;.&lt;/p&gt; 
+&lt;h3&gt;What is the difference between brms and rstanarm?&lt;/h3&gt; 
+&lt;p&gt;The rstanarm package is similar to brms in that it also allows to fit regression models using Stan for the backend estimation. Contrary to brms, rstanarm comes with precompiled code to save the compilation time (and the need for a C++ compiler) when fitting a model. However, as brms generates its Stan code on the fly, it offers much more flexibility in model specification than rstanarm. Also, multilevel models are currently fitted a bit more efficiently in brms. For detailed comparisons of brms with other common R packages implementing multilevel models, see &lt;code&gt;vignette(&quot;brms_multilevel&quot;)&lt;/code&gt; and &lt;code&gt;vignette(&quot;brms_overview&quot;)&lt;/code&gt;.&lt;/p&gt;</description>
+      
+      <media:content url="https://opengraph.githubassets.com/fe16f2929e2f7d7b9afa5d3ae3ecb733d7cc91e4d7c512e06eee4ed8fc4295d7/paul-buerkner/brms" medium="image" />
+      
+    </item>
+    
+  </channel>
+</rss>
